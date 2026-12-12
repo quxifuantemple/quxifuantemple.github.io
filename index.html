@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="新竹市北區曲溪里福安宮（土地公廟）官方網站：本宮沿革、神明介紹、線上點燈光明燈登記、年度祭典與參拜交通。">
+</head>
+<body>
+<title>曲溪里福安宮</title>
+<meta name="claude:search" content="新竹市曲溪里福安宮（土地公廟）的官方網站，介紹本宮沿革、神明、年度祭典與相簿。線上點燈區可分步驟登記光明燈：看服務說明、填申請人與每位祈福者（可加減人數、國曆生日換算農曆）、確認內容、掃碼轉帳後送出到本宮登記表。紅金色傳統廟宇風格。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a neighbourhood 土地公廟's official site, solemn and warm
+   IDEA the temple itself: red walls, gold plaques, lanterns; sections read like plaques on the hall
+   PICTURE real photo of the 拜亭 and main hall at the top; real shrine photos on the deity plaques
+   COLOUR fixed palette: temple red, deep maroon, gold, paper; one visual world in both themes
+   TYPE Noto Serif TC display + Noto Sans TC text
+   LAYOUT hero: title left, temple right; phone: title, temple, then sections stacked */
+:root{color-scheme:light;--r:#8e1b1b;--rd:#5c0f10;--g:#d9a93b;--gl:#f1d48a;--p:#fbf3e4;--p2:#f4e4c3;--t:#2b1608;--m:#6b4a33;--line:#e7d3ad}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--p);color:var(--t);font:16px/1.75 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1160px;margin:0 auto}
+a{color:inherit}
+.serif{font-family:"Noto Serif TC",serif}
+.ph{background:rgba(142,27,27,.1);color:var(--r);border-radius:4px;padding:0 6px;font-size:.9em;white-space:nowrap}
+
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--r);z-index:11}
+header.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--r);color:#fbe9c6;border-bottom:3px solid var(--g)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:58px;flex-wrap:wrap}
+header.site .brand{font:900 21px "Noto Serif TC",serif;letter-spacing:.12em;color:var(--gl);text-decoration:none;white-space:nowrap}
+header.site nav{display:flex;gap:4px 20px;flex-wrap:wrap;font:500 15px "Noto Serif TC",serif}
+header.site nav a{text-decoration:none;padding:6px 0;opacity:.92}
+header.site nav a:hover{opacity:1;color:var(--gl)}
+header.site nav a.navlamp{background:linear-gradient(#f3cf6a,#d9a93b);color:#5c0f10;font-weight:900;font-size:1.12em;padding:6px 16px;border-radius:999px;opacity:1;box-shadow:0 0 0 2px rgba(255,230,160,.5),0 2px 10px rgba(217,169,59,.55)}
+header.site nav a.navlamp:hover{color:#3a0808;background:#ffe08a}
+.lampsec .h2 h2{font-size:clamp(34px,6vw,52px)!important;text-shadow:0 0 18px rgba(243,207,106,.45)}
+.lampsec .h2 span{font-size:clamp(16px,2.2vw,20px);font-weight:700}
+.reqnote{font-size:14px;color:#f3cf6a;margin:0 0 10px}
+.reqnote b{color:#ffd76a}
+.checkwarn{background:#fff3cd;color:#5c0f10;border-left:5px solid #d9a93b;padding:10px 14px;font-weight:700;margin:0 0 14px}
+
+.hero{background:var(--rd);color:#fbe9c6;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:end}
+.hero .txt{padding-block:56px}
+.hero .sub{font:500 16px "Noto Serif TC",serif;color:var(--gl);letter-spacing:.2em;margin:0 0 10px}
+.hero h1{font:900 clamp(56px,9vw,112px)/1 "Noto Serif TC",serif;margin:0 0 18px;letter-spacing:.08em;color:var(--g)}
+.hero p{margin:0 0 6px;font-size:18px;max-width:26em}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-block;padding:11px 22px;border-radius:4px;background:var(--g);color:var(--rd);font:700 16px "Noto Serif TC",serif;text-decoration:none;letter-spacing:.06em}
+.btn.o{background:transparent;color:var(--gl);box-shadow:inset 0 0 0 1.5px var(--g)}
+.scene{position:relative;height:480px}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.scene.photo{margin:24px 0 0;height:auto;aspect-ratio:3/2;border:3px solid var(--g);border-bottom:0;overflow:hidden}.scene.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.plaque figure{margin:-28px -28px 18px;aspect-ratio:4/3;overflow:hidden;border-bottom:2px solid var(--g)}.plaque figure img{width:100%;height:100%;object-fit:cover;display:block}
+
+section{padding-block:64px}
+section.alt{background:var(--p2)}
+.h2{display:flex;align-items:baseline;gap:14px;margin:0 0 28px;flex-wrap:wrap}
+.h2 h2{font:700 clamp(28px,3.4vw,36px)/1.2 "Noto Serif TC",serif;color:var(--r);margin:0;padding-bottom:6px;border-bottom:3px solid var(--g)}
+.h2 span{color:var(--m);font-size:15px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:36px;align-items:start}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px}
+p{margin:0 0 14px}
+
+.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--g)}
+.tl li{position:relative;padding:0 0 22px 24px}
+.tl li::before{content:"";position:absolute;left:-10px;top:8px;width:17px;height:17px;background:var(--r);border:3px solid var(--g);transform:rotate(45deg)}
+.tl b{display:block;font:700 19px "Noto Serif TC",serif;color:var(--r)}
+.tl p{margin:2px 0 0;color:var(--m)}
+
+.plaque{background:var(--rd);color:#fbe9c6;padding:28px;border:2px solid var(--g);outline:6px solid var(--rd);outline-offset:0;position:relative}
+.plaque h3{font:900 26px "Noto Serif TC",serif;color:var(--g);margin:0 0 4px;letter-spacing:.1em}
+.plaque .role{font-size:14px;color:var(--gl);margin-bottom:12px}
+.plaque p{margin:0}
+
+.card{background:#fff;border:1px solid var(--line);border-top:4px solid var(--r);padding:22px}
+.card .when{font:700 15px "Noto Serif TC",serif;color:var(--g);background:var(--rd);display:inline-block;padding:2px 12px;margin-bottom:10px}
+.card .greg{font:700 17px "Noto Serif TC",serif;color:var(--t);margin-bottom:4px;white-space:nowrap}
+.card.hl{border-top-color:var(--g);background:#fffaf0}
+.card h3{font:700 21px "Noto Serif TC",serif;margin:0 0 6px;color:var(--r)}
+.card p{margin:0;color:var(--t)}
+
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:2px;background:var(--line);border:1px solid var(--line)}
+.roles div{background:var(--p);padding:20px}
+.roles b{display:block;font:900 30px/1.1 "Noto Serif TC",serif;color:var(--r)}
+.roles span{display:block;font:700 17px "Noto Serif TC",serif;margin:4px 0 6px}
+.roles p{margin:0;font-size:15px;color:var(--m)}
+
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.gallery figure{margin:0;aspect-ratio:4/3;background:repeating-linear-gradient(45deg,#efdcb5 0 10px,#f4e4c3 10px 20px);border:1px dashed #c9a66b;display:grid;place-items:center;text-align:center;color:var(--m);font-size:15px;padding:12px}
+
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.filters button{font:700 16px "Noto Serif TC",serif;padding:8px 20px;min-height:44px;border:1.5px solid var(--r);background:transparent;color:var(--r);cursor:pointer;letter-spacing:.08em}
+.filters button[aria-pressed=true]{background:var(--r);color:var(--gl)}
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.album figure{margin:0;background:#fff;border:1px solid var(--line);cursor:zoom-in}
+.album img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.album figcaption{padding:8px 12px;font-size:15px;display:flex;justify-content:space-between;gap:8px}
+.album figcaption small{color:var(--g);background:var(--rd);padding:0 8px;font-size:13px;white-space:nowrap;align-self:center}
+.credit{font-size:13px;color:var(--m);margin-top:14px}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(20,6,4,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+.lb img{max-width:100%;max-height:80vh;object-fit:contain}
+.lb p{color:#fbe9c6;margin-top:10px}
+.lb .x{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:16px;width:44px;height:44px;font-size:28px;background:var(--g);color:var(--rd);border:0;cursor:pointer}
+.lampsec{background:var(--rd);color:#fbe9c6}
+.lampsec .h2 h2{color:var(--gl)}
+.lampsec .h2 span{color:#e8cf9f}
+.demo{background:rgba(217,169,59,.15);border:1px dashed var(--g);color:var(--gl);padding:8px 14px;font-size:14px;margin-bottom:20px}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:0;margin:0 0 24px;counter-reset:s}
+.steps li{counter-increment:s;padding:10px 8px;background:rgba(255,255,255,.06);border-bottom:3px solid rgba(217,169,59,.3);font:700 15px "Noto Serif TC",serif;text-align:center;color:#d8bf93}
+.steps li::before{content:counter(s) "　"}
+.steps li.on{border-color:var(--g);color:var(--gl);background:rgba(217,169,59,.15)}
+.steps li.ok{border-color:var(--g);color:#d8bf93}
+.lamps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+.lampc{background:var(--p);color:var(--t);border:2px solid transparent;padding:20px;display:flex;flex-direction:column;gap:6px}
+.lampc.sel{border-color:var(--g);box-shadow:0 0 0 3px rgba(217,169,59,.35)}
+.lampc h3{font:900 23px "Noto Serif TC",serif;color:var(--r);margin:0}
+.lampc .god{font-size:14px;color:var(--m)}
+.lampc p{margin:0;font-size:15px;flex:1}
+.lampc .price{font:900 22px "Noto Serif TC",serif;color:var(--r)}
+.lampc .price small{font:400 13px "Noto Sans TC";color:var(--m)}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:44px;height:44px;border:1.5px solid var(--r);background:#fff;color:var(--r);font-size:22px;cursor:pointer}
+.qty b{min-width:2ch;text-align:center;font-size:20px}
+.cart{margin-top:18px;font:700 18px "Noto Serif TC",serif;color:var(--gl)}
+.rules{margin-top:16px;background:rgba(255,255,255,.05);padding:12px 16px}
+.rules summary{cursor:pointer;font-weight:700;color:var(--gl)}
+.rules ul{margin:10px 0 0;padding-left:20px;font-size:15px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}
+.btn{border:0;cursor:pointer;min-height:44px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.o2{background:transparent;color:var(--gl);box-shadow:inset 0 0 0 1.5px var(--g)}
+.lampsec fieldset{border:1px solid rgba(217,169,59,.5);padding:16px 18px 18px;margin:0 0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px 16px}
+.lampsec legend{font:700 18px "Noto Serif TC",serif;color:var(--gl);padding:0 6px}
+.lampsec label{display:flex;flex-direction:column;gap:4px;font-size:15px}
+.lampsec label.wide{grid-column:1/-1}
+.lampsec input,.lampsec select{font:16px "Noto Sans TC",sans-serif;padding:10px;border:1px solid #c9a66b;background:#fffdf7;color:var(--t);min-height:44px;width:100%}
+.lampsec .radio{display:flex;gap:16px;align-items:center;flex-direction:row;flex-wrap:wrap}
+.lampsec .radio label{flex-direction:row;align-items:center;gap:6px}
+.lampsec .radio input{width:auto;min-height:0}
+.err{background:#fbe9c6;color:var(--r);padding:8px 12px;font-weight:700}
+.review{background:var(--p);color:var(--t);padding:20px}
+.review table{width:100%;border-collapse:collapse;font-size:15px}
+.review th,.review td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.review th{color:var(--r);font-family:"Noto Serif TC",serif}
+.review .tot{font:900 20px "Noto Serif TC",serif;color:var(--r);text-align:right;margin-top:12px}
+.agree{flex-direction:row!important;align-items:center;gap:8px!important;margin-top:16px}
+.agree input{width:22px!important;min-height:22px!important;height:22px}
+.done{text-align:center;padding:24px 0}
+.done h3{font:900 28px "Noto Serif TC",serif;color:var(--gl);margin:10px 0}
+.done b{color:var(--gl);font-size:20px}
+@media(max-width:600px){.steps li{font-size:13px;padding:8px 2px}.steps li::before{content:counter(s) " "}.review table{font-size:13px}}
+.lampintro{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px 32px;align-items:center;margin-bottom:24px}
+.lampintro p{margin:0;font-size:17px}
+.facts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.facts li{border:1px solid rgba(217,169,59,.5);padding:10px 8px;text-align:center}
+.facts b{display:block;font:900 22px/1.2 "Noto Serif TC",serif;color:var(--gl)}
+.facts span{font-size:13px;color:#e8cf9f}
+.lampsec .people{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px 16px}
+.hint{margin:0;font-size:14px;color:#e8cf9f}
+.wide{grid-column:1/-1}
+.review th:first-child{width:2.5em}
+.bank{background:var(--p);color:var(--t);padding:18px 20px;margin-bottom:16px;border-top:4px solid var(--g)}
+.bank h3{font:900 21px "Noto Serif TC",serif;color:var(--r);margin:0 0 8px}
+.bank dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 18px;margin:0}
+.bank dt{color:var(--m)}.bank dd{margin:0}
+.bank b{font:900 20px "Noto Serif TC",serif;color:var(--r);letter-spacing:.04em}
+.twqr{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.twqr img{background:#fff;padding:8px;border:1px solid var(--line);width:180px;height:180px}
+.twqr img:not([src]){display:none}
+.twqr div{flex:1 1 220px}.twqr h4{font:900 18px "Noto Serif TC",serif;color:var(--r);margin:0 0 4px}.twqr p{margin:0 0 6px;font-size:15px}.twqr .small{font-size:13px;color:var(--m)}
+.copy{font:700 14px "Noto Sans TC",sans-serif;border:1.5px solid var(--r);background:#fff;color:var(--r);padding:4px 10px;min-height:36px;cursor:pointer;margin-left:6px}
+a.btn.off{opacity:.45;pointer-events:none}
+.done .foot{color:var(--gl);font-family:"Noto Serif TC",serif;margin-top:22px}
+.done a{color:var(--gl)}
+.done .linetip{display:inline-block;background:#fff3cd;color:#5c0f10;border:2px solid #d9a93b;border-radius:10px;padding:12px 18px;font:700 18px "Noto Sans TC",sans-serif;line-height:1.6;margin:6px 0}
+.done .linetip a{color:#06a344;font-weight:900;text-decoration:underline}
+.done a#openform{display:inline-block;background:linear-gradient(180deg,#fbe3a0,#e6b955);color:#6b1414;font:900 22px "Noto Serif TC",serif;letter-spacing:.12em;padding:15px 40px;border-radius:999px;border:2px solid #fff1c9;box-shadow:0 4px 14px rgba(0,0,0,.25),0 0 18px rgba(243,207,106,.35);animation:softglow 2.6s ease-in-out infinite}
+.done a#openform:hover{background:linear-gradient(180deg,#fff0c2,#efc867);color:#4a0c0c}
+@keyframes softglow{50%{box-shadow:0 4px 14px rgba(0,0,0,.25),0 0 28px rgba(243,207,106,.6)}}
+@media (prefers-reduced-motion:reduce){.done a#openform{animation:none}}
+@media(max-width:700px){.lampintro{grid-template-columns:minmax(0,1fr)}.facts b{font-size:18px}}
+.steps{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+.notes h3,.review h3{font:900 21px "Noto Serif TC",serif;color:var(--r);margin:0 0 10px}
+.notes dl,.review dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 18px;margin:0 0 14px}
+.notes dt,.review dl dt{color:var(--r);font-weight:700}.notes dd,.review dl dd{margin:0}
+.notes a{color:var(--r)}.small{font-size:13px;color:var(--m);margin:0}
+.person legend{display:flex;align-items:center;gap:8px}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--g);color:var(--rd);font-weight:900}
+.ymd{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:15px}
+.lampsec .ymd select{width:auto;min-width:5.2em}
+.conv{flex-basis:100%;color:var(--gl);font-size:14px;min-height:1.4em}
+.same{flex-direction:row!important;align-items:center;gap:8px!important;margin-bottom:12px}
+.same input{width:22px!important;min-height:22px!important;height:22px}
+.addrm{display:flex;gap:8px}
+.seatwarn{background:#fbe9c6;border-left:4px solid var(--r);padding:8px 12px;margin:0 0 12px;font-size:15px}.seatwarn a{color:var(--r);font-weight:700}
+.ordno{margin:0 0 10px}.ordno b{font-size:22px}.ordno small{color:var(--m)}.ordno2 b{color:var(--gl);font-size:22px;letter-spacing:.05em}
+.notefield{margin-top:16px}
+.review td small{color:var(--m)}
+.findsec{background:var(--p2)}
+.findgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
+.findpic{display:block;border:3px solid var(--g);overflow:hidden}.findpic img{display:block;width:100%;height:auto;transition:transform .4s}
+@media (prefers-reduced-motion:no-preference){.findpic:hover img{transform:scale(1.03)}}
+.findlist{margin:0 0 18px;padding-left:20px}.findlist li{margin:4px 0}.small2{font-size:13px;color:var(--m);margin:10px 0 0}
+@media(max-width:800px){.findgrid{grid-template-columns:minmax(0,1fr)}}
+dl.info{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:12px 22px;margin:0}
+dl.info dt{font:700 16px "Noto Serif TC",serif;color:var(--r)}
+dl.info dd{margin:0}
+.mapbox{background:var(--rd);color:#fbe9c6;padding:26px;display:flex;flex-direction:column;gap:14px;justify-content:center;min-height:220px}
+.mapbox b{font:700 22px "Noto Serif TC",serif;color:var(--gl)}
+
+footer{background:var(--rd);color:#f1dcb4;padding-block:32px;font-size:14px;border-top:3px solid var(--g)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+footer .name{font:900 20px "Noto Serif TC",serif;color:var(--g);letter-spacing:.12em}
+.src{font-size:13px;color:#d8bf93;margin-top:14px;flex-basis:100%}
+
+@media(max-width:760px){
+.hero .wrap{grid-template-columns:1fr;gap:0}
+.hero .txt{padding-block:36px 8px}
+.scene{height:300px}.scene.photo{height:auto;margin-top:8px}
+header.site nav{font-size:14px;gap:2px 14px}
+}
+@media (prefers-reduced-motion:no-preference){.lamp{animation:sway 4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}}
+.scene.photo{position:relative}.scene.photo img{animation:kb 24s ease-in-out infinite alternate;transform-origin:50% 70%}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.025)}}
+.scene.photo .lg{position:absolute;width:12%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,170,90,.55),rgba(255,90,40,.18) 45%,transparent 70%);mix-blend-mode:screen;pointer-events:none;animation:lg 3.2s ease-in-out infinite alternate}
+.scene.photo .lg.s{width:6%}.scene.photo .lg:nth-of-type(2n){animation-delay:-1.6s}
+@keyframes lg{from{opacity:.45}to{opacity:1}}
+#herofx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.scene.photo img,.scene.photo .lg{animation:none}#herofx{display:none}}
+</style>
+
+<header class="site pad"><div class="wrap">
+<a class="brand" href="#top">曲溪里福安宮</a>
+<nav aria-label="主選單"><a href="#lamp" class="navlamp">🏮 線上點燈</a><a href="#history">本宮沿革</a><a href="#gods">神明介紹</a><a href="#festivals">年度祭典</a><a href="#tradition">庄頭傳統</a><a href="#photos">相簿</a><a href="#find">線上找光明燈</a><a href="#visit">參拜交通</a></nav>
+</div></header>
+
+<div class="hero pad" id="top"><div class="wrap">
+<div class="txt">
+<p class="sub">新竹市北區　曲溪里</p>
+<h1>福安宮</h1>
+<p>主祀福德正神，配祀土地婆。</p>
+<p style="opacity:.85">舊稱「水圳頂」，守護曲溪里的土地公廟。</p>
+<div class="btns"><a class="btn" href="#visit">參拜資訊</a><a class="btn o" href="#history">認識本宮</a></div>
+</div>
+<figure class="scene photo"><img src="img/real-front-solemn2.jpg" alt="福安宮拜亭正面，屋脊雙龍與福祿壽，四根石柱與天公爐" width="1100" height="733"><i class="lg" style="left:33.5%;top:51.8%"></i><i class="lg" style="left:41.2%;top:51.1%"></i><i class="lg" style="left:59.8%;top:51.1%"></i><i class="lg" style="left:67.7%;top:51.8%"></i><i class="lg s" style="left:35.8%;top:62%"></i><i class="lg s" style="left:65.7%;top:62%"></i><canvas id="herofx" aria-hidden="true"></canvas></figure>
+</div></div>
+
+<section class="pad lampsec" id="lamp"><div class="wrap">
+<div class="h2"><h2>線上點燈</h2><span>116 丁未年光明燈祈福登記　光明普照・闔家平安・福運亨通</span></div>
+<ol class="steps" id="steps"><li data-s="1">服務說明</li><li data-s="2">聯絡人</li><li data-s="3">祈福資料</li><li data-s="4">確認內容</li><li data-s="5">轉帳送出</li></ol>
+
+<div class="pane" data-p="1">
+<div class="lampintro">
+<p>虔心點亮一盞光明燈，祈願新的一年元辰光彩、身體健康、福慧增長、萬事吉祥。每年農曆八月初八土地公誕辰，誠摯歡迎十方善信共襄盛舉。</p>
+<ul class="facts"><li><b>NT$150</b><span>每人每座</span></li><li><b>572 座</b><span>開放總座數</span></li><li class="left"><b id="seatleft">—</b><span id="seatnote">剩餘名額</span></li></ul>
+</div>
+<div class="review notes">
+<h3>服務說明</h3>
+<dl>
+<dt>祈福燈種</dt><dd>光明燈，每人每座新臺幣 150 元，一次最多登記 9 位。燈首（NT$600，共 18 座）請洽本宮登記。</dd>
+<dt>安奉期間</dt><dd>一年，自宮慶（農曆八月）起安奉。</dd>
+<dt>付費方式</dt><dd>銀行轉帳至本宮帳戶（新竹農會），頁面提供轉帳QRCODE。</dd>
+<dt>申請流程</dt><dd>填寫聯絡人與祈福資料，確認後轉帳，再填寫匯款帳號末五碼送出。本宮確認收到款項後，才算完成登記。</dd>
+<dt>生辰</dt><dd>生日可不填。填國曆生日者，本頁會先換算農曆供參考，實際以本宮安奉為準。</dd>
+<dt>問題洽詢</dt><dd>本宮官方 LINE：<a href="https://lin.ee/viObdLq" target="_blank" rel="noopener">@803bihsj</a></dd>
+</dl>
+<p class="small">個人資料僅供本宮辦理光明燈登記、聯絡及核帳使用。實際名額以本宮確認為準。</p>
+</div>
+<p class="err" id="fullmsg" hidden></p>
+<div class="nav"><span class="small" id="seatupd" style="color:#e8cf9f;align-self:center"></span><button type="button" class="btn" id="to2">同意，開始登記</button></div>
+</div>
+
+<div class="pane" data-p="2" hidden>
+<form id="f2" novalidate>
+<p class="reqnote"><b>*</b> 為必填，其餘可不填。</p>
+<fieldset><legend>聯絡人資料</legend>
+<label>聯絡人姓名 *<input id="c_name" autocomplete="name"></label>
+<label>聯絡電話 *<input id="c_tel" inputmode="tel" autocomplete="tel" placeholder="例如 0912-345-678"></label>
+<label>電子郵件（可不填）<input id="c_mail" type="email" autocomplete="email"></label>
+<label class="wide">通訊地址（可不填）<input id="c_addr" autocomplete="street-address"></label>
+</fieldset>
+<p class="err" id="err2" hidden></p>
+<div class="nav"><button type="button" class="btn o2" id="back1">回說明</button><button type="submit" class="btn">下一步：祈福資料</button></div>
+</form>
+</div>
+
+<div class="pane" data-p="3" hidden>
+<form id="f3" novalidate>
+<p class="reqnote"><b>*</b> 為必填；性別、生日可不填。</p>
+<label class="same"><input type="checkbox" id="same"> 同聯絡人</label>
+<div id="people"></div>
+<div class="cart" id="cart"></div>
+<p class="err" id="err3" hidden></p>
+<div class="nav"><button type="button" class="btn o2" id="back2">上一步</button><span class="addrm"><button type="button" class="btn o2" id="minus">少一人</button><button type="button" class="btn o2" id="plus">加一人</button></span><button type="submit" class="btn">下一步：確認</button></div>
+</form>
+</div>
+
+<div class="pane" data-p="4" hidden>
+<p class="checkwarn">請大家仔細確認以下表單內容無誤，再進行轉帳。</p>
+<div class="review" id="review"></div>
+<label class="wide notefield">備註<input id="p_note" placeholder="有其他事項請寫在這裡"></label>
+<label class="agree"><input type="checkbox" id="agree"> 我已確認以上資料無誤</label>
+<div class="nav"><button type="button" class="btn o2" id="back3">上一步</button><button type="button" class="btn" id="to5" disabled>下一步：轉帳付款</button></div>
+</div>
+
+<div class="pane" data-p="5" hidden>
+<form id="f5" novalidate>
+<div class="bank"><h3>轉帳付款</h3>
+<p class="seatwarn">轉帳前，請先到<a href="https://docs.google.com/forms/d/e/1FAIpQLSdgaj1hITSTJO-ztWV-eQr8SFZEWc56lEFx8iOQfCrX-BIbpg/viewform" target="_blank" rel="noopener">本宮登記表</a>看最上方的即時剩餘名額，確認還有位置再轉帳。</p>
+<p class="ordno">登記編號 <b id="ordno"></b><br><small>轉帳時若可填「轉帳備註」，請填這組編號，方便本宮對帳。</small></p>
+<dl><dt>銀行</dt><dd>新竹農會（代號 940）</dd><dt>帳號</dt><dd><b>94001011002742</b> <button type="button" class="copy" id="copyacct">複製帳號</button></dd><dt>應匯金額</dt><dd><b id="due"></b></dd></dl>
+<div class="twqr"><img id="qrimg" alt="轉帳 QR Code：新竹農會 94001011002742" width="180" height="180"><div><h4>轉帳QRCODE</h4>
+<p>打開您銀行 App 的「掃碼轉帳／TWQR」，掃這個 QR Code，就會帶入本宮帳號<span id="qramt"></span>。</p>
+<p class="small">用手機看這頁時：長按 QR Code 存到相簿，再到銀行 App 選「從相簿讀取」。少數銀行不會帶入金額，請確認金額後再轉出。</p></div></div>
+</div>
+<fieldset><legend>轉帳後，請填寫匯款資料（* 為必填）</legend>
+<label>匯款日期 *<input id="p_date" type="date"></label>
+<label>匯款金額 *<input id="p_amt" inputmode="numeric"></label>
+<label>匯款帳號末五碼 *<input id="p_l5" inputmode="numeric" maxlength="5" placeholder="5 位數字，含開頭的 0"></label>
+</fieldset>
+<p class="err" id="err5" hidden></p>
+<div class="nav"><button type="button" class="btn o2" id="back4">上一步</button><button type="submit" class="btn">送出登記</button></div>
+</form>
+</div>
+
+<div class="pane" data-p="6" hidden>
+<div class="done"><svg viewBox="0 0 60 80" width="60" height="80" aria-hidden="true"><line x1="30" y1="0" x2="30" y2="12" stroke="#d9a93b" stroke-width="3"/><rect x="18" y="10" width="24" height="5" fill="#d9a93b"/><ellipse cx="30" cy="42" rx="22" ry="28" fill="#e63b2e"/><ellipse cx="24" cy="34" rx="5" ry="11" fill="#fff" opacity=".35"/><rect x="18" y="68" width="24" height="5" fill="#d9a93b"/><text x="30" y="48" text-anchor="middle" font-size="18" font-weight="900" fill="#f1d48a" font-family="Noto Serif TC,serif">福</text></svg>
+<h3>最後一步：提交申請表</h3>
+<p class="checkwarn">請確認表單內容無誤，再按表單最下方的「提交」。</p>
+<p class="ordno2">登記編號 <b id="ordno2"></b></p>
+<p id="donetxt"></p>
+<p><a class="btn" id="openform" href="#lamp" target="_blank" rel="noopener">提交申請表</a></p>
+<p class="small" style="color:#e8cf9f">若跳出「開啟外部連結」的視窗，請按「開啟連結」，就會打開本宮的 Google 申請表。</p>
+<p>本宮確認收到款項後，才算完成登記。建議將本頁截圖留存。</p>
+<p class="linetip">📱 轉帳完成後，將畫面截圖傳到<a href="https://lin.ee/viObdLq" target="_blank" rel="noopener">官方 LINE @803bihsj</a>，以利加快核帳速度。</p>
+<p><button type="button" class="btn o2" id="copysum">複製登記內容</button></p>
+<p>有問題請洽本宮官方 LINE：<a href="https://lin.ee/viObdLq" target="_blank" rel="noopener">@803bihsj</a></p>
+<div class="nav" style="justify-content:center"><button type="button" class="btn o2" id="back5">回上一步</button><button type="button" class="btn o2" id="again">再登記一筆</button></div>
+<p class="foot">曲溪福安宮 敬祝　闔家平安・吉祥如意</p></div>
+</div>
+</div></section>
+
+<section class="pad" id="history"><div class="wrap">
+<div class="h2"><h2>本宮沿革</h2><span>從一顆石頭到今天的福安宮</span></div>
+<div class="two">
+<div>
+<p>福安宮位於曲溪里七鄰的水圳上。因為廟旁有一條圳溝，地方上習慣稱這裡為「水圳頂」。</p>
+<p>本宮由庄民共同募款興建。早年庄民供奉一顆石頭作為土地公，後來才改奉金身，並配祀土地婆。</p>
+<p>廟原本坐南朝北，圳溝橫過廟口。後來村人建議廟口應面向水源頭，於是在民國六十五年（1976年）擴建，改為坐西朝東，延續至今。</p>
+</div>
+<ol class="tl">
+<li><b>供奉一顆石頭</b><p>庄民在圳溝旁以石頭奉祀土地公。</p></li>
+<li><b>眾人募建廟宇</b><p>庄民集資蓋廟，坐南朝北，圳溝橫過廟口。</p></li>
+<li><b>民國65年　擴建轉向</b><p>廟口改向水源頭，成為坐西朝東。</p></li>
+<li><b>改奉金身</b><p>土地公改奉金身，配祀土地婆。</p></li>
+</ol>
+</div>
+</div></section>
+
+<section class="pad alt" id="gods"><div class="wrap">
+<div class="h2"><h2>神明介紹</h2></div>
+<div class="three">
+<div class="plaque"><figure><img src="img/real-tudigong.jpg" alt="福德正神金身" loading="lazy" style="object-position:center 30%"></figure><h3>福德正神</h3><div class="role">主祀　俗稱土地公</div><p>守護地方平安、五穀豐收與生意興隆，是庄頭最親近的神明。福安宮的土地公最早以一顆石頭奉祀，後來改奉金身。</p></div>
+<div class="plaque"><figure><img src="img/real-center.jpg" alt="中龕福德正神與土地婆" loading="lazy" style="object-position:center 40%"></figure><h3>土地婆</h3><div class="role">配祀</div><p>與土地公一同受奉祀，守護曲溪里的家家戶戶。</p></div>
+<div class="plaque"><figure><img src="img/real-xuantian.jpg" alt="玄天上帝神龕，背景為麒麟" loading="lazy" style="object-position:center 55%"></figure><h3>玄天上帝</h3><div class="role">同祀　俗稱上帝公</div><p>北方守護神，信眾祈求驅邪鎮煞、平安順遂。</p></div>
+<div class="plaque"><figure><img src="img/real-mazu.jpg" alt="媽祖娘娘神龕，背景為鳳凰" loading="lazy" style="object-position:center 45%"></figure><h3>媽祖娘娘</h3><div class="role">同祀　天上聖母</div><p>海上與鄉里的守護女神，慈悲護佑信眾出入平安。</p></div>
+<div class="plaque"><figure><img src="img/real-huye.jpg" alt="神案下的虎爺，兩旁蓮花燈" loading="lazy" style="object-position:center 60%"></figure><h3>虎爺</h3><div class="role">同祀　供奉於神案下</div><p>土地公的坐騎與護法，民間相信能守護孩童、招財納福。</p></div>
+</div>
+</div></section>
+
+
+
+<section class="pad" id="festivals"><div class="wrap">
+<div class="h2"><h2>年度祭典</h2><span>依台灣農曆，國曆為 2027 年對照；詳細時間以廟方公告為準</span></div>
+<div class="three">
+<div class="card"><div class="when">農曆二月初二</div><div class="greg">2027年3月9日（二）</div><h3>福德正神聖誕</h3><p>土地公生日，俗稱「頭牙」，歡迎信眾回宮祈福。</p></div>
+<div class="card"><div class="when">農曆三月初三</div><div class="greg">2027年4月9日（五）</div><h3>玄天上帝聖誕</h3><p>恭祝上帝公聖誕，信眾前來參拜。</p></div>
+<div class="card"><div class="when">農曆三月廿三</div><div class="greg">2027年4月29日（四）</div><h3>天上聖母聖誕</h3><p>恭祝媽祖娘娘聖誕，信眾前來參拜。</p></div>
+<div class="card hl"><div class="when">農曆八月初八</div><div class="greg">2027年9月8日（三）</div><h3>宮慶・恭請都城隍爺</h3><p>福安宮宮慶，慶典為期一週，恭請新竹都城隍爺巡庄遶境，里內巡守隊協助交管，沿路信眾準備美食共襄盛舉。</p></div>
+<div class="card"><div class="when">每年八月</div><h3>擲筊選爐主、頭家</h3><p>由信眾擲筊選出新一年的爐主一位、頭家四位，負責一年的祭祀事務。</p></div>
+<div class="card"><div class="when">每年八月</div><h3>豬公會祭祀</h3><p>豬公會會員以豬公祭拜土地公，祭拜後會員可分領供品。每年約 150–200 份，請於農曆八月初八前報名。</p></div>
+</div>
+</div></section>
+
+<section class="pad alt" id="tradition"><div class="wrap">
+<div class="h2"><h2>庄頭傳統</h2><span>管理委員會與庄民一同照顧</span></div>
+<div class="two">
+<div>
+<p>福安宮由眾人募建，現由曲溪福安宮管理委員會管理。每年八月擲筊選出爐主、副爐主與頭家，凡是繳交丁口錢的信眾，都可以參加擲筊。丁口錢與光明燈費用由管委會的會計收取。</p>
+<p>另外有「豬公會」，每年約 150 到 200 份（依當年報名人數而定），請在農曆八月初八前報名，會員繳交會費，八月一同以豬公祭拜。</p>
+<p><b>丙午年（2026）值年爐主</b>：爐主 林家宏、副爐主 郭承錞；頭家 洪文珍、陳建名、邱梓宸、蔡金水。宮慶農曆八月初八，聘請新竹南門顯應壇讀疏演戲。（依本宮爐主公告）</p>
+</div>
+<div class="roles">
+<div><b>1 位</b><span>爐主</span><p>安排演戲、負責祭祀。</p></div>
+<div><b>1 位</b><span>副爐主</span><p>協助爐主辦理祭典。</p></div>
+<div><b>4 位</b><span>頭家</span><p>協助爐主，負責搭戲棚。</p></div>
+<div><b>會計</b><span>管理委員會</span><p>收丁口錢與光明燈費用。</p></div>
+<div><b>150–200 份</b><span>豬公會</span><p>農曆八月初八前報名，八月以豬公祭拜，祭後分領供品。</p></div>
+</div>
+</div>
+</div></section>
+
+<section class="pad" id="photos"><div class="wrap">
+<div class="h2"><h2>相簿</h2><span>2026 年 9 月遶境當日拍攝</span></div>
+<div class="filters" role="tablist" aria-label="照片分類">
+<button type="button" data-f="all" aria-pressed="true">全部</button>
+<button type="button" data-f="temple" aria-pressed="false">廟宇</button>
+<button type="button" data-f="gods" aria-pressed="false">神明</button>
+<button type="button" data-f="parade" aria-pressed="false">遶境</button>
+</div>
+<div class="album" id="album"></div>
+<p class="credit">照片來源：Facebook「咚咚鏘快門」相簿〈2026新竹曲溪里福安宮。恭請新竹都城隍公爺巡庄遶境0912〉。</p>
+<div class="lb" id="lb" hidden><button type="button" class="x" id="lbx" aria-label="關閉">×</button><img id="lbimg" alt=""><p id="lbcap"></p></div>
+</div></section>
+
+<section class="pad findsec" id="find"><div class="wrap">
+<div class="h2"><h2>線上找光明燈</h2><span>走進 3D 福安宮，找到您的那一盞燈</span></div>
+<div class="findgrid">
+<a class="findpic" href="https://claude.ai/artifact/U9e7Pa3NJJBomucwZC1DzV" target="_blank" rel="noopener"><img src="img/lamp3d.jpg" alt="3D 福安宮：阿福與小安站在拜亭前，後方是天公爐與正殿" width="1280" height="460"></a>
+<div>
+<p>點了光明燈，想看看自己的燈在哪裡？輸入姓名或燈號，選阿福或小安當嚮導，就會帶您走到燈前。</p>
+<ul class="findlist"><li>依姓名或燈號搜尋光明燈與燈首</li><li>在廟裡走走，向福德正神拜拜</li><li>和 Q 版神明聊天、聽故事</li></ul>
+<p><a class="btn" href="https://claude.ai/artifact/U9e7Pa3NJJBomucwZC1DzV" target="_blank" rel="noopener">開始找燈</a></p>
+<p class="small2">手機、電腦都能玩，建議用較新的瀏覽器開啟。</p>
+</div></div>
+</div></section>
+
+<section class="pad alt" id="visit"><div class="wrap">
+<div class="h2"><h2>參拜交通</h2></div>
+<div class="two">
+<dl class="info">
+<dt>地址</dt><dd>新竹市北區曲溪里成德路8號</dd>
+<dt>開放時間</dt><dd>每日早上 5:30 開放</dd>
+<dt>聯絡電話</dt><dd>里長 謝瑞銘　<a href="tel:0910084817">0910-084-817</a><br>許委員　<a href="tel:0918058720">0918-058-720</a><br>許委員　<a href="tel:0933790083">0933-790-083</a></dd>
+<dt>官方 LINE</dt><dd><a href="https://lin.ee/viObdLq" target="_blank" rel="noopener">@803bihsj</a></dd>
+<dt>參拜提醒</dt><dd>拜拜時請保持廟內整潔，香枝請插好。</dd>
+</dl>
+<div class="mapbox"><b>新竹市北區成德路8號</b><span>曲溪里七鄰，水圳旁</span><a class="btn" style="align-self:flex-start" href="https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E7%AB%B9%E5%B8%82%E5%8C%97%E5%8D%80%E6%88%90%E5%BE%B7%E8%B7%AF8%E8%99%9F">在 Google 地圖開啟</a></div>
+</div>
+</div></section>
+
+<footer class="pad"><div class="wrap">
+<div><div class="name">曲溪里福安宮</div>新竹市北區曲溪里成德路8號</div>
+<div>電話 <a href="tel:0910084817" style="color:#f1dcb4">0910-084-817</a>（里長 謝瑞銘）、<a href="tel:0918058720" style="color:#f1dcb4">0918-058-720</a>、<a href="tel:0933790083" style="color:#f1dcb4">0933-790-083</a>（許委員）　官方 LINE <a href="https://lin.ee/viObdLq" target="_blank" rel="noopener" style="color:#f1dcb4">@803bihsj</a></div>
+<div class="src">沿革資料參考：新竹市政府《新竹市志》卷二住民志（1997）。標示「待補」的項目尚待廟方提供。</div>
+</div></footer>
+
+<script id="seatdata" type="application/json">{"left":45,"total":572,"booked":527,"status":"開放登記","updated":"2026/12/12 19:12"}</script>
+<script>
+{
+const el=document.getElementById('scene-drawn')||document.createElement('div');
+const c={sky1:'#7a1515',sky2:'#5c0f10',roof:'#2a0d07',wall:'#b8352a',gold:'#d9a93b',ground:'#3d0c0b',water:'#7a1515'};
+function draw(){
+ const W=el.clientWidth,H=el.clientHeight;if(!W||!H)return;
+ const cx=W/2,base=H*.86,s=Math.min(W*.9,H*.95)/300;
+ const w=300*s,wh=110*s,rh=70*s,x=cx-w/2,y=base-wh,ry=y-4*s;
+ let seed=7;const r=()=>(seed=seed*16807%2147483647)/2147483647;
+ let t=`<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.sky1}"/><stop offset="1" stop-color="${c.sky2}"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#g)"/>`;
+ for(let i=0;i<30;i++)t+=`<circle cx="${r()*W}" cy="${r()*H*.45}" r="${1+r()*2}" fill="${c.gold}" opacity="${.15+r()*.4}"/>`;
+ t+=`<rect x="0" y="${base}" width="${W}" height="${H-base}" fill="${c.ground}"/>`;
+ t+=`<rect x="0" y="${H*.92}" width="${W}" height="${H*.08}" fill="#4a1010"/>`;
+ for(let i=10;i<W;i+=44)t+=`<path d="M${i} ${H*.955} q11 -5 22 0" stroke="${c.gold}" stroke-opacity=".45" stroke-width="2" fill="none"/>`;
+ t+=`<ellipse cx="${cx}" cy="${base+4*s}" rx="${w*.7}" ry="${10*s}" fill="#000" opacity=".2"/>`;
+ t+=`<rect x="${x+20*s}" y="${y}" width="${w-40*s}" height="${wh}" fill="${c.wall}"/>`;
+ t+=`<rect x="${x+20*s}" y="${y}" width="${(w-40*s)*.18}" height="${wh}" fill="#000" opacity=".12"/>`;
+ [-1,1].forEach(k=>t+=`<rect x="${cx+k*104*s-7*s}" y="${y}" width="${14*s}" height="${wh}" fill="${c.roof}" opacity=".55"/>`);
+ t+=`<rect x="${cx-34*s}" y="${y+30*s}" width="${68*s}" height="${wh-30*s}" fill="${c.roof}" rx="${3*s}"/>`;
+ t+=`<rect x="${cx-26*s}" y="${y+40*s}" width="${52*s}" height="${wh-40*s}" fill="${c.gold}" opacity=".22"/>`;
+ t+=`<circle cx="${cx}" cy="${y+72*s}" r="${7*s}" fill="${c.gold}" opacity=".7"/>`;
+ [-1,1].forEach(k=>{t+=`<rect x="${cx+k*72*s-14*s}" y="${y+38*s}" width="${28*s}" height="${30*s}" fill="${c.roof}" opacity=".85"/>`;for(let j=1;j<4;j++)t+=`<line x1="${cx+k*72*s-14*s+j*7*s}" y1="${y+38*s}" x2="${cx+k*72*s-14*s+j*7*s}" y2="${y+68*s}" stroke="${c.gold}" stroke-width="${1.2*s}" opacity=".6"/>`;});
+ t+=`<rect x="${cx-42*s}" y="${y+6*s}" width="${84*s}" height="${20*s}" fill="${c.gold}"/><text x="${cx}" y="${y+21.5*s}" text-anchor="middle" font-family="Noto Serif TC,serif" font-weight="900" font-size="${14*s}" letter-spacing="${3*s}" fill="${c.roof}">福安宮</text>`;
+ t+=`<path d="M${x-14*s} ${ry} Q${cx} ${ry-14*s} ${x+w+14*s} ${ry} L${x+w-24*s} ${ry-rh*.55} Q${cx} ${ry-rh*.7} ${x+24*s} ${ry-rh*.55} Z" fill="${c.roof}"/>`;
+ t+=`<path d="M${x-14*s} ${ry} q${-14*s} ${-6*s} ${-10*s} ${-26*s}" stroke="${c.roof}" stroke-width="${7*s}" fill="none" stroke-linecap="round"/><path d="M${x+w+14*s} ${ry} q${14*s} ${-6*s} ${10*s} ${-26*s}" stroke="${c.roof}" stroke-width="${7*s}" fill="none" stroke-linecap="round"/>`;
+ t+=`<path d="M${x+30*s} ${ry-rh*.55} L${cx} ${ry-rh} L${x+w-30*s} ${ry-rh*.55}" stroke="${c.gold}" stroke-width="${4*s}" fill="none"/>`;
+ t+=`<circle cx="${cx}" cy="${ry-rh-6*s}" r="${8*s}" fill="${c.gold}"/>`;
+ [-1,1].forEach(k=>t+=`<g class="lamp"><line x1="${cx+k*58*s}" y1="${ry+2*s}" x2="${cx+k*58*s}" y2="${ry+16*s}" stroke="${c.roof}" stroke-width="${2*s}"/><ellipse cx="${cx+k*58*s}" cy="${ry+28*s}" rx="${11*s}" ry="${14*s}" fill="#e63b2e"/><rect x="${cx+k*58*s-6*s}" y="${ry+13*s}" width="${12*s}" height="${3*s}" fill="${c.gold}"/><ellipse cx="${cx+k*58*s-3*s}" cy="${ry+24*s}" rx="${3*s}" ry="${6*s}" fill="#fff" opacity=".35"/></g>`);
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${t}</svg>`;
+}
+const ro=new ResizeObserver(draw);ro.observe(el);
+const photos=[
+{f:'p61',c:'temple',t:'福安宮廟宇外觀'},
+{f:'p62',c:'temple',t:'正殿神龕'},
+{f:'p63',c:'temple',t:'正殿供桌'},
+{f:'p64',c:'gods',t:'土地公神像'},
+{f:'p65',c:'gods',t:'土地公金身'},
+{f:'p66',c:'gods',t:'媽祖娘娘'},
+{f:'p48',c:'parade',t:'神轎上的神尊'},
+{f:'p16',c:'parade',t:'神轎雕花'},
+{f:'p22',c:'parade',t:'遶境神將'}];
+const lab={temple:'廟宇',gods:'神明',parade:'遶境'};
+const album=document.getElementById('album');
+album.innerHTML=photos.map((p,i)=>`<figure data-c="${p.c}" data-i="${i}"><img src="img/${p.f}.jpg" alt="${p.t}" loading="lazy"><figcaption>${p.t}<small>${lab[p.c]}</small></figcaption></figure>`).join('');
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ album.querySelectorAll('figure').forEach(fg=>fg.hidden=!(b.dataset.f==='all'||fg.dataset.c===b.dataset.f));}));
+const lb=document.getElementById('lb'),li=document.getElementById('lbimg'),lc=document.getElementById('lbcap');
+album.addEventListener('click',e=>{const fg=e.target.closest('figure');if(!fg)return;const p=photos[fg.dataset.i];li.src=`img/${p.f}.jpg`;li.alt=p.t;lc.textContent=p.t;lb.hidden=false;});
+const close=()=>{lb.hidden=true};
+document.getElementById('lbx').addEventListener('click',close);
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+/* ---- 線上點燈：流程參考大廟線上點燈，資料最後帶入本宮 Google 表單由信眾按「提交」 ---- */
+// 表單題目代號（entry.xxxx）。由「取得預先填入的連結」得到後填入；空著時改用「複製資料＋開啟表單」。
+const GF={url:'https://docs.google.com/forms/d/e/1FAIpQLSdgaj1hITSTJO-ztWV-eQr8SFZEWc56lEFx8iOQfCrX-BIbpg/viewform',
+ id:{contact:'101803548',email:'1357668359',count:'1248118777',names:'1960439149',tel:'1306424904',addr:'1466103989',date:'349655824',amount:'769280855',last5:'552990237',note:'164941224'}};
+const SEAT=(()=>{try{return JSON.parse(document.getElementById('seatdata').textContent)}catch(e){return null}})();
+const CLOSED=['額滿截止','超額登記','暫停登記','停止登記'];
+const LEFT=SEAT&&Number.isFinite(SEAT.left)?SEAT.left:null,OPEN=!SEAT||(!CLOSED.includes(SEAT.status)&&(LEFT===null||LEFT>0));
+const PRICE=150,MAXN=Math.max(1,Math.min(9,LEFT===null?9:LEFT)),ACCT='94001011002742';
+let ord='';
+function mkord(){const d=new Date(),p=n=>String(n).padStart(2,'0'),c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let r='';for(let i=0;i<4;i++)r+=c[Math.floor(Math.random()*c.length)];return `FA${d.getFullYear()-1911}${p(d.getMonth()+1)}${p(d.getDate())}-${r}`;}
+let ppl=[{}];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=v=>'NT$ '+v.toLocaleString('zh-TW');
+const val=id=>$(id).value.trim();
+const opts=(a,b,sel,lab)=>`<option value="">${lab}</option>`+Array.from({length:Math.abs(b-a)+1},(_,i)=>a<b?a+i:a-i).map(v=>`<option ${String(v)===String(sel)?'selected':''}>${v}</option>`).join('');
+function go(s){document.querySelectorAll('#lamp .pane').forEach(p=>p.hidden=+p.dataset.p!==s);
+ document.querySelectorAll('#steps li').forEach(li=>{const k=+li.dataset.s;li.className=k===Math.min(s,5)?'on':k<s?'ok':''});
+ $('lamp').scrollIntoView({behavior:'smooth',block:'start'});}
+function err(id,msg){$(id).textContent=msg;$(id).hidden=!msg;return !msg;}
+/* 生日換算 */
+function conv(p){if(!p.y||!p.m||!p.d||!window.Solar)return '';
+ try{const Y=+p.y+1911;
+  if(p.cal==='農曆'){const s=Lunar.fromYmd(Y,p.leap?-p.m:+p.m,+p.d).getSolar();return `國曆 民國${s.getYear()-1911}年${s.getMonth()}月${s.getDay()}日`;}
+  const l=Solar.fromYmd(Y,+p.m,+p.d).getLunar();if(l.getYear()&&Solar.fromYmd(Y,+p.m,+p.d).getDay()!==+p.d)return '日期不存在';
+  return `農曆 民國${l.getYear()-1911}年${l.getMonth()<0?'閏':''}${Math.abs(l.getMonth())}月${l.getDay()}日（${l.getYearInGanZhi()}年・肖${l.getYearShengXiao()}）`;}catch(e){return '日期不存在';}}
+function bstr(p){if(!p.y||!p.m||!p.d)return '';return `${p.cal}民國${p.y}年${p.cal==='農曆'&&p.leap?'閏':''}${p.m}月${p.d}日`;}
+function renderPeople(){
+ $('people').innerHTML=ppl.map((p,i)=>`<fieldset class="person" data-i="${i}"><legend><span class="num">${i+1}</span>祈福者</legend>
+<label class="wide">祈福者姓名 *<input name="n" value="${esc(p.n||'')}" placeholder="一座燈限填一人"></label>
+<div class="radio"><span>性別（可不填）</span><label><input type="radio" name="sx${i}" value="男" ${p.sx==='男'?'checked':''}>男</label><label><input type="radio" name="sx${i}" value="女" ${p.sx==='女'?'checked':''}>女</label></div>
+<div class="radio"><span>生日（可不填）</span><label><input type="radio" name="cal${i}" value="國曆" ${p.cal!=='農曆'?'checked':''}>國曆</label><label><input type="radio" name="cal${i}" value="農曆" ${p.cal==='農曆'?'checked':''}>農曆</label><label class="leap" ${p.cal==='農曆'?'':'hidden'}><input type="checkbox" name="leap" ${p.leap?'checked':''}>閏月</label></div>
+<div class="ymd wide">民國<select name="y" aria-label="民國年">${opts(115,1,p.y,'年')}</select>年<select name="m" aria-label="月">${opts(1,12,p.m,'月')}</select>月<select name="d" aria-label="日">${opts(1,p.cal==='農曆'?30:31,p.d,'日')}</select>日<small class="conv">${esc(conv(p))}</small></div>
+</fieldset>`).join('');
+ $('cart').textContent=`共 ${ppl.length} 位，光明燈 ${ppl.length} 座，合計 ${money(ppl.length*PRICE)}`;
+ $('minus').disabled=ppl.length<=1;$('plus').disabled=ppl.length>=MAXN;}
+function read(){ppl=[...document.querySelectorAll('#people .person')].map(f=>{const i=f.dataset.i,q=s=>f.querySelector(s);
+ return{n:q('[name=n]').value.trim(),sx:(q(`[name=sx${i}]:checked`)||{}).value||'',cal:q(`[name=cal${i}]:checked`).value,leap:q('[name=leap]').checked,y:q('[name=y]').value,m:q('[name=m]').value,d:q('[name=d]').value}});}
+$('people').addEventListener('change',e=>{read();const f=e.target.closest('.person');if(!f)return;
+ if(e.target.name&&e.target.name.startsWith('cal')){renderPeople();return;}
+ f.querySelector('.conv').textContent=conv(ppl[+f.dataset.i]);});
+$('plus').addEventListener('click',()=>{read();if(ppl.length<MAXN)ppl.push({});renderPeople();});
+$('minus').addEventListener('click',()=>{read();if(ppl.length>1)ppl.pop();renderPeople();});
+$('same').addEventListener('change',()=>{read();if($('same').checked){ppl[0].n=val('c_name');}renderPeople();});
+$('to2').addEventListener('click',()=>go(2));
+$('back1').addEventListener('click',()=>go(1));
+$('f2').addEventListener('submit',e=>{e.preventDefault();let m='';
+ if(!val('c_name'))m='請填寫聯絡人姓名。';
+ else if(!/^[0-9+\-()# ]{8,}$/.test(val('c_tel')))m='請填寫正確的聯絡電話。';
+ else if(val('c_mail')&&!/^\S+@\S+\.\S+$/.test(val('c_mail')))m='電子郵件格式不正確。';
+ if(!err('err2',m))return;renderPeople();go(3);});
+$('back2').addEventListener('click',()=>{read();go(2)});
+$('f3').addEventListener('submit',e=>{e.preventDefault();read();
+ const miss=ppl.findIndex(p=>!p.n),half=ppl.findIndex(p=>(p.y||p.m||p.d)&&!(p.y&&p.m&&p.d)),bad=ppl.findIndex(p=>conv(p)==='日期不存在');
+ let m='';if(miss>=0)m=`第 ${miss+1} 位的祈福者姓名還沒填。`;else if(half>=0)m=`第 ${half+1} 位的生日請填完整，或全部留空。`;else if(bad>=0)m=`第 ${bad+1} 位的生日日期不存在，請再確認。`;
+ if(!err('err3',m))return;
+ const n=ppl.length;
+ $('review').innerHTML=`<h3>確認申請內容</h3><dl><dt>聯絡人</dt><dd>${esc(val('c_name'))}</dd><dt>聯絡電話</dt><dd>${esc(val('c_tel'))}</dd>${val('c_mail')?`<dt>電子郵件</dt><dd>${esc(val('c_mail'))}</dd>`:''}${val('c_addr')?`<dt>通訊地址</dt><dd>${esc(val('c_addr'))}</dd>`:''}</dl>
+<table><thead><tr><th>#</th><th>祈福者</th><th>生日</th><th>燈別</th><th>金額</th></tr></thead><tbody>${ppl.map((p,i)=>`<tr><td>${i+1}</td><td>${esc(p.n)}${p.sx?`（${p.sx}）`:''}</td><td>${bstr(p)?esc(bstr(p))+'<br><small>'+esc(conv(p))+'</small>':'—'}</td><td>光明燈</td><td>${money(PRICE)}</td></tr>`).join('')}</tbody></table>
+<div class="tot">光明燈 ${n} 座　總金額 ${money(n*PRICE)}</div>`;
+ $('agree').checked=false;$('to5').disabled=true;go(4);});
+$('agree').addEventListener('change',()=>{$('to5').disabled=!$('agree').checked});
+$('back3').addEventListener('click',()=>go(3));
+function drawQR(amt){try{if(!window.qrcode)return;qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];
+ const q=qrcode(0,'M');q.addData(`TWQRP://個人轉帳/158/02/V1?D1=${amt}00&D5=940&D6=00${ACCT}&D10=901`,'Byte');q.make();
+ $('qrimg').src=q.createDataURL(6,2);$('qramt').textContent=`，金額 ${money(amt)}`;}catch(e){}}
+$('to5').addEventListener('click',()=>{if(!ord)ord=mkord();$('ordno').textContent=ord;const t=ppl.length*PRICE;$('due').textContent=money(t);if(!$('p_amt').dataset.edited)$('p_amt').value=t;drawQR(t);go(5);});
+$('p_amt').addEventListener('input',()=>$('p_amt').dataset.edited=1);
+$('copyacct').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(ACCT);$('copyacct').textContent='已複製'}catch(e){$('copyacct').textContent='請長按帳號複製'}});
+$('back4').addEventListener('click',()=>go(4));
+const LABEL={contact:'聯絡人姓名',email:'電子郵件',count:'光明燈登記數',names:'點燈祈福者姓名',tel:'聯絡電話',addr:'通訊地址',date:'匯款日期',amount:'匯款金額',last5:'匯款帳號末五碼',note:'其他備註'};
+function data(){const extra=ppl.filter(p=>p.sx||bstr(p)).map(p=>`${p.n}${p.sx?' '+p.sx:''}${bstr(p)?' '+bstr(p)+(p.cal==='國曆'?'（'+conv(p).replace(/（.*$/,'')+'）':''):''}`);
+ const note=['登記編號：'+ord,val('p_note'),extra.length?'祈福者生辰：'+extra.join('；'):''].filter(Boolean).join('\n');
+ return{contact:val('c_name'),email:val('c_mail'),count:String(ppl.length),names:ppl.map(p=>p.n).join('\n'),tel:val('c_tel'),addr:val('c_addr')||'未提供',date:$('p_date').value,amount:val('p_amt'),last5:val('p_l5'),note};}
+const ready=()=>Object.keys(LABEL).filter(k=>k!=='email'&&k!=='note').every(k=>GF.id[k]);
+function link(d){if(!ready())return GF.url;
+ return GF.url+'?usp=pp_url&'+Object.keys(LABEL).filter(k=>d[k]&&GF.id[k]).map(k=>'entry.'+GF.id[k]+'='+encodeURIComponent(d[k])).join('&');}
+const text=d=>Object.keys(LABEL).map(k=>`${LABEL[k]}：${k==='names'?ppl.map(p=>p.n).join('、'):d[k]||'（未填）'}`).join('\n');
+$('f5').addEventListener('submit',e=>{e.preventDefault();let m='';
+ const td=new Date(),t=`${td.getFullYear()}-${String(td.getMonth()+1).padStart(2,'0')}-${String(td.getDate()).padStart(2,'0')}`;
+ if(!$('p_date').value)m='請填寫匯款日期。';else if($('p_date').value>t)m='匯款日期不能晚於今天。';
+ else if(!/^\d+$/.test(val('p_amt')))m='請填寫匯款金額（數字）。';
+ else if(!/^\d{5}$/.test(val('p_l5')))m='匯款帳號末五碼請輸入 5 位數字，包含開頭的 0。';
+ if(!err('err5',m))return;
+ const d=data();$('openform').href=link(d);
+ if(ready())$('donetxt').textContent='按下方「提交申請表」，資料都已幫您填好。請確認表單內容無誤後，按表單最下方的「提交」，才算送出。';
+ else{$('donetxt').textContent='請按下方「提交申請表」，依您剛才確認的資料填寫，確認無誤後按「提交」才算送出。';
+  navigator.clipboard.writeText(text(d)).then(()=>{$('donetxt').textContent='您的資料已複製。'+$('donetxt').textContent},()=>{});}
+ $('ordno2').textContent=ord;go(6);setTimeout(()=>{try{localStorage.removeItem(KEY)}catch(e){}},0);});
+$('back5').addEventListener('click',()=>go(5));
+$('again').addEventListener('click',()=>{ord='';try{localStorage.removeItem(KEY)}catch(e){}ppl=[{}];['f2','f3','f5'].forEach(f=>$(f).reset());$('p_note').value='';delete $('p_amt').dataset.edited;go(1);});
+$('copysum').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text(data()));$('copysum').textContent='已複製'}catch(e){$('copysum').textContent='無法複製，請截圖'}});
+/* 草稿：重新整理不會弄丟資料（只存在這台裝置） */
+const KEY='fuan-lamp-draft';const F=['c_name','c_tel','c_mail','c_addr','p_note','p_date','p_l5'];
+function save(){if(!document.querySelector('#lamp .pane[data-p="6"]').hidden)return;try{read2();localStorage.setItem(KEY,JSON.stringify({ppl,ord,f:Object.fromEntries(F.map(k=>[k,$(k).value]))}))}catch(e){}}
+function read2(){if(document.querySelector('#people .person'))read();}
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){ppl=d.ppl&&d.ppl.length?d.ppl:[{}];ord=d.ord||'';F.forEach(k=>{if(d.f&&d.f[k])$(k).value=d.f[k]});}}catch(e){}
+$('lamp').addEventListener('change',save);$('lamp').addEventListener('input',()=>{clearTimeout(window._sv);window._sv=setTimeout(save,500)});
+if(SEAT){$('seatleft').textContent=OPEN?`${LEFT} 座`:'已額滿';$('seatnote').textContent=OPEN?'剩餘名額':(SEAT.status||'暫停登記');
+ $('seatupd').textContent=`名額更新：${SEAT.updated}。此數字約每 2 小時更新，可能比實際多，實際名額以本宮登記表為準。`;}
+if(!OPEN){$('to2').disabled=true;$('fullmsg').textContent='今年光明燈已額滿，感謝您的支持。如有疑問請洽本宮官方 LINE。';$('fullmsg').hidden=false;}
+else if(SEAT&&(SEAT.status==='即將額滿'||SEAT.status==='轉人工控管')){$('fullmsg').textContent=`即將額滿，僅剩 ${LEFT} 座，請儘早登記。`;$('fullmsg').hidden=false;}
+document.querySelector('#steps li').className='on';
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lunar-javascript@1.7.8/lunar.js"></script>
+<script>
+(()=>{const c=document.getElementById('herofx');if(!c||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const x=c.getContext('2d');let W,H,P=[],S=[],run=true,loop=false;
+function rs(){const r=c.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=c.width=r.width*d;H=c.height=r.height*d;}
+rs();addEventListener('resize',rs);
+new IntersectionObserver(e=>{run=e[0].isIntersecting;if(run&&!loop){loop=true;requestAnimationFrame(f);}}).observe(c);
+function spark(){P.push({x:Math.random()*W,y:H*(.5+Math.random()*.5),r:(1.2+Math.random()*2.4)*W/1100,v:(.25+Math.random()*.45)*H/733,l:0,L:180+Math.random()*200,w:Math.random()*6.28});}
+function smoke(){S.push({x:W*(.5+(Math.random()-.5)*.03),y:H*.89,r:W*.006,v:H*.0016*(0.7+Math.random()*.6),dx:(Math.random()-.5)*W*.0003,l:0,L:130+Math.random()*70,ph:Math.random()*6.28});}
+function f(){if(!run){loop=false;return;}x.clearRect(0,0,W,H);
+if(P.length<40&&Math.random()<.3)spark();if(S.length<14&&Math.random()<.14)smoke();
+x.globalCompositeOperation='source-over';
+S=S.filter(p=>{p.l++;p.y-=p.v;p.x+=p.dx+Math.sin(p.l/40+p.ph)*W*.0006;p.r+=W*.00005;const a=Math.sin(Math.PI*p.l/p.L)*.13;
+const g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*3);g.addColorStop(0,`rgba(248,248,244,${a})`);g.addColorStop(1,'rgba(248,248,244,0)');x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,p.r*3,0,6.28);x.fill();return p.l<p.L;});
+x.globalCompositeOperation='lighter';
+P=P.filter(p=>{p.l++;p.y-=p.v;p.x+=Math.sin(p.l/30+p.w)*.35;const a=Math.max(0,Math.sin(Math.PI*p.l/p.L)*(.6+.4*Math.sin(p.l/6)));
+const g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*4);g.addColorStop(0,`rgba(255,226,140,${a})`);g.addColorStop(1,'rgba(255,190,80,0)');x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,p.r*4,0,6.28);x.fill();return p.l<p.L;});
+requestAnimationFrame(f);}
+})();
+</script>
+
+</body>
+</html>
