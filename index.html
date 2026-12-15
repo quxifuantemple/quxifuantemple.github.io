@@ -509,10 +509,11 @@ addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 // 表單題目代號（entry.xxxx）。由「取得預先填入的連結」得到後填入；空著時改用「複製資料＋開啟表單」。
 const GF={url:'https://docs.google.com/forms/d/e/1FAIpQLSdgaj1hITSTJO-ztWV-eQr8SFZEWc56lEFx8iOQfCrX-BIbpg/viewform',
  id:{contact:'101803548',email:'1357668359',count:'1248118777',names:'1960439149',tel:'1306424904',addr:'1466103989',date:'349655824',amount:'769280855',last5:'552990237',note:'164941224'}};
-const SEAT=(()=>{try{return JSON.parse(document.getElementById('seatdata').textContent)}catch(e){return null}})();
+const SEATCSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vSRvH942lz3KbnyKPS1P6y7Yn5S5ftAQvw_7A-TS8-THUtOmHCxXFFVlgJ1mLwKTBapO1bak56UjP_t/pub?gid=1044344538&single=true&output=csv';
+let SEAT=(()=>{try{return JSON.parse(document.getElementById('seatdata').textContent)}catch(e){return null}})();
 const CLOSED=['額滿截止','超額登記','暫停登記','停止登記'];
-const LEFT=SEAT&&Number.isFinite(SEAT.left)?SEAT.left:null,OPEN=!SEAT||(!CLOSED.includes(SEAT.status)&&(LEFT===null||LEFT>0));
-const PRICE=150,MAXN=Math.max(1,Math.min(9,LEFT===null?9:LEFT)),ACCT='94001011002742';
+let LEFT,OPEN,MAXN;function calcSeat(){LEFT=SEAT&&Number.isFinite(SEAT.left)?SEAT.left:null;OPEN=!SEAT||(!CLOSED.includes(SEAT.status)&&(LEFT===null||LEFT>0));MAXN=Math.max(1,Math.min(9,LEFT===null?9:LEFT));}calcSeat();
+const PRICE=150,ACCT='94001011002742';
 let ord='';
 function mkord(){const d=new Date(),p=n=>String(n).padStart(2,'0'),c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let r='';for(let i=0;i<4;i++)r+=c[Math.floor(Math.random()*c.length)];return `FA${d.getFullYear()-1911}${p(d.getMonth()+1)}${p(d.getDate())}-${r}`;}
 let ppl=[{}];
@@ -603,10 +604,17 @@ function save(){if(!document.querySelector('#lamp .pane[data-p="6"]').hidden)ret
 function read2(){if(document.querySelector('#people .person'))read();}
 try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){ppl=d.ppl&&d.ppl.length?d.ppl:[{}];ord=d.ord||'';F.forEach(k=>{if(d.f&&d.f[k])$(k).value=d.f[k]});}}catch(e){}
 $('lamp').addEventListener('change',save);$('lamp').addEventListener('input',()=>{clearTimeout(window._sv);window._sv=setTimeout(save,500)});
-if(SEAT){$('seatleft').textContent=OPEN?`${LEFT} 座`:'已額滿';$('seatnote').textContent=OPEN?'剩餘名額':(SEAT.status||'暫停登記');
- $('seatupd').textContent=`名額更新：${SEAT.updated}。此數字約每 2 小時更新，可能比實際多，實際名額以本宮登記表為準。`;}
-if(!OPEN){$('to2').disabled=true;$('fullmsg').textContent='今年光明燈已額滿，感謝您的支持。如有疑問請洽本宮官方 LINE。';$('fullmsg').hidden=false;}
+function showSeat(live){if(SEAT){$('seatleft').textContent=OPEN?`${LEFT} 座`:'已額滿';$('seatnote').textContent=OPEN?'剩餘名額':(SEAT.status||'暫停登記');
+ $('seatupd').textContent=live?'名額即時讀取本宮登記總表（約 5 分鐘內更新），實際名額以本宮確認為準。':`名額更新：${SEAT.updated}。此數字可能比實際多，實際名額以本宮登記表為準。`;}
+$('to2').disabled=!OPEN;$('fullmsg').hidden=true;
+if(!OPEN){$('fullmsg').textContent='今年光明燈已額滿，感謝您的支持。如有疑問請洽本宮官方 LINE。';$('fullmsg').hidden=false;}
 else if(SEAT&&(SEAT.status==='即將額滿'||SEAT.status==='轉人工控管')){$('fullmsg').textContent=`即將額滿，僅剩 ${LEFT} 座，請儘早登記。`;$('fullmsg').hidden=false;}
+if(document.querySelector('#people .person'))$('plus').disabled=ppl.length>=MAXN;}
+showSeat(false);
+/* 即時名額：讀本宮總表「座數控管」發布到網路的 CSV（GitHub 版可讀；Claude 版被擋時沿用上面的數字） */
+fetch(SEATCSV,{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{const m={};t.split(/\r?\n/).forEach(l=>{const c=l.split(',');if(c.length>1)m[c[0].replace(/"/g,'').trim()]=c[1].replace(/"/g,'').trim();});
+ const left=parseInt(m['剩餘可登記座數'],10),booked=parseInt(m['累計登記座數'],10),st=m['登記狀態'];
+ if(!Number.isFinite(left)||left>572||left<0||!st)return;SEAT={left,total:572,booked:Number.isFinite(booked)?booked:SEAT&&SEAT.booked,status:st,updated:''};calcSeat();showSeat(true);}).catch(()=>{});
 document.querySelector('#steps li').className='on';
 }
 </script>
