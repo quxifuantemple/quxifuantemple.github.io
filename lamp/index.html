@@ -150,7 +150,7 @@ body.talking #find,body.talking #findPill,body.talking #joy,body.talking #prayBt
 #loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#fff6df;font:700 18px "Noto Serif TC",serif;background:#2a2346}
 .hrow{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .lnk{background:none;border:0;color:var(--r);font:700 14px "Noto Sans TC";text-decoration:underline;cursor:pointer;min-height:36px;padding:0 4px}
-#fIntro{position:fixed;left:50%;top:42%;z-index:28;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 30px;border-radius:26px;background:linear-gradient(180deg,#ffe58a,#f0b93a);color:#6a1a0c;border:3px solid #fff6d0;box-shadow:0 0 0 6px rgba(240,185,58,.35),0 10px 34px rgba(0,0,0,.45);font:900 30px "Noto Serif TC",serif;cursor:pointer;text-align:center;animation:fiIn .45s cubic-bezier(.2,1.6,.4,1) both,fiGlow 1.1s ease-in-out .45s infinite alternate;max-width:calc(100vw - 32px)}
+#fIntro{position:fixed;left:50%;top:42%;z-index:28;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 30px;border-radius:26px;background:linear-gradient(180deg,#ffe58a,#f0b93a);color:#6a1a0c;border:3px solid #fff6d0;box-shadow:0 0 0 6px rgba(240,185,58,.35),0 10px 34px rgba(0,0,0,.45);font:900 30px "Noto Serif TC",serif;cursor:pointer;text-align:center;width:max-content;white-space:nowrap;animation:fiIn .45s cubic-bezier(.2,1.6,.4,1) both,fiGlow 1.1s ease-in-out .45s infinite alternate;max-width:calc(100vw - 32px)}
 #fIntro small{font:700 16px "Noto Sans TC",sans-serif;color:#7a2a10}
 #fIntro.fly{animation:none;transition:transform .75s cubic-bezier(.5,0,.3,1),opacity .75s ease-in;box-shadow:0 4px 14px rgba(0,0,0,.35)}
 @keyframes fiIn{from{transform:translate(-50%,-50%) scale(.3);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
@@ -1305,7 +1305,7 @@ function guideStep(t){const hl=$('hintL'),hr=$('hintR');if(!hl)return;
  if(!play){hintT0=-1;hintOn=0;}else if(hintT0<0){hintT0=t;hintOn=t+6;}
  const moved=hintLast&&Math.hypot(P.x-hintLast.x,P.z-hintLast.z)>.01;hintLast={x:P.x,z:P.z};
  hintIdle=moved||!front?0:hintIdle+dt;if(hintIdle>12){hintIdle=-999;hintOn=t+5;}if(moved&&hintIdle<0)hintIdle=0;
- const show=front&&t<hintOn;if(show&&hl.hidden){hl.hidden=hr.hidden=false;}hl.classList.toggle('off',!show);hr.classList.toggle('off',!show);
+ if(window.__fiBusy)hintOn=t+6;const show=front&&t<hintOn&&!window.__fiBusy;if(show&&hl.hidden){hl.hidden=hr.hidden=false;}hl.classList.toggle('off',!show);hr.classList.toggle('off',!show);
 GUIDE.forEach(o=>{if(o.m){const u=((t*1.4-o.ph)%4.95+4.95)%4.95;o.m.opacity=.45+.55*Math.max(0,1-Math.abs(u-1)*1.2);}else o.s.position.y=o.y+Math.sin(t*2+o.ph)*.18;});}
 /* ---------- the widened right side of the terrace (where the 金爐 shelter was): a 服務處 and two grand notice boards ---------- */
 const clickables=[];
@@ -3708,19 +3708,19 @@ function choose(k){const me=CH[k];CH[k==='boy'?'girl':'boy'].root.visible=false;
 /* Wayne 2026-12-21: elders didn't find 查詢光明燈. After picking a character it first pops up big in the middle for ~2 s,
    then flies to its usual place, glows a few times and a bubble points at it. Tapping it in the middle opens the search. */
 let fIntroDone=false;
-function findIntro(){if(fIntroDone)return;fIntroDone=true;const ph=isPhone();
+function findIntro(){if(fIntroDone)return;fIntroDone=true;window.__fiBusy=true;const ph=isPhone();
  const el=document.createElement('div');el.id='fIntro';el.innerHTML='🔍 查詢光明燈<small>點這裡搜尋光明燈</small>';document.body.appendChild(el);
- let gone=false;const done=open=>{if(gone)return;gone=true;el.remove();if(open){if(isPhone())fold(false);try{$('q').focus();}catch(_){}}};
+ let gone=false;const done=open=>{if(gone)return;gone=true;el.remove();if(open)window.__fiBusy=false;if(open){if(isPhone())fold(false);try{$('q').focus();}catch(_){}}};
  el.addEventListener('click',e=>{e.stopPropagation();done(true);});el.addEventListener('pointerdown',e=>e.stopPropagation());
- setTimeout(()=>{if(gone)return;const tg=isPhone()?$('findPill'):$('find');if(!tg||tg.hidden){done(false);return;}
+ setTimeout(()=>{if(gone)return;const tg=isPhone()?$('findPill'):$('find');if(!tg||tg.hidden){done(false);window.__fiBusy=false;return;}
   const a=el.getBoundingClientRect(),b=tg.getBoundingClientRect();const dx=(b.left+b.width/2)-(a.left+a.width/2),dy=(b.top+b.height/2)-(a.top+a.height/2),k=Math.min(1,b.width/a.width);
   el.classList.add('fly');el.style.transform=`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(${k})`;el.style.opacity='.25';
-  setTimeout(()=>{if(gone)return;done(false);if(tg.hidden)return;tg.classList.remove('fHint');void tg.offsetWidth;tg.classList.add('fHint');
+  setTimeout(()=>{if(gone)return;done(false);if(tg.hidden){window.__fiBusy=false;return;}tg.classList.remove('fHint');void tg.offsetWidth;tg.classList.add('fHint');
    const bb=document.createElement('div');bb.id='fBub';bb.textContent=isPhone()?'👇 點這裡搜尋光明燈':'👆 點這裡搜尋光明燈';document.body.appendChild(bb);
    const r=tg.getBoundingClientRect(),w=bb.offsetWidth,h=bb.offsetHeight;
    if(isPhone()){bb.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';bb.style.top=(r.top-h-10)+'px';}
    else{bb.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';bb.style.top=(r.bottom+10)+'px';}
-   const kill=()=>{bb.remove();tg.classList.remove('fHint');};setTimeout(kill,5500);tg.addEventListener('click',kill,{once:true});},780);},2200);}
+   const kill=()=>{bb.remove();tg.classList.remove('fHint');window.__fiBusy=false;};setTimeout(kill,5500);tg.addEventListener('click',kill,{once:true});},780);},2200);}
 document.querySelectorAll('[data-pick]').forEach(b=>b.addEventListener('click',()=>{choose(b.dataset.pick);if(!/[?&]xq=\d{4}/.test(location.search))setTimeout(findIntro,600);setTimeout(()=>{try{GAL.XQ.checkInvite();}catch(_){}},1500);}));
 $('swapBtn').addEventListener('click',startPick);
 
