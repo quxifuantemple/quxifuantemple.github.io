@@ -1373,7 +1373,7 @@ noticeBoard(30.0,14.6,4.6,3.37,'管理委員會',committeeCanvas(),'116年　曲
    Each look is drawn once and cached. qHit draws the capture effect (flash, stars, the eaten piece flying off). ---------- */
 const QPC=new Map();
 /* Wayne 2026-12-20 「手機板會壓縮到字的大小」: 字棋 (classic, big character) or Q版; phones default to 字棋 */
-let QSTY=(()=>{try{const v=localStorage.getItem('fuanXqSty');if(v==='q'||v==='c')return v;}catch(_){}return Math.min(innerWidth,innerHeight)<700?'c':'q';})();
+let QSTY=(()=>{try{const v=localStorage.getItem('fuanXqSty');if(v==='q'||v==='c')return v;}catch(_){}return 'c';})();
 function qClassic(q,R,k,red,sel){const T=red?['#c3161c','#8a0e10']:['#1a3a86','#0e2256'];
  q.fillStyle='rgba(0,0,0,.28)';q.beginPath();q.ellipse(0,R*.1,R*.98,R*.95,0,0,6.3);q.fill();
  const gr=q.createRadialGradient(-R*.3,-R*.35,R*.1,0,0,R);gr.addColorStop(0,'#fff8e4');gr.addColorStop(1,'#e8c890');q.fillStyle=gr;q.beginPath();q.arc(0,0,R*.96,0,6.3);q.fill();
