@@ -17,6 +17,7 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{background:#2a2346;color:var(--t);font:16px/1.5 "Noto Sans TC",system-ui,sans-serif;overflow:hidden}
 #stage{position:fixed;inset:0}
 #stage canvas{display:block;width:100%;height:100%;touch-action:none}
@@ -87,12 +88,12 @@ body{background:#2a2346;color:var(--t);font:16px/1.5 "Noto Sans TC",system-ui,sa
 #tkOpts:empty{display:none}
 #tkOpts .btn{border-radius:999px;padding:8px 20px}
 #tkMore{position:absolute;right:16px;bottom:8px;color:var(--r);font-size:14px;animation:tkb 1s ease-in-out infinite}
-#xq{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:rgba(30,12,6,.5);padding:10px}
+#xq{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:rgba(30,12,6,.5);padding:10px;overflow-y:auto}
 #xq[hidden]{display:none}
 #xqCard{border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;max-width:100%}
-#xqHead{display:flex;align-items:center;gap:10px;min-height:44px;max-width:500px}
+#xqHead{display:flex;align-items:center;gap:8px 10px;min-height:44px;max-width:540px;flex-wrap:wrap}
 #xqFace{flex:none;width:38px;height:38px;border-radius:50%;background:#3a3e5a;color:#fff;display:grid;place-items:center;font:900 19px "Noto Serif TC",serif;box-shadow:0 0 0 2px var(--gl)}
-#xqSay{flex:1;font:600 16px/1.45 "Noto Serif TC","Noto Sans TC",serif;color:var(--t)}
+#xqSay{flex:1 1 170px;min-width:0;font:600 16px/1.45 "Noto Serif TC","Noto Sans TC",serif;color:var(--t)}
 #xqLv{flex:none;display:flex;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--r);overflow:hidden}
 #xqLv button{border:0;background:transparent;color:var(--r);font:700 14px "Noto Serif TC",serif;padding:8px 12px;min-height:36px;cursor:pointer}
 #xqLv button.on{background:var(--r);color:#fff3d6}
@@ -149,6 +150,15 @@ body.talking #find,body.talking #findPill,body.talking #joy,body.talking #prayBt
 #loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#fff6df;font:700 18px "Noto Serif TC",serif;background:#2a2346}
 .hrow{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .lnk{background:none;border:0;color:var(--r);font:700 14px "Noto Sans TC";text-decoration:underline;cursor:pointer;min-height:36px;padding:0 4px}
+#fIntro{position:fixed;left:50%;top:42%;z-index:28;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 30px;border-radius:26px;background:linear-gradient(180deg,#ffe58a,#f0b93a);color:#6a1a0c;border:3px solid #fff6d0;box-shadow:0 0 0 6px rgba(240,185,58,.35),0 10px 34px rgba(0,0,0,.45);font:900 30px "Noto Serif TC",serif;cursor:pointer;text-align:center;animation:fiIn .45s cubic-bezier(.2,1.6,.4,1) both,fiGlow 1.1s ease-in-out .45s infinite alternate;max-width:calc(100vw - 32px)}
+#fIntro small{font:700 16px "Noto Sans TC",sans-serif;color:#7a2a10}
+#fIntro.fly{animation:none;transition:transform .75s cubic-bezier(.5,0,.3,1),opacity .75s ease-in;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+@keyframes fiIn{from{transform:translate(-50%,-50%) scale(.3);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
+@keyframes fiGlow{from{box-shadow:0 0 0 4px rgba(240,185,58,.35),0 10px 34px rgba(0,0,0,.45)}to{box-shadow:0 0 0 16px rgba(255,214,90,.15),0 0 40px 10px rgba(255,214,90,.7)}}
+.fHint{animation:fhPulse .9s ease-in-out 4}
+@keyframes fhPulse{0%,100%{box-shadow:0 4px 14px rgba(0,0,0,.35)}50%{box-shadow:0 0 0 8px rgba(255,214,90,.55),0 0 30px 8px rgba(255,214,90,.8)}}
+#fBub{position:fixed;z-index:25;padding:8px 14px;border-radius:14px;background:#fff8e4;color:#7a1a0c;border:2px solid #e0a830;font:900 17px "Noto Sans TC",sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.35);pointer-events:none;white-space:nowrap;animation:fbBob .7s ease-in-out infinite alternate}
+@keyframes fbBob{from{translate:0 0}to{translate:0 -6px}}
 #findPill{position:fixed;right:max(16px,env(safe-area-inset-right,0px));top:calc(12px + env(safe-area-inset-top,0px));border-radius:999px;padding:8px 20px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
 .hbtns{display:flex;gap:6px;align-items:center}
 #pick{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom,0px));padding:16px 20px;text-align:center;width:min(420px,calc(100vw - 32px))}
@@ -2616,7 +2626,9 @@ const XA=[['再下一盤（簡單）','chess',1],['再下一盤（普通）','ch
   function draw(){if(!G)return;const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);if(X3)draw3D(g,W,G);else drawBoard(g,W,G);}
   function draw3(){const g=XB.getContext('2d');g.setTransform(1,0,0,1,0,0);drawBoard(g,256,G||keep,true);XBT.needsUpdate=true;}
   function fit(){const vw=innerWidth,vh=innerHeight;W=Math.floor(Math.max(230,Math.min(vw-28,X3?540:500,(vh-160)/pvh())));dpr=Math.min(2,devicePixelRatio||1);
-   cv.style.width=W+'px';cv.style.height=Math.round(W*pvh())+'px';cv.width=Math.round(W*dpr);cv.height=Math.round(W*pvh()*dpr);}
+   const set=()=>{cv.style.width=W+'px';cv.style.height=Math.round(W*pvh())+'px';cv.width=Math.round(W*dpr);cv.height=Math.round(W*pvh()*dpr);};set();
+   /* Wayne 2026-12-21 phone screenshot: the board ran off the bottom. Measure what the card really needs around the board (bigger text in some phone browsers) and shrink the board to fit. */
+   const card=$$('xqCard');if(card&&!ov.hidden){const oh=card.offsetHeight-cv.offsetHeight;const W2=Math.floor((vh-24-oh)/pvh());if(W2<W){W=Math.max(200,W2);set();}}}
   const talk=t=>{say.textContent=t;};
   function status(){if(!G)return;bQ.textContent=G.over?'結束':'離開';
    bU.textContent='悔棋 '+G.undo;bU.hidden=!!(G.net||G.gone);$$('xqLv').style.visibility=(G.net||G.gone)?'hidden':'';bN.textContent=G.net?(G.over?'🔁 再來一盤':'📶 連線中'):'📶 連線';bU.disabled=!G.undo||G.busy||G.rps||!G.hist.some(h=>h.by==='me');
@@ -2661,7 +2673,7 @@ const XA=[['再下一盤（簡單）','chess',1],['再下一盤（普通）','ch
    /* each game starts with 猜拳: the winner takes red and moves first */
    const rpsBox=$$('xqRps'),HN=['石頭','剪刀','布'];
    function newGame(lv){G={b:XQE.parse(XQE.START),red:true,me:true,lv,hist:[],sel:-1,tg:[],last:null,lastBy:null,over:null,quiet:0,busy:false,undo:3,rps:true};lastLv=lv;
-    showLv();rpsBox.hidden=false;cv.classList.add('dim');status();draw();draw3();talk(['','好，輕鬆下。','好，認真一點。','這盤我可不會放水喔！'][lv]+'先猜拳，贏的人拿紅棋先走。');}
+    showLv();rpsBox.hidden=false;cv.classList.add('dim');fit();status();draw();draw3();talk(['','好，輕鬆下。','好，認真一點。','這盤我可不會放水喔！'][lv]+'先猜拳，贏的人拿紅棋先走。');fit();draw();}
    rpsBox.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',e=>{e.stopPropagation();if(!G||!G.rps)return;const me=+btn.dataset.h,him=Math.floor(Math.random()*3);
     if(me===him){talk('我也出'+HN[him]+'！平手，再來一次。');return;}const win=(me+1)%3===him;
     G.rps=false;G.me=win;rpsBox.hidden=true;cv.classList.remove('dim');
@@ -3693,7 +3705,23 @@ function choose(k){const me=CH[k];CH[k==='boy'?'girl':'boy'].root.visible=false;
  if(!me.ownMats){av.traverse(o=>{if(o.material)o.material=Array.isArray(o.material)?o.material.map(m=>m.clone()):o.material.clone();});me.ownMats=true;}avFade=avFadeSet=1;
  [armL,armR].forEach(g=>g.rotation.z=0);me.body.position.y=0;P.x=av.position.x;P.z=av.position.z;P.face=Math.PI;
  camYaw=0;camPitch=.38;camDist=11;picking=false;document.body.classList.remove('picking');unstick();clearKeys();joyReset();$('pick').hidden=true;$('prayBtn').hidden=false;fold(isPhone());resize();if(MS.state==='closed'){MS.state='ceremony';MS.t=0;}}
-document.querySelectorAll('[data-pick]').forEach(b=>b.addEventListener('click',()=>{choose(b.dataset.pick);setTimeout(()=>{try{GAL.XQ.checkInvite();}catch(_){}},1500);}));
+/* Wayne 2026-12-21: elders didn't find 查詢光明燈. After picking a character it first pops up big in the middle for ~2 s,
+   then flies to its usual place, glows a few times and a bubble points at it. Tapping it in the middle opens the search. */
+let fIntroDone=false;
+function findIntro(){if(fIntroDone)return;fIntroDone=true;const ph=isPhone();
+ const el=document.createElement('div');el.id='fIntro';el.innerHTML='🔍 查詢光明燈<small>點這裡搜尋光明燈</small>';document.body.appendChild(el);
+ let gone=false;const done=open=>{if(gone)return;gone=true;el.remove();if(open){if(isPhone())fold(false);try{$('q').focus();}catch(_){}}};
+ el.addEventListener('click',e=>{e.stopPropagation();done(true);});el.addEventListener('pointerdown',e=>e.stopPropagation());
+ setTimeout(()=>{if(gone)return;const tg=isPhone()?$('findPill'):$('find');if(!tg||tg.hidden){done(false);return;}
+  const a=el.getBoundingClientRect(),b=tg.getBoundingClientRect();const dx=(b.left+b.width/2)-(a.left+a.width/2),dy=(b.top+b.height/2)-(a.top+a.height/2),k=Math.min(1,b.width/a.width);
+  el.classList.add('fly');el.style.transform=`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(${k})`;el.style.opacity='.25';
+  setTimeout(()=>{if(gone)return;done(false);if(tg.hidden)return;tg.classList.remove('fHint');void tg.offsetWidth;tg.classList.add('fHint');
+   const bb=document.createElement('div');bb.id='fBub';bb.textContent=isPhone()?'👇 點這裡搜尋光明燈':'👆 點這裡搜尋光明燈';document.body.appendChild(bb);
+   const r=tg.getBoundingClientRect(),w=bb.offsetWidth,h=bb.offsetHeight;
+   if(isPhone()){bb.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';bb.style.top=(r.top-h-10)+'px';}
+   else{bb.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';bb.style.top=(r.bottom+10)+'px';}
+   const kill=()=>{bb.remove();tg.classList.remove('fHint');};setTimeout(kill,5500);tg.addEventListener('click',kill,{once:true});},780);},2200);}
+document.querySelectorAll('[data-pick]').forEach(b=>b.addEventListener('click',()=>{choose(b.dataset.pick);if(!/[?&]xq=\d{4}/.test(location.search))setTimeout(findIntro,600);setTimeout(()=>{try{GAL.XQ.checkInvite();}catch(_){}},1500);}));
 $('swapBtn').addEventListener('click',startPick);
 
 /* camera control */
