@@ -97,9 +97,15 @@ body{background:#2a2346;color:var(--t);font:16px/1.5 "Noto Sans TC",system-ui,sa
 #xqLv{flex:none;display:flex;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--r);overflow:hidden}
 #xqLv button{border:0;background:transparent;color:var(--r);font:700 14px "Noto Serif TC",serif;padding:8px 12px;min-height:36px;cursor:pointer}
 #xqLv button.on{background:var(--r);color:#fff3d6}
+#netDlg{position:fixed;inset:0;z-index:45;display:grid;place-items:center;background:rgba(30,12,6,.45);padding:12px}#netDlg[hidden]{display:none}
+#netDlg .card{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 18px;border-radius:16px;max-width:min(420px,calc(100vw - 24px));text-align:center;font:700 15px "Noto Serif TC",serif;color:var(--t)}
+#netTitle{font:900 20px "Noto Serif TC",serif;color:var(--r)}#netMsg b{font-size:26px;color:var(--r);letter-spacing:6px}
+#netDlg .nbr{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+#netDlg button{font:900 17px "Noto Sans TC",sans-serif;padding:10px 16px;border-radius:14px;border:2px solid var(--r);background:#fff8e8;color:var(--r);cursor:pointer;min-height:48px}#netDlg button.x{font-size:15px;min-height:40px;padding:6px 14px;border-color:#b9a27a;color:#7a5a2a}
+#netDlg input{font:700 22px "Noto Sans TC",sans-serif;color:#6a1a0c;-webkit-text-fill-color:#6a1a0c;caret-color:#c3161c;width:170px;max-width:52vw;text-align:center;letter-spacing:4px;padding:8px;border-radius:12px;border:2px solid #c9a86a;background:#fffdf6}
 #xqNB{display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 0;font:700 15px "Noto Serif TC",serif;color:var(--t);text-align:center}#xqNB[hidden]{display:none}#xqNB .nbr{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 #xqNB button{font:900 17px "Noto Sans TC",sans-serif;padding:10px 16px;border-radius:14px;border:2px solid var(--r);background:#fff8e8;color:var(--r);cursor:pointer;min-height:48px}#xqNB button.x{font-size:15px;min-height:40px;padding:6px 14px;border-color:#b9a27a;color:#7a5a2a}
-#xqNB input{font:700 22px "Noto Sans TC",sans-serif;width:170px;max-width:52vw;text-align:center;letter-spacing:4px;padding:8px;border-radius:12px;border:2px solid #c9a86a;background:#fffdf6}#xqNBMsg b{font-size:26px;color:var(--r);letter-spacing:6px}
+#xqNB input{font:700 22px "Noto Sans TC",sans-serif;color:#6a1a0c;caret-color:#c3161c;-webkit-text-fill-color:#6a1a0c;width:170px;max-width:52vw;text-align:center;letter-spacing:4px;padding:8px;border-radius:12px;border:2px solid #c9a86a;background:#fffdf6}#xqNBMsg b{font-size:26px;color:var(--r);letter-spacing:6px}
 #xqRps{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;font:700 15px "Noto Serif TC",serif;color:var(--t)}#xqRps[hidden]{display:none}#xqRps span{flex-basis:100%;text-align:center}#xqRps button{font:900 18px "Noto Sans TC",sans-serif;padding:10px 14px;border-radius:14px;border:2px solid var(--r);background:#fff8e8;color:var(--r);cursor:pointer;min-height:48px}#xqRps button:hover{background:var(--r);color:#fff3d6}#xqCv.dim{opacity:.35;pointer-events:none}#xqUndo:disabled{opacity:.4}
 #xqCv{display:block;touch-action:none;border-radius:6px;cursor:pointer;align-self:center}
 #xqBar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -325,7 +331,7 @@ body.talking #burnBtn,body.talking #aqBtn{display:none!important}
 <div id="nearBtns"><button id="storyBtn" class="btn" type="button" hidden>💬 <span id="storyNm">聊天</span></button><button id="chessBtn" class="btn" type="button" hidden>♟ 下象棋</button><button id="fishBtn" class="btn" type="button" hidden>🎣 一起釣魚</button><button id="gmkBtn" class="btn" type="button" hidden>⚫ 下五子棋</button><button id="aqBtn" class="btn" type="button" hidden>🀄 玩暗棋</button><button id="burnBtn" class="btn" type="button" hidden>🔥 燒金紙</button></div>
 <div id="talk" class="card" hidden role="dialog" aria-label="和神明聊天"><div id="tkWho"><span id="tkFace"></span><b id="tkName"></b></div><button id="tkX" class="lnk" type="button" aria-label="結束聊天">結束 ✕</button><div id="tkText" aria-live="polite"></div><div id="tkOpts"></div><div id="tkMore" hidden>▼</div></div>
 <div id="stamp" hidden role="dialog" aria-label="福安宮集章卡"><div id="stCard"><button id="stX" type="button" aria-label="關閉">✕</button><h3>福安宮集章卡</h3><div id="stSub">在廟裡走一圈，做完十件事就能蓋滿印章</div><div id="stGrid"></div><div id="stBar"><i></i></div><div id="stFoot"></div><div id="stFu"><big>福安宮平安符</big><small>出入平安<br>事事順利</small></div></div></div><div id="stPop" hidden></div><div id="stCele" hidden><div class="rays"></div><div class="halo"></div><canvas id="ceCv"></canvas><div id="ceBox"><div id="ceTitle"></div><div id="ceMid"></div><div id="ceSub"></div><div id="ceTap">點一下繼續</div></div></div>
-<div id="fish" hidden role="dialog" aria-label="和媽祖一起釣魚"><div id="fishCard" class="card"><div id="fishHead"><span id="fishFace">媽</span><span id="fishSay"></span><button id="fishSnd" type="button">🔊</button></div><canvas id="fishCv" width="592" height="500"></canvas><div id="fishInfo" hidden></div><div id="fishBar"><button id="fishAct" class="btn" type="button">拋竿</button><button id="fishQuit" class="btn o" type="button">離開</button></div><button id="fishBook" type="button"></button></div></div><div id="fishDex" hidden role="dialog" aria-label="釣魚圖鑑"><div id="fdCard" class="card"><div id="fdHead"><b>📖 雲海釣魚圖鑑</b><span id="fdCnt"></span><button id="fdX" class="btn o" type="button">關閉</button></div><div id="fdGrid"></div><div id="fdDet" hidden><button id="fdBack" class="btn o" type="button">‹ 回圖鑑</button><canvas id="fdCv" width="560" height="260"></canvas><div id="fdTop"><b id="fdNm"></b><span id="fdRar"></span></div><div id="fdTg"></div><div id="fdRows"></div></div></div></div><div id="burnBan" hidden aria-live="polite"></div><div id="aq" hidden role="dialog" aria-label="和上帝公玩暗棋"><div id="aqCard" class="card"><div id="aqHead"><span id="aqFace">玄</span><span id="aqSay"></span><span id="aqLv" role="group" aria-label="難度"><button type="button" data-lv="1">簡單</button><button type="button" data-lv="2">普通</button><button type="button" data-lv="3">困難</button></span></div><canvas id="aqCv" width="640" height="340"></canvas><div id="aqBar"><span id="aqSt"></span><button id="aqSty" class="btn o" type="button">字棋</button><button id="aqQuit" class="btn o" type="button">離開</button></div></div></div><div id="gmk" hidden role="dialog" aria-label="和土地婆下五子棋"><div id="gmCard" class="card"><div id="gmHead"><span id="gmFace">婆</span><span id="gmSay"></span><span id="gmLv" role="group" aria-label="難度"><button type="button" data-lv="1">簡單</button><button type="button" data-lv="2">普通</button><button type="button" data-lv="3">困難</button></span></div><canvas id="gmCv" width="520" height="520"></canvas><div id="gmBar"><span id="gmSt"></span><button id="gmUndo" class="btn o" type="button">悔棋</button><button id="gmQuit" class="btn o" type="button">離開</button></div></div></div><div id="xq" hidden role="dialog" aria-label="和玄天上帝下象棋"><div id="xqCard" class="card"><div id="xqHead"><span id="xqFace">玄</span><span id="xqSay"></span><span id="xqLv" role="group" aria-label="難度"><button type="button" data-lv="1">簡單</button><button type="button" data-lv="2">普通</button><button type="button" data-lv="3">困難</button></span></div><div id="xqRps" hidden><span>先猜拳！贏的人拿紅棋先走：</span><button type="button" data-h="0">✊ 石頭</button><button type="button" data-h="1">✌️ 剪刀</button><button type="button" data-h="2">🖐️ 布</button></div><div id="xqNB" hidden><div id="xqNBMsg">和朋友連線，兩支手機一起下</div><div class="nbr"><button id="xqNBHost" type="button">🏠 開房間</button></div><div class="nbr"><input id="xqNBCode" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="朋友給的4位數房號" aria-label="房號"><button id="xqNBJoin" type="button">加入</button></div><div class="nbr" id="xqNBShareRow" hidden><button id="xqNBShare" type="button">📤 把房號傳給朋友</button></div><div class="nbr"><button id="xqNBX" class="x" type="button">取消</button></div></div><canvas id="xqCv"></canvas><div id="xqBar"><span id="xqSt"></span><button id="xqUndo" class="btn o" type="button">悔棋</button><button id="xq3d" class="btn o" type="button">平面</button><button id="xqNet" class="btn o" type="button">📶 連線</button><button id="xqRk" class="btn o" type="button">🏆 排行</button><button id="xqQuit" class="btn o" type="button">離開</button></div><div id="xqRank" hidden><div id="xqRkHead">🏆 最快獲勝排行榜<button id="xqRkX" type="button" aria-label="關閉">✕</button></div><div id="xqRkNew" hidden><div id="xqRkMsg"></div><div class="row"><input id="xqRkName" maxlength="10" placeholder="輸入暱稱" autocomplete="off"><button id="xqRkSave" class="btn" type="button">登上排行榜</button></div></div><div id="xqRkTabs" role="group" aria-label="難度"><button type="button" data-lv="1">簡單</button><button type="button" data-lv="2">普通</button><button type="button" data-lv="3">困難</button></div><ol id="xqRkList"></ol><div id="xqRkNote">用最少步數贏上帝公的前 10 名（記錄存在這支手機／電腦上）</div></div></div></div>
+<div id="fish" hidden role="dialog" aria-label="和媽祖一起釣魚"><div id="fishCard" class="card"><div id="fishHead"><span id="fishFace">媽</span><span id="fishSay"></span><button id="fishSnd" type="button">🔊</button></div><canvas id="fishCv" width="592" height="500"></canvas><div id="fishInfo" hidden></div><div id="fishBar"><button id="fishAct" class="btn" type="button">拋竿</button><button id="fishQuit" class="btn o" type="button">離開</button></div><button id="fishBook" type="button"></button></div></div><div id="fishDex" hidden role="dialog" aria-label="釣魚圖鑑"><div id="fdCard" class="card"><div id="fdHead"><b>📖 雲海釣魚圖鑑</b><span id="fdCnt"></span><button id="fdX" class="btn o" type="button">關閉</button></div><div id="fdGrid"></div><div id="fdDet" hidden><button id="fdBack" class="btn o" type="button">‹ 回圖鑑</button><canvas id="fdCv" width="560" height="260"></canvas><div id="fdTop"><b id="fdNm"></b><span id="fdRar"></span></div><div id="fdTg"></div><div id="fdRows"></div></div></div></div><div id="burnBan" hidden aria-live="polite"></div><div id="aq" hidden role="dialog" aria-label="和上帝公玩暗棋"><div id="aqCard" class="card"><div id="aqHead"><span id="aqFace">玄</span><span id="aqSay"></span><span id="aqLv" role="group" aria-label="難度"><button type="button" data-lv="1">簡單</button><button type="button" data-lv="2">普通</button><button type="button" data-lv="3">困難</button></span></div><canvas id="aqCv" width="640" height="340"></canvas><div id="aqBar"><span id="aqSt"></span><button id="aqSty" class="btn o" type="button">字棋</button><button id="aqNet" class="btn o" type="button">📶 連線</button><button id="aqQuit" class="btn o" type="button">離開</button></div></div></div><div id="netDlg" hidden role="dialog" aria-label="連線對戰"><div class="card"><div id="netTitle">連線對戰</div><div id="netMsg">和朋友連線，兩支手機一起下</div><div class="nbr"><button id="netHost" type="button">🏠 開房間</button></div><div class="nbr"><input id="netCode" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="朋友給的4位數房號" aria-label="房號"><button id="netJoin" type="button">加入</button></div><div class="nbr" id="netShareRow" hidden><button id="netShare" type="button">📤 把房號傳給朋友</button></div><div class="nbr"><button id="netX" class="x" type="button">取消</button></div></div></div><div id="gmk" hidden role="dialog" aria-label="和土地婆下五子棋"><div id="gmCard" class="card"><div id="gmHead"><span id="gmFace">婆</span><span id="gmSay"></span><span id="gmLv" role="group" aria-label="難度"><button type="button" data-lv="1">簡單</button><button type="button" data-lv="2">普通</button><button type="button" data-lv="3">困難</button></span></div><canvas id="gmCv" width="520" height="520"></canvas><div id="gmBar"><span id="gmSt"></span><button id="gmUndo" class="btn o" type="button">悔棋</button><button id="gmNet" class="btn o" type="button">📶 連線</button><button id="gmQuit" class="btn o" type="button">離開</button></div></div></div><div id="xq" hidden role="dialog" aria-label="和玄天上帝下象棋"><div id="xqCard" class="card"><div id="xqHead"><span id="xqFace">玄</span><span id="xqSay"></span><span id="xqLv" role="group" aria-label="難度"><button type="button" data-lv="1">簡單</button><button type="button" data-lv="2">普通</button><button type="button" data-lv="3">困難</button></span></div><div id="xqRps" hidden><span>先猜拳！贏的人拿紅棋先走：</span><button type="button" data-h="0">✊ 石頭</button><button type="button" data-h="1">✌️ 剪刀</button><button type="button" data-h="2">🖐️ 布</button></div><div id="xqNB" hidden><div id="xqNBMsg">和朋友連線，兩支手機一起下</div><div class="nbr"><button id="xqNBHost" type="button">🏠 開房間</button></div><div class="nbr"><input id="xqNBCode" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="朋友給的4位數房號" aria-label="房號"><button id="xqNBJoin" type="button">加入</button></div><div class="nbr" id="xqNBShareRow" hidden><button id="xqNBShare" type="button">📤 把房號傳給朋友</button></div><div class="nbr"><button id="xqNBX" class="x" type="button">取消</button></div></div><canvas id="xqCv"></canvas><div id="xqBar"><span id="xqSt"></span><button id="xqUndo" class="btn o" type="button">悔棋</button><button id="xq3d" class="btn o" type="button">平面</button><button id="xqNet" class="btn o" type="button">📶 連線</button><button id="xqRk" class="btn o" type="button">🏆 排行</button><button id="xqQuit" class="btn o" type="button">離開</button></div><div id="xqRank" hidden><div id="xqRkHead">🏆 最快獲勝排行榜<button id="xqRkX" type="button" aria-label="關閉">✕</button></div><div id="xqRkNew" hidden><div id="xqRkMsg"></div><div class="row"><input id="xqRkName" maxlength="10" placeholder="輸入暱稱" autocomplete="off"><button id="xqRkSave" class="btn" type="button">登上排行榜</button></div></div><div id="xqRkTabs" role="group" aria-label="難度"><button type="button" data-lv="1">簡單</button><button type="button" data-lv="2">普通</button><button type="button" data-lv="3">困難</button></div><ol id="xqRkList"></ol><div id="xqRkNote">用最少步數贏上帝公的前 10 名（記錄存在這支手機／電腦上）</div></div></div></div>
 <div id="toast" hidden></div><div id="bless" hidden><div class="bt"><i>✦</i><span>福德正神　賜福</span><i>✦</i></div><div class="bn"></div><div class="bw"></div></div>
 <div class="edgeHint" id="hintL" hidden><b>◀</b><span>神明故事苑<small>聽故事・下象棋</small></span></div>
 <div class="edgeHint r" id="hintR" hidden><span>公告欄<small>爐主・近期活動</small></span><b>▶</b></div>
@@ -546,10 +552,8 @@ function makeTiger(){
  [.06,0,-.06].forEach((y,i)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(i===1?.11:.16,.026,.02),T(BD));b.position.y=y;wang.add(b);});wang.add(new THREE.Mesh(new THREE.BoxGeometry(.026,.14,.02),T(BD)));
  /* white fur behind the head */
  for(let i=0;i<12;i++){const a=-2.3+i*.42;S(.1,i%2?FUR:FUR2,Math.sin(a)*.5,Math.cos(a)*.36-.02,-.22,1,1,.7,hd);}
- /* the white fur pelt over the back and around the neck */
- let sd=7;const rnd=()=>{sd=(sd*9301+49297)%233280;return sd/233280;};
- for(let i=0;i<46;i++){const a=rnd()*6.28,z=-.66+rnd()*.9,x=Math.cos(a)*.32;S(.055+rnd()*.05,rnd()<.5?FUR:FUR2,x,.82+(.32-Math.abs(x))*.25-(z<-.4?(-.4-z)*.25:0),z,1.2,.6,1.3);}
- for(let i=0;i<10;i++){const a=-1.3+i*.29;S(.09,i%2?FUR:FUR2,Math.sin(a)*.42,.86+Math.cos(a)*.12,.02-Math.cos(a)*.06,1,.9,.8);}
+ /* back (Wayne 2026-12-21: the white fur clumps looked like mould): smooth bronze back with dark tiger stripes arching over it */
+ for(let j=0;j<5;j++){const z=-.58+j*.19;for(let q=-2;q<=2;q++){if(q===0)continue;const x=q*.11,y=.86-Math.abs(q)*.035-(z<-.4?(-.4-z)*.25:0);S(.07,BD,x,y,z,1.5,.35,.42);}}
  /* pink ribbon tied at the neck with a bow */
  const rb=new THREE.Mesh(new THREE.TorusGeometry(.36,.028,8,28),T(PK));rb.position.set(0,.74,.32);rb.rotation.x=Math.PI/2-.35;g.add(rb);
  [-1,1].forEach(k=>{const l=S(.07,PK,k*.08,.62,.64,1.2,.7,.45);l.rotation.z=k*.4;const t=new THREE.Mesh(new THREE.BoxGeometry(.035,.18,.01),T(PK));t.position.set(k*.05,.5,.64);t.rotation.z=k*.25;g.add(t);});S(.035,PK,0,.62,.67);
@@ -1734,7 +1738,8 @@ const GAL=(()=>{
   [.06,0,-.06].forEach((y,i)=>B(wang,i===1?.11:.16,.03,.03,K,0,y,0));B(wang,.03,.15,.03,K,0,0,0);
   const mouth=S(head,.11,0x6a1010,0,-.28,.4,1.4,.75,.6);[-1,1].forEach(k=>{const f=mk(new THREE.ConeGeometry(.032,.12,6),0xfff6e6,k*.08,-.22,.49,head);f.rotation.x=Math.PI;mk(new THREE.ConeGeometry(.024,.08,6),0xfff6e6,k*.07,-.36,.47,head);});
   const tail=new THREE.Group();tail.position.set(0,.42,-.85);body.add(tail);TU(tail,[[0,0,0],[.25,.05,-.3],[.5,.25,-.35],[.62,.5,-.2]],.07,OR);[[.25,.05,-.3],[.5,.25,-.35]].forEach(([x,y,z])=>S(tail,.08,K,x,y,z,1,.5,1));S(tail,.09,K,.62,.5,-.2);
-  {let sd=5;const r=()=>{sd=(sd*9301+49297)%233280;return sd/233280;};for(let i=0;i<44;i++){const a=r()*6.28,z=-.8+r()*1.0,x=Math.cos(a)*.34;S(body,.06+r()*.05,r()<.5?0xf2ece2:0xd8cec0,x,.83+(.34-Math.abs(x))*.25-(z<-.55?(-.55-z)*.3:0),z,1.2,.6,1.3);}}
+  /* Wayne 2026-12-21: the white fur clumps on the back looked like mould → removed; a few more stripes down the back instead */
+  for(let i=0;i<3;i++)S(body,.05,K,0,.78,-.2+i*.2,3.6,.45,.7);
   const rb=mk(new THREE.TorusGeometry(.4,.03,8,28),0xea7aa8,0,.6,.62,body);rb.rotation.x=Math.PI/2-.9;
   [-1,1].forEach(k=>{const l=S(body,.08,0xea7aa8,k*.09,.42,.98,1.2,.7,.45);l.rotation.z=k*.4;const t=B(body,.035,.16,.012,0xea7aa8,k*.05,.32,.98);t.rotation.z=k*.25;});S(body,.038,0xea7aa8,0,.42,1.01);
   return {root,body,head,tail,mouth};}
@@ -2045,11 +2050,48 @@ const XA=[['再下一盤（簡單）','chess',1],['再下一盤（普通）','ch
   if(!teaCup){teaCup=new THREE.Group();C(teaCup,.06,.045,.08,0xf8f4ec,0,0,0);C(teaCup,.05,.05,.01,0x9a6a3a,0,.035,0);}
   meCH.armR.userData.p.add(teaCup);teaCup.position.set(0,-.5,.07);teaCup.visible=false;}
  box.addEventListener('click',()=>next());$$('tkX').addEventListener('click',e=>{e.stopPropagation();endTalk();});
- addEventListener('keydown',e=>{if(!T)return;if(T.chess){e.preventDefault();e.stopImmediatePropagation();if(e.key==='Escape'){if(T.gmk)GMK.quit();else if(T.aq)AQ.quit();else XQ.quit();}return;}if(T.fish){e.preventDefault();e.stopImmediatePropagation();if(e.key==='Escape'){if(!FISH.dexClose())FISH.quit();}else if((e.key===' '||e.key==='Enter')&&!e.repeat)FISH.press(true);return;}if(e.key===' '||e.key==='Enter'){e.preventDefault();e.stopImmediatePropagation();next();}else if(e.key==='Escape')endTalk();},true);
+ addEventListener('keydown',e=>{if(!T)return;if(e.target&&/^(INPUT|TEXTAREA)$/.test(e.target.tagName))return;if(T.chess){e.preventDefault();e.stopImmediatePropagation();if(e.key==='Escape'){if(T.gmk)GMK.quit();else if(T.aq)AQ.quit();else XQ.quit();}return;}if(T.fish){e.preventDefault();e.stopImmediatePropagation();if(e.key==='Escape'){if(!FISH.dexClose())FISH.quit();}else if((e.key===' '||e.key==='Enter')&&!e.repeat)FISH.press(true);return;}if(e.key===' '||e.key==='Enter'){e.preventDefault();e.stopImmediatePropagation();next();}else if(e.key==='Escape')endTalk();},true);
  sBtn.addEventListener('click',()=>{if(near)startTalk(near);});
  /* ♟ 下象棋 beside the chat button near 玄天上帝 (Wayne 2026-12-07): straight to the board */
  /* ---- ⚫ 五子棋 with 土地婆 at the tea table (Wayne 2026-12-19 「在土地公家五子棋」): 15×15 board, the player is black and moves first,
     five or more in a row wins; three levels; 悔棋 3 times a game. The AI only runs on her turn and answers well within a second. ---- */
+ /* ---- 連線 for 五子棋 and 暗棋 (Wayne 2026-12-21 「五子棋跟暗棋也加入連線」): same PeerJS service as 象棋, one shared dialog.
+    The room owner (host) decides the start (colours / the shuffled 暗棋 board) and sends it; after that each move is sent as a tiny message. ---- */
+ const NETK=(()=>{const dlg=$$('netDlg'),msg=$$('netMsg'),inp=$$('netCode'),shareRow=$$('netShareRow'),SITE='https://quxifuantemple.github.io/lamp/';let N=null,cfg=null,to=0;
+  const say=h=>{msg.innerHTML=h;};
+  function close(){clearTimeout(to);if(N){const n=N;N=null;try{n.conn&&n.conn.close();}catch(_){}try{n.peer&&n.peer.destroy();}catch(_){}}}
+  function send(o){try{if(N&&N.conn&&N.conn.open)N.conn.send(o);}catch(_){}}
+  function fail(t){close();shareRow.hidden=true;say(t);}
+  function err(e){const ty=e&&e.type;if(ty==='peer-unavailable')fail('找不到這個房號，請確認朋友的房間還開著，或重新輸入。');
+   else if(ty==='network'||ty==='server-error'||ty==='socket-error'||ty==='socket-closed'||ty==='browser-incompatible')fail(location.hostname.endsWith('github.io')?'連線服務暫時連不上，請檢查網路後再試一次。':'這個頁面連不上連線服務，請用 <b style="font-size:15px;letter-spacing:0">quxifuantemple.github.io/lamp</b> 打開再試。');
+   else fail('連線出了點問題（'+(ty||'未知')+'），請再試一次。');}
+  function mk(id){if(typeof Peer!=='function'){fail('這個瀏覽器不支援連線對戰。');return null;}return new Peer(id,Object.assign({debug:0},window.__PEERCFG||{}));}
+  function hook(c,onOpen){N.conn=c;c.on('open',()=>{clearTimeout(to);onOpen&&onOpen();});
+   c.on('data',d=>{if(!d||typeof d!=='object'||!cfg)return;if(d.t==='bye'){try{c.close();}catch(_){}return;}if(d.t==='start'){dlg.hidden=true;cfg.onStart(false,d.p);return;}cfg.onData(d);});
+   c.on('close',()=>{if(N&&N.conn===c){close();cfg&&cfg.onGone&&cfg.onGone();}});c.on('error',()=>{});}
+  function host(tries){close();const cd=String(1000+Math.floor(Math.random()*9000));shareRow.hidden=true;say('開房間中…');const pr=mk('fuan'+cfg.game+'-'+cd);if(!pr)return;N={peer:pr,code:cd,host:true};
+   pr.on('open',()=>{say('房號 <b>'+cd+'</b><br>把房號傳給朋友，等他加入…');shareRow.hidden=false;});
+   pr.on('error',e=>{if(e&&e.type==='unavailable-id'&&(tries||0)<4){host((tries||0)+1);return;}err(e);});
+   pr.on('connection',c=>{if(!N||N.peer!==pr||N.conn){try{c.close();}catch(_){}return;}hook(c,()=>{restart();});});}
+  function restart(){if(!N||!N.host||!cfg)return;const p=cfg.hostStart();send({t:'start',p});dlg.hidden=true;cfg.onStart(true,p);}
+  function join(cd){cd=String(cd||'').replace(/\D/g,'').slice(0,4);if(cd.length!==4){say('請輸入朋友給你的 4 位數房號');return;}
+   close();shareRow.hidden=true;say('正在加入房間 '+cd+'…');const pr=mk();if(!pr)return;N={peer:pr,code:cd,host:false};
+   pr.on('open',()=>{if(!N||N.peer!==pr)return;hook(pr.connect('fuan'+cfg.game+'-'+cd,{reliable:true}));to=setTimeout(()=>{if(N&&N.peer===pr&&!(N.conn&&N.conn.open))fail('找不到這個房號，請確認朋友的房間還開著。');},15000);});
+   pr.on('error',err);}
+  function share(){if(!N||!cfg)return;const t='來福安宮光明燈跟我'+cfg.verb+'！房號 '+N.code+'\n'+SITE+'?'+cfg.game+'='+N.code;
+   try{navigator.clipboard&&navigator.clipboard.writeText(t);}catch(_){}
+   if(navigator.share){navigator.share({text:t}).catch(()=>{});}else{window.open('https://line.me/R/msg/text/?'+encodeURIComponent(t),'_blank','noopener');toast('已複製邀請文字，也可以直接貼給朋友',2.6);}}
+  function open(c){if(cfg&&cfg!==c)close();cfg=c;$$('netTitle').textContent=c.title;dlg.hidden=false;if(!N){shareRow.hidden=true;say('和朋友連線，兩支手機一起下');}}
+  $$('netHost').addEventListener('click',e=>{e.stopPropagation();host(0);});
+  $$('netJoin').addEventListener('click',e=>{e.stopPropagation();join(inp.value);});
+  inp.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')join(inp.value);});
+  $$('netShare').addEventListener('click',e=>{e.stopPropagation();share();});
+  $$('netX').addEventListener('click',e=>{e.stopPropagation();close();dlg.hidden=true;});
+  ['pointerdown','click'].forEach(ev=>dlg.addEventListener(ev,e=>e.stopPropagation()));
+  /* the other side asked for another game: only the room owner deals */
+  function again(){if(!N)return;if(N.host)restart();else send({t:'again'});}
+  function leave(){send({t:'bye'});close();dlg.hidden=true;}
+  return {open,send,again,leave,restart,join(c,cd){open(c);inp.value=cd;join(cd);},get host(){return !!(N&&N.host);},get on(){return !!(N&&N.conn&&N.conn.open);}};})();
  const GMK=(()=>{const ov=$$('gmk'),cv=$$('gmCv'),say=$$('gmSay'),st=$$('gmSt'),bU=$$('gmUndo'),bQ=$$('gmQuit'),N=15;
   let G=null,lv=1,px=520,undo=3,busy=false;
   const DIRS=[[1,0],[0,1],[1,1],[1,-1]];
@@ -2081,7 +2123,8 @@ const XA=[['再下一盤（簡單）','chess',1],['再下一盤（普通）','ch
   function talk(t){say.textContent=t;}
   const pick=a=>a[Math.floor(Math.random()*a.length)];
   function status(){bU.textContent='悔棋（'+undo+'）';bU.disabled=!G||busy||!!G.over||undo<=0||G.hist.length<2;
-   st.textContent=!G?'':G.over==='win'?'🎉 你贏了！':G.over==='lose'?'土地婆贏了':G.over==='draw'?'和棋':busy?'土地婆想一想…':'輪到你下（黑子）';
+   st.textContent=!G?'':G.over==='win'?'🎉 你贏了！':G.over==='lose'?(G.net?'對手贏了':'土地婆贏了'):G.over==='draw'?'和棋':G.over==='left'?'對手離開了':G.net?(toMove()===G.mine?'輪到你下（'+(G.mine===1?'黑':'白')+'子）':'等對手下…'):busy?'土地婆想一想…':'輪到你下（黑子）';
+   bU.hidden=!!(G&&(G.net||G.gone));bN.textContent=G&&G.net?(G.over?'🔁 再來一盤':'📶 連線中'):'📶 連線';$$('gmLv').style.visibility=G&&(G.net||G.gone)?'hidden':'';
    bQ.textContent=G&&G.over?'回去聊天':'離開';
    [...$$('gmLv').children].forEach(b=>b.classList.toggle('on',+b.dataset.lv===lv));}
   function fit(){const W=Math.min(innerWidth-44,innerHeight-(innerWidth<700?230:200),560);px=Math.max(260,Math.floor(W));const d=devicePixelRatio||1;cv.width=px*d;cv.height=px*d;cv.style.width=cv.style.height=px+'px';draw();}
@@ -2099,28 +2142,38 @@ const XA=[['再下一盤（簡單）','chess',1],['再下一盤（普通）','ch
    const L=G.hist[G.hist.length-1];if(L){g.fillStyle='#e0201a';g.beginPath();g.arc(o+L.x*m,o+L.y*m,m*.12,0,6.3);g.fill();}
    if(G.line){g.strokeStyle='rgba(224,32,26,.85)';g.lineWidth=m*.18;g.lineCap='round';const a=G.line.slice().sort((p,q)=>p[0]-q[0]||p[1]-q[1]);g.beginPath();g.moveTo(o+a[0][0]*m,o+a[0][1]*m);g.lineTo(o+a[a.length-1][0]*m,o+a[a.length-1][1]*m);g.stroke();}
    if(G.over){g.fillStyle='rgba(255,250,234,.9)';const bh=m*2.2;g.fillRect(0,px/2-bh/2,px,bh);g.fillStyle=G.over==='win'?'#b8160e':'#5c0f10';g.font='900 '+Math.round(m*1.1)+'px "Noto Serif TC",serif';g.textAlign='center';g.textBaseline='middle';
-    g.fillText(G.over==='win'?'🎉 你贏了！':G.over==='lose'?'土地婆贏了':'和棋',px/2,px/2);}}
-  function place(x,y,c){G.b[y*N+x]=c;G.hist.push({x,y,c});const ln=fiveFrom(G.b,x,y);if(ln){G.line=ln;end(c===1?'win':'lose');return true;}
+    g.fillText(G.over==='win'?'🎉 你贏了！':G.over==='lose'?(G.net?'對手贏了':'土地婆贏了'):G.over==='left'?'對手離開了':'和棋',px/2,px/2);}}
+  function place(x,y,c){G.b[y*N+x]=c;G.hist.push({x,y,c});const ln=fiveFrom(G.b,x,y);if(ln){G.line=ln;end(G.net?(c===G.mine?'win':'lose'):(c===1?'win':'lose'));return true;}
    if(G.hist.length>=N*N){end('draw');return true;}return false;}
   function end(res){G.over=res;busy=false;STAMP.get('chess');
+   if(G.net){talk(res==='win'?'連成五顆，你贏了！按「再來一盤」換邊再下。':res==='lose'?'對手連成五顆了。按「再來一盤」再戰！':'棋盤下滿了，和棋！');if(res==='win')try{FX.burst(-28.25,3.4,14.25,50,1.6,.5);}catch(e){}status();draw();return;}
    if(res==='win'){talk(pick(['哎唷！被你連成五顆了，你好厲害！','好棋好棋，阿婆輸得心服口服。']));try{FX.burst(-28.25,3.4,14.25,50,1.6,.5);}catch(e){}}
    else if(res==='lose')talk(pick(['嘿嘿，阿婆連成五顆了！再來一盤？','承讓承讓～下次要先擋住阿婆的四顆喔。']));else talk('棋盤都下滿了，和棋！');status();draw();}
   function newGame(l){if(l)lv=l;G={b:new Array(N*N).fill(0),hist:[],over:null,line:null};undo=3;busy=false;
    talk(pick(['來，你拿黑子先下。慢慢想，不用急～','阿婆讓你先下，加油喔！','五顆連一線就贏，橫的直的斜的都可以。']));status();draw();}
   function tap(e){if(!G||G.over||busy)return;const r=cv.getBoundingClientRect(),m=px/(N+1);const x=Math.round((e.clientX-r.left)/m-1),y=Math.round((e.clientY-r.top)/m-1);
-   if(x<0||y<0||x>=N||y>=N||G.b[y*N+x])return;if(place(x,y,1)){return;}busy=true;status();draw();
+   if(x<0||y<0||x>=N||y>=N||G.b[y*N+x])return;
+   if(G.net){if(toMove()!==G.mine)return;NETK.send({t:'mv',x,y});if(!place(x,y,G.mine))talk('等對手下…');status();draw();return;}if(place(x,y,1)){return;}busy=true;status();draw();
    setTimeout(()=>{if(!G||G.over)return;const t0=performance.now();const mv=aiMove();busy=false;place(mv.x,mv.y,2);
     if(!G.over){const thr=lineScore(G.b,mv.x,mv.y,2);if(thr>=2e5)talk('阿婆這邊連成四顆了喔，小心！');else if(Math.random()<.18)talk(pick(['嗯……這步不錯。','換你囉！','阿婆要下這裡～','你很會想喔。']));}
     status();draw();},lv===1?450:lv===2?550:650);}
+  /* 連線 */const bN=$$('gmNet'),toMove=()=>G&&G.hist.length%2===0?1:2;
+  function netGame(mine){G={b:new Array(N*N).fill(0),hist:[],over:null,line:null,net:true,mine};busy=false;talk(mine===1?'連線成功！你拿黑子，先下。':'連線成功！你拿白子，等對手先下。');status();draw();}
+  const NC={game:'gm',title:'五子棋連線',verb:'下五子棋',hostStart:()=>({hostMine:G&&G.net?3-G.mine:(Math.random()<.5?1:2)}),
+   onStart:(isHost,p)=>{netGame(isHost?p.hostMine:3-p.hostMine);},
+   onData:d=>{if(!G||!G.net)return;if(d.t==='mv'&&!G.over&&toMove()!==G.mine){const x=d.x|0,y=d.y|0;if(x<0||y<0||x>=N||y>=N||G.b[y*N+x])return;if(!place(x,y,3-G.mine))talk('換你下了！');status();draw();}
+    else if(d.t==='again'&&NETK.host&&G.over)NETK.restart();},
+   onGone:()=>{if(G&&G.net){G.net=false;G.gone=true;if(!G.over)G.over='left';talk('對手離開了。按「📶 連線」可以再開一盤。');status();draw();}}};
+  bN.addEventListener('click',e=>{e.stopPropagation();if(G&&G.net){if(G.over)NETK.again();return;}if(busy)return;NETK.open(NC);});
   cv.addEventListener('pointerdown',tap);
   bU.addEventListener('click',()=>{if(!G||busy||G.over||undo<=0||G.hist.length<2)return;G.hist.pop();G.hist.pop();G.b.fill(0);G.hist.forEach(h=>G.b[h.y*N+h.x]=h.c);undo--;talk(pick(['好啦，讓你悔一步。','這次就讓你～'])+'（還可以悔棋 '+undo+' 次）');status();draw();});
   bQ.addEventListener('click',()=>quit());
   [...$$('gmLv').children].forEach(b=>b.addEventListener('click',()=>{const l=+b.dataset.lv;if(l===lv&&G&&!G.hist.length)return;newGame(l);talk(l===3?'好，這盤阿婆認真下！':l===2?'好，普通難度，來吧！':'好，輕鬆下，阿婆讓你～');}));
   addEventListener('resize',()=>{if(!ov.hidden)fit();});
-  function open(l){T.chess=1;T.gmk=1;box.hidden=true;ov.hidden=false;fit();newGame(l||lv);}
-  function hide(){G=null;ov.hidden=true;}
-  function quit(){if(ov.hidden)return;const res=G&&G.over||'quit';G=null;ov.hidden=true;if(T){T.chess=0;T.gmk=0;box.hidden=false;show({win:17,lose:18,draw:19,quit:20}[res]);}}
-  return {open,hide,quit,get lv(){return lv;},get G(){return G;}};})();
+  function open(l){if(T){T.chess=1;T.gmk=1;}box.hidden=true;ov.hidden=false;fit();newGame(l||lv);}
+  function hide(){NETK.leave();G=null;ov.hidden=true;}
+  function quit(){if(ov.hidden)return;NETK.leave();const res=G&&G.over||'quit';G=null;ov.hidden=true;if(T){T.chess=0;T.gmk=0;box.hidden=false;show({win:17,lose:18,draw:19,quit:20}[res]);}}
+  return {open,hide,quit,invite(cd){open(lv);NETK.join(NC,cd);},get lv(){return lv;},get G(){return G;}};})();
  /* ---- 🀄 暗棋 with 上帝公 (Wayne 2026-12-20 「多一個暗棋的玩法」): Taiwanese rules on half a board (4×8), 32 pieces face down.
     A turn = flip one piece, or move one of yours a step (up/down/left/right). Rank 帥7 仕6 相5 俥4 傌3 炮2 兵1: equal or bigger eats,
     but 帥 can't eat 兵 and 兵 can eat 帥. 炮 moves one step and eats by jumping exactly one piece in a straight line (any rank).
@@ -2151,7 +2204,8 @@ const XA=[['再下一盤（簡單）','chess',1],['再下一盤（普通）','ch
   function left(red){let n=0;G.b.forEach(q=>{if(q&&isR(q.p)===red)n++;});return n;}
   function hasMove(red){return moves(G.b,red).length>0||flips(G.b).length>0;}
   function talk(t){say.textContent=t;}
-  function status(){st.textContent=!G?'':G.over==='win'?'🎉 你贏了！':G.over==='lose'?'上帝公贏了':G.over==='draw'?'和棋':busy?'上帝公想一想…':G.me==null?'翻一顆棋開始，翻到的顏色就是你的':'你是'+(G.me?'紅方':'藍方')+'・輪到你';
+  function status(){st.textContent=!G?'':G.over==='win'?'🎉 你贏了！':G.over==='lose'?(G.net?'對手贏了':'上帝公贏了'):G.over==='draw'?'和棋':G.over==='left'?'對手離開了':busy?'上帝公想一想…':G.net&&!G.turn?'等對手走…':G.me==null?'翻一顆棋開始，翻到的顏色就是你的':'你是'+(G.me?'紅方':'藍方')+'・輪到你';
+   bN.textContent=G&&G.net?(G.over?'🔁 再來一盤':'📶 連線中'):'📶 連線';$$('aqLv').style.visibility=G&&(G.net||G.gone)?'hidden':'';
    bQ.textContent=G&&G.over?'回去聊天':'離開';[...$$('aqLv').children].forEach(b=>b.classList.toggle('on',+b.dataset.lv===lv));}
   function fit(){const ph=innerWidth<700;const w=Math.min(innerWidth-44,640,(innerHeight-(ph?230:200))*2);W=Math.max(300,Math.floor(w));H=Math.floor(W*.53);const d=devicePixelRatio||1;cv.width=W*d;cv.height=H*d;cv.style.width=W+'px';cv.style.height=H+'px';draw();}
   const geo=()=>{const s=W/(C+.4),m=s*.7;return {s,X:c=>m+c*s,Y:r=>H/2+(r-1.5)*s};};
@@ -2172,7 +2226,7 @@ const XA=[['再下一盤（簡單）','chess',1],['再下一盤（普通）','ch
    G.tg.forEach(m=>{const x=X(m.t%C),y=Y((m.t/C)|0);if(!m.cap){g.fillStyle='rgba(30,160,70,.9)';g.beginPath();g.arc(x,y,s*.17,0,6.3);g.fill();g.lineWidth=s*.05;g.strokeStyle='#fff';g.stroke();}else{g.lineWidth=s*.09;g.strokeStyle='rgba(220,30,30,.95)';g.beginPath();g.arc(x,y,R*1.12,0,6.3);g.stroke();}});
    if(A&&A.m.cap){const u=now-A.t0-300,f=A.m.f,t=A.m.t;if(u<0)qPiece(g,X(t%C),Y((t/C)|0),R*1.05,A.m.cap,isR(A.m.cap),false);else qHit(g,X(t%C),Y((t/C)|0),s,u,A.m.cap,isR(A.m.cap),X(t%C)-X(f%C),Y((t/C)|0)-Y((f/C)|0));}
    if(G.over){g.fillStyle='rgba(255,250,234,.9)';const bh=s*1.3;g.fillRect(0,H/2-bh/2,W,bh);g.fillStyle=G.over==='win'?'#b8160e':'#3a3e5a';g.font='900 '+Math.round(s*.62)+'px "Noto Serif TC",serif';g.textAlign='center';g.textBaseline='middle';
-    g.fillText(G.over==='win'?'🎉 你贏了！':G.over==='lose'?'上帝公贏了':'和棋',W/2,H/2);}}
+    g.fillText(G.over==='win'?'🎉 你贏了！':G.over==='lose'?(G.net?'對手贏了':'上帝公贏了'):G.over==='left'?'對手離開了':'和棋',W/2,H/2);}}
   function loop(){draw();if(G&&G.anim&&performance.now()-G.anim.t0<1500)raf=requestAnimationFrame(loop);else raf=0;}
   function doMove(m,byMe){if(m.flip!=null){G.b[m.flip].up=true;if(G.me==null){const red=isR(G.b[m.flip].p);G.me=byMe?red:!red;}G.quiet=0;}
    else{G.b[m.t]=G.b[m.f];G.b[m.f]=null;G.quiet=m.cap?0:G.quiet+1;}
@@ -2181,24 +2235,36 @@ const XA=[['再下一盤（簡單）','chess',1],['再下一盤（普通）','ch
    checkEnd();}
   function checkEnd(){if(G.me==null)return;const red=G.turn?G.me:!G.me;/* side to move */
    if(!left(red)||!hasMove(red)){end(red===G.me?'lose':'win');return true;}if(G.quiet>=50){end('draw');return true;}return false;}
-  function end(res){G.over=res;busy=false;STAMP.get('chess');if(res==='win'){talk(pick(['厲害厲害，這盤你贏了！','好棋！吾心甚慰。']));}else if(res==='lose')talk('承讓承讓，再來一盤？');else talk('和棋，不分勝負。');status();draw();}
+  function end(res){G.over=res;busy=false;STAMP.get('chess');if(G.net){talk(res==='win'?'你贏了！按「再來一盤」重新洗牌再玩。':res==='lose'?'對手贏了，按「再來一盤」再戰！':'和棋，不分勝負。');status();draw();return;}if(res==='win'){talk(pick(['厲害厲害，這盤你贏了！','好棋！吾心甚慰。']));}else if(res==='lose')talk('承讓承讓，再來一盤？');else talk('和棋，不分勝負。');status();draw();}
   function aiTurn(){if(!G||G.over)return;busy=true;status();setTimeout(()=>{if(!G||G.over)return;const m=aiPick();busy=false;if(!m){end('win');return;}doMove(m,false);status();draw();},lv===1?550:700);}
   function tap(e){if(!G||G.over||busy||!G.turn)return;const r=cv.getBoundingClientRect(),{s,X,Y}=geo();const c=Math.round((e.clientX-r.left-X(0))/s),rr=Math.round((e.clientY-r.top-Y(0))/s);
    if(c<0||c>=C||rr<0||rr>=Rw)return;const i=rr*C+c,q=G.b[i];
-   const tg=G.tg.find(m=>m.t===i);if(tg){G.sel=-1;G.tg=[];doMove(tg,true);if(!G.over)aiTurn();status();draw();return;}
-   if(q&&!q.up){G.sel=-1;G.tg=[];doMove({flip:i},true);if(G.me!=null&&G.b[i])talk('翻到'+(isR(G.b[i].p)?'紅':'藍')+'色的「'+XQE.NAME[G.b[i].p]+'」'+(G.hist?'':'')+'！'+(G.first?'':'你就是'+(G.me?'紅方':'藍方')+'，我是'+(G.me?'藍方':'紅方')+'。'));G.first=1;if(!G.over)aiTurn();status();draw();return;}
+   const tg=G.tg.find(m=>m.t===i);if(tg){G.sel=-1;G.tg=[];if(G.net)NETK.send({t:'mv',m:tg});doMove(tg,true);if(!G.over&&!G.net)aiTurn();status();draw();return;}
+   if(q&&!q.up){G.sel=-1;G.tg=[];if(G.net)NETK.send({t:'mv',m:{flip:i}});doMove({flip:i},true);if(G.me!=null&&G.b[i])talk('翻到'+(isR(G.b[i].p)?'紅':'藍')+'色的「'+XQE.NAME[G.b[i].p]+'」'+(G.hist?'':'')+'！'+(G.first?'':'你就是'+(G.me?'紅方':'藍方')+'，我是'+(G.me?'藍方':'紅方')+'。'));G.first=1;if(!G.over&&!G.net)aiTurn();status();draw();return;}
    if(q&&q.up&&G.me!=null&&isR(q.p)===G.me){if(G.sel===i){G.sel=-1;G.tg=[];}else{G.sel=i;G.tg=moves(G.b,G.me).filter(m=>m.f===i);if(!G.tg.length)talk(q.p.toLowerCase()==='c'?'這顆炮現在走不動，炮要隔一顆棋才能吃。':'這顆棋現在沒有地方可以走。');}draw();return;}
    if(q&&q.up&&G.me!=null&&isR(q.p)!==G.me&&G.sel>=0){const a=G.b[G.sel].p;talk(a.toLowerCase()==='c'?'炮要剛好隔一顆棋，才能吃到那顆。':RK[a.toLowerCase()]===7&&RK[q.p.toLowerCase()]===1?'將帥不能吃兵卒喔，兵卒反而可以吃將帥！':'小的不能吃大的喔，要一樣大或比較大才能吃。');}}
+  /* 連線: the room owner shuffles and sends the board; who flips first is decided at random */const bN=$$('aqNet');
+  function netGame(deal,myTurn){G={b:deal.split('').map(p=>({p,up:false})),me:null,turn:myTurn,sel:-1,tg:[],quiet:0,over:null,anim:null,lastAi:-1,first:0,net:true};busy=false;
+   talk(myTurn?'連線成功！你先翻一顆棋，翻到的顏色就是你的。':'連線成功！對手先翻，等一下喔。');status();draw();}
+  const NC={game:'aq',title:'暗棋連線',verb:'玩暗棋',hostStart:()=>({deal:deal().map(q=>q.p).join(''),hostFirst:Math.random()<.5}),
+   onStart:(isHost,p)=>{if(!p||typeof p.deal!=='string'||p.deal.length!==32)return;netGame(p.deal,isHost===!!p.hostFirst);},
+   onData:d=>{if(!G||!G.net)return;if(d.t==='mv'&&!G.over&&!G.turn&&d.m){const m=d.m;
+     if(m.flip!=null){const q=G.b[m.flip|0];if(!q||q.up)return;doMove({flip:m.flip|0},false);if(G.b[m.flip|0])talk('對手翻到'+(isR(G.b[m.flip|0].p)?'紅':'藍')+'色的「'+XQE.NAME[G.b[m.flip|0].p]+'」'+(G.me!=null?'，你是'+(G.me?'紅方':'藍方')+'。':'。'));}
+     else{const ok=G.me!=null&&moves(G.b,!G.me).find(x=>x.f===(m.f|0)&&x.t===(m.t|0));if(!ok)return;doMove(ok,false);}
+     G.sel=-1;G.tg=[];status();draw();}
+    else if(d.t==='again'&&NETK.host&&G.over)NETK.restart();},
+   onGone:()=>{if(G&&G.net){G.net=false;G.gone=true;if(!G.over)G.over='left';talk('對手離開了。按「📶 連線」可以再開一盤。');status();draw();}}};
+  bN.addEventListener('click',e=>{e.stopPropagation();if(G&&G.net){if(G.over)NETK.again();return;}if(busy)return;NETK.open(NC);});
   cv.addEventListener('pointerdown',tap);bQ.addEventListener('click',()=>quit());
   {const b=$$('aqSty');syncSty();b.addEventListener('click',e=>{e.stopPropagation();toggleSty();draw();});}
   [...$$('aqLv').children].forEach(b=>b.addEventListener('click',()=>{const l=+b.dataset.lv;newGame(l);talk(l===3?'好，這盤我認真玩！':l===2?'普通難度，重新洗牌！':'輕鬆玩，重新洗牌！');}));
   addEventListener('resize',()=>{if(!ov.hidden)fit();});
   function newGame(l){if(l)lv=l;G={b:deal(),me:null,turn:true,sel:-1,tg:[],quiet:0,over:null,anim:null,lastAi:-1,first:0};busy=false;
    talk('棋子都蓋著，先翻一顆！大的吃小的，兵卒可以吃將帥，炮要隔一顆棋才能吃。');status();draw();}
-  function open(l){T.chess=1;T.aq=1;box.hidden=true;ov.hidden=false;fit();newGame(l||lv);}
-  function hide(){G=null;ov.hidden=true;}
-  function quit(){if(ov.hidden)return;const res=G&&G.over||'quit';G=null;ov.hidden=true;if(T){T.chess=0;T.aq=0;box.hidden=false;show({win:16,lose:17,draw:18,quit:19}[res]);}}
-  return {open,hide,quit,get lv(){return lv;},get G(){return G;},tapAt:(c,r)=>{const rc=cv.getBoundingClientRect(),{X,Y}=geo();tap({clientX:rc.left+X(c),clientY:rc.top+Y(r)});}};})();
+  function open(l){if(T){T.chess=1;T.aq=1;}box.hidden=true;ov.hidden=false;fit();newGame(l||lv);}
+  function hide(){NETK.leave();G=null;ov.hidden=true;}
+  function quit(){if(ov.hidden)return;NETK.leave();const res=G&&G.over||'quit';G=null;ov.hidden=true;if(T){T.chess=0;T.aq=0;box.hidden=false;show({win:16,lose:17,draw:18,quit:19}[res]);}}
+  return {open,hide,quit,invite(cd){open(lv);NETK.join(NC,cd);},get lv(){return lv;},get G(){return G;},tapAt:(c,r)=>{const rc=cv.getBoundingClientRect(),{X,Y}=geo();tap({clientX:rc.left+X(c),clientY:rc.top+Y(r)});}};})();
  const aBtn=$$('aqBtn');aBtn.addEventListener('click',()=>{if(near&&near.key==='xuan')startTalk(near,'anqi');});
  const gBtn=$$('gmkBtn');gBtn.addEventListener('click',()=>{if(near&&near.key==='tea')startTalk(near,true);});
  const cBtn=$$('chessBtn');cBtn.addEventListener('click',()=>{if(near&&near.key==='xuan')startTalk(near,true);});
@@ -2715,7 +2781,7 @@ const XA=[['再下一盤（簡單）','chess',1],['再下一盤（普通）','ch
     try{navigator.clipboard&&navigator.clipboard.writeText(t);}catch(_){}
     if(navigator.share){navigator.share({text:t}).catch(()=>{});}else{window.open('https://line.me/R/msg/text/?'+encodeURIComponent(t),'_blank','noopener');toast('已複製邀請文字，也可以直接貼給朋友',2.6);}}
    function netPanel(){if(G&&G.net){if(G.over){netSend({t:'again'});startNet(!G.me);}return;}
-    if(G&&G.busy)return;NB.hidden=false;rpsBox.hidden=true;cv.classList.add('dim');if(!NET){nbShareRow.hidden=true;nbSay('和朋友連線，兩支手機一起下');}}
+    if(G&&G.busy)return;NB.hidden=false;rpsBox.hidden=true;cv.classList.add('dim');if(!NET){nbShareRow.hidden=true;nbSay('和朋友連線，兩支手機一起下');}fit();draw();}
    bN.addEventListener('click',e=>{e.stopPropagation();netPanel();});
    $$('xqNBHost').addEventListener('click',e=>{e.stopPropagation();host(0);});
    $$('xqNBJoin').addEventListener('click',e=>{e.stopPropagation();join(nbCode.value);});
@@ -2729,7 +2795,7 @@ const XA=[['再下一盤（簡單）','chess',1],['再下一盤（普通）','ch
   function hide(){RK.close();netSend({t:'bye'});netClose();NB.hidden=true;if(G){keep=G;G=null;}ov.hidden=true;}
   draw3();
   return {open,quit,hide,checkInvite,get lv(){return lastLv;},get thinking(){return !!(G&&G.busy);},get on(){return !!G;}};})();
- const api={mkGong(){const g=god(Object.assign({},GONGO,{sit:false}));const h=g.armL.userData.hand;S(h,.14,GOLD,0,.04,.08,1.5,.6,1);S(h,.07,0xffd860,0,.1,.08);return g;},lookUp:0,D:NPC,A,XQ,get talking(){return T},startTalk,next,unlook(){},step(dt,t){
+ const api={mkGong(){const g=god(Object.assign({},GONGO,{sit:false}));const h=g.armL.userData.hand;S(h,.14,GOLD,0,.04,.08,1.5,.6,1);S(h,.07,0xffd860,0,.1,.08);return g;},lookUp:0,D:NPC,A,XQ,GMK,AQ,get talking(){return T},startTalk,next,unlook(){},step(dt,t){
   /* the 門神 are made later in the page, so their tap targets are added on the first frame */
   if(!doorInit){doorInit=1;const n=NPC.find(q=>q.door);MS.gods.forEach(o=>{const b=add(new THREE.BoxGeometry(1.4,3.4,1.4),new THREE.MeshBasicMaterial({visible:false}),o.home.x,1.7,o.home.z);clickables.push({obj:b,onTap:()=>{if(MS.state==='open')startTalk(n);}});});}
   if(!hint&&!picking&&P.x<-19.5){hint=1;toast('神明們在這裡喝茶聊天，走過去聊聊吧！',3.2);}
@@ -3721,7 +3787,7 @@ function findIntro(){if(fIntroDone)return;fIntroDone=true;window.__fiBusy=true;c
    if(isPhone()){bb.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';bb.style.top=(r.top-h-10)+'px';}
    else{bb.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';bb.style.top=(r.bottom+10)+'px';}
    const kill=()=>{bb.remove();tg.classList.remove('fHint');window.__fiBusy=false;};setTimeout(kill,5500);tg.addEventListener('click',kill,{once:true});},780);},2200);}
-document.querySelectorAll('[data-pick]').forEach(b=>b.addEventListener('click',()=>{choose(b.dataset.pick);if(!/[?&]xq=\d{4}/.test(location.search))setTimeout(findIntro,600);setTimeout(()=>{try{GAL.XQ.checkInvite();}catch(_){}},1500);}));
+document.querySelectorAll('[data-pick]').forEach(b=>b.addEventListener('click',()=>{choose(b.dataset.pick);if(!/[?&](xq|gm|aq)=\d{4}/.test(location.search))setTimeout(findIntro,600);setTimeout(()=>{try{GAL.XQ.checkInvite();}catch(_){}try{const m=/[?&](gm|aq)=(\d{4})/.exec(location.search);if(m&&!window.__invDone){window.__invDone=1;(m[1]==='gm'?GAL.GMK:GAL.AQ).invite(m[2]);}}catch(_){}},1500);}));
 $('swapBtn').addEventListener('click',startPick);
 
 /* camera control */
