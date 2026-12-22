@@ -42,6 +42,7 @@ body{background:#2a2346;color:var(--t);font:16px/1.5 "Noto Sans TC",system-ui,sa
 #info .no{font:900 26px "Noto Serif TC",serif;color:var(--r)}
 #info .nm{font-size:17px;margin:2px 0 10px}
 #info .row{justify-content:center;flex-wrap:wrap}
+#camBtn{position:fixed;z-index:6;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(78px + env(safe-area-inset-bottom,0px));border:2px solid #d9a93b;border-radius:999px;padding:7px 16px;font:700 16px 'Noto Sans TC',sans-serif;background:rgba(60,12,10,.82);color:#ffe7a6;box-shadow:0 3px 10px rgba(0,0,0,.35);cursor:pointer}#camBtn.pulse{animation:camP 1s ease 2}@keyframes camP{50%{transform:scale(1.15);background:#8e1b1b}}
 #prayBtn{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));border-radius:999px;padding:10px 24px;font-size:19px;background:var(--g);color:var(--rd);box-shadow:0 4px 14px rgba(0,0,0,.35)}
 #prayBtn:disabled{opacity:.65;cursor:default}
 #nearBtns{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;z-index:6}
@@ -128,7 +129,7 @@ body{background:#2a2346;color:var(--t);font:16px/1.5 "Noto Sans TC",system-ui,sa
 #xqSt{flex:1;font:700 15px "Noto Serif TC",serif;color:var(--r)}
 #xqBar .btn{border-radius:999px;min-height:40px;padding:6px 16px}
 @keyframes tkb{50%{transform:translateY(3px)}}
-body.talking #find,body.talking #findPill,body.talking #joy,body.talking #prayBtn,body.talking #storyBtn,body.talking #chessBtn,body.talking #fishBtn,body.talking #info,body.talking .help{display:none!important}
+body.talking #find,body.talking #findPill,body.talking #joy,body.talking #prayBtn,body.talking #camBtn,body.talking #storyBtn,body.talking #chessBtn,body.talking #fishBtn,body.talking #info,body.talking .help{display:none!important}
 .edgeHint{position:fixed;top:46%;left:10px;display:flex;align-items:center;gap:6px;padding:8px 14px 8px 10px;background:linear-gradient(#b8222a,#7a1016);border:3px solid #f3c75a;border-radius:999px;color:#fff3cf;font:900 20px "Noto Serif TC",serif;box-shadow:0 4px 14px rgba(0,0,0,.3);pointer-events:none;transition:opacity .5s;animation:hintL 1.2s ease-in-out infinite}
 .edgeHint.r{left:auto;right:10px;padding:8px 10px 8px 14px;animation-name:hintR}
 .edgeHint b{color:#f3c75a;font-size:22px}.edgeHint small{display:block;font:700 12px "Noto Serif TC",serif;color:#ffe3a0}
@@ -193,6 +194,7 @@ body.talking #find,body.talking #findPill,body.talking #joy,body.talking #prayBt
 #joy{left:max(16vw,env(safe-area-inset-left,0px));bottom:calc(var(--sheet,0px) + 16px);width:118px;height:118px}
 #knob{width:50px;height:50px;margin:-25px 0 0 -25px}
 #prayBtn{right:max(14px,env(safe-area-inset-right,0px));bottom:calc(var(--sheet,0px) + 34px);padding:8px 18px;font-size:17px}
+#camBtn{right:max(14px,env(safe-area-inset-right,0px));bottom:calc(var(--sheet,0px) + 92px);padding:8px 16px;font-size:16px}
 #nearBtns{bottom:calc(var(--sheet,0px) + 34px);flex-direction:column-reverse;align-items:center;gap:8px}
 #storyBtn,#chessBtn,#fishBtn{padding:8px 16px;font-size:17px}
 #talk{bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:22px 14px 14px}
@@ -327,7 +329,7 @@ body.talking #burnBtn,body.talking #aqBtn{display:none!important}
 <div id="board" class="card" hidden role="dialog" aria-modal="true" aria-labelledby="boardT"><div class="hrow"><h2 id="boardT"></h2><button id="boardX" class="lnk" type="button">關閉 ✕</button></div><div class="bimg"><img id="boardImg" alt=""></div></div>
 <div class="help">方向鍵或 WASD 走路，空白鍵拜拜，拖曳畫面轉視角，滾輪拉近拉遠</div>
 <div id="joy" hidden><div id="knob"></div></div>
-<button id="prayBtn" class="btn" type="button" hidden>🙏 拜拜</button>
+<button id="prayBtn" class="btn" type="button" hidden>🙏 拜拜</button><button id="camBtn" type="button" hidden aria-label="鏡頭回正">⟳ 回正</button>
 <div id="nearBtns"><button id="storyBtn" class="btn" type="button" hidden>💬 <span id="storyNm">聊天</span></button><button id="chessBtn" class="btn" type="button" hidden>♟ 下象棋</button><button id="fishBtn" class="btn" type="button" hidden>🎣 一起釣魚</button><button id="gmkBtn" class="btn" type="button" hidden>⚫ 下五子棋</button><button id="aqBtn" class="btn" type="button" hidden>🀄 玩暗棋</button><button id="burnBtn" class="btn" type="button" hidden>🔥 燒金紙</button></div>
 <div id="talk" class="card" hidden role="dialog" aria-label="和神明聊天"><div id="tkWho"><span id="tkFace"></span><b id="tkName"></b></div><button id="tkX" class="lnk" type="button" aria-label="結束聊天">結束 ✕</button><div id="tkText" aria-live="polite"></div><div id="tkOpts"></div><div id="tkMore" hidden>▼</div></div>
 <div id="stamp" hidden role="dialog" aria-label="福安宮集章卡"><div id="stCard"><button id="stX" type="button" aria-label="關閉">✕</button><h3>福安宮集章卡</h3><div id="stSub">在廟裡走一圈，做完十件事就能蓋滿印章</div><div id="stGrid"></div><div id="stBar"><i></i></div><div id="stFoot"></div><div id="stFu"><big>福安宮平安符</big><small>出入平安<br>事事順利</small></div></div></div><div id="stPop" hidden></div><div id="stCele" hidden><div class="rays"></div><div class="halo"></div><canvas id="ceCv"></canvas><div id="ceBox"><div id="ceTitle"></div><div id="ceMid"></div><div id="ceSub"></div><div id="ceTap">點一下繼續</div></div></div>
@@ -3764,13 +3766,13 @@ function occAt(x,z,segs){const cp=camera.position;for(const t of SAINT_PTS){_fv.
 function avOccludes(){const cp=camera.position;for(const t of SAINT_PTS){_fv.copy(t).sub(cp);const L=_fv.length();_fv.divideScalar(L);
  for(const [hy,rr] of [[.7,.75],[2.0,1.1]]){_fw.set(P.x,hy,P.z).sub(cp);const s=_fw.dot(_fv);if(s>0&&s<L&&_fw.addScaledVector(_fv,-s).length()<rr)return true;}}return false;}
 const P={x:0,z:24.5,face:Math.PI};
-function startPick(){if(pray)endPray();picking=true;document.body.classList.add('picking');goal=null;arrived=false;$('prayBtn').hidden=true;
+function startPick(){if(pray)endPray();picking=true;document.body.classList.add('picking');goal=null;arrived=false;$('prayBtn').hidden=true;$('camBtn').hidden=true;
  [['boy',-1.7],['girl',1.7]].forEach(([k,o])=>{const r=CH[k].root;r.visible=true;r.position.set(P.x+o,0,P.z);r.rotation.y=0;});
  $('pick').hidden=false;$('find').hidden=true;$('findPill').hidden=true;$('info').hidden=true;if(typeof updSheet==='function')updSheet();resize&&resize();}
 function choose(k){const me=CH[k];CH[k==='boy'?'girl':'boy'].root.visible=false;if(av)setAvFade(av,1);({root:av,legL,legR,armL,armR}=me);meCH=me;
  if(!me.ownMats){av.traverse(o=>{if(o.material)o.material=Array.isArray(o.material)?o.material.map(m=>m.clone()):o.material.clone();});me.ownMats=true;}avFade=avFadeSet=1;
  [armL,armR].forEach(g=>g.rotation.z=0);me.body.position.y=0;P.x=av.position.x;P.z=av.position.z;P.face=Math.PI;
- camYaw=0;camPitch=.38;camDist=11;picking=false;document.body.classList.remove('picking');unstick();clearKeys();joyReset();$('pick').hidden=true;$('prayBtn').hidden=false;fold(isPhone());resize();if(MS.state==='closed'){MS.state='ceremony';MS.t=0;}}
+ camYaw=0;camPitch=.38;camDist=11;picking=false;document.body.classList.remove('picking');unstick();clearKeys();joyReset();$('pick').hidden=true;$('prayBtn').hidden=false;$('camBtn').hidden=false;fold(isPhone());resize();if(MS.state==='closed'){MS.state='ceremony';MS.t=0;}}
 /* Wayne 2026-12-21: elders didn't find 查詢光明燈. After picking a character it first pops up big in the middle for ~2 s,
    then flies to its usual place, glows a few times and a bubble points at it. Tapping it in the middle opens the search. */
 let fIntroDone=false;
@@ -3791,7 +3793,7 @@ document.querySelectorAll('[data-pick]').forEach(b=>b.addEventListener('click',(
 $('swapBtn').addEventListener('click',startPick);
 
 /* camera control */
-let camYaw=0,camPitch=.38,camDist=11,lastDragT=-1e9;
+let camYaw=0,camPitch=.38,camDist=11,lastDragT=-1e9,camIn=0,camCd=-1;
 const keys={};
 const KEYMAP={KeyW:'w',ArrowUp:'w',KeyS:'s',ArrowDown:'s',KeyA:'a',ArrowLeft:'a',KeyD:'d',ArrowRight:'d'};
 const clearKeys=()=>{for(const k in keys)keys[k]=false;};
@@ -3806,8 +3808,9 @@ cv.addEventListener('pointerup',e=>{const d=down;down=null;if(!d||picking||Math.
 function openBoard(c){STAMP.get('board');$('boardT').textContent=c.title;const im=$('boardImg');im.alt=c.title;im.src=c.canvas.toDataURL('image/png');im.style.maxWidth=c.canvas.width<c.canvas.height?'620px':'none';im.style.width=c.px?c.px+'px':'';$('board').hidden=false;$('boardX').focus();}
 $('boardX').addEventListener('click',()=>{$('board').hidden=true;});addEventListener('keydown',e=>{if(e.key==='Escape')$('board').hidden=true;});
 cv.addEventListener('pointerdown',e=>{camTarget=null;drag={x:e.clientX,y:e.clientY};down={x:e.clientX,y:e.clientY,t:performance.now()};cv.setPointerCapture(e.pointerId);});
-cv.addEventListener('pointermove',e=>{if(!drag)return;lastDragT=performance.now();camYaw-=(e.clientX-drag.x)*.006;camPitch=Math.max(.08,Math.min(1.2,camPitch+(e.clientY-drag.y)*.004));drag={x:e.clientX,y:e.clientY};});
-['pointerup','pointercancel'].forEach(n=>cv.addEventListener(n,()=>drag=null));
+cv.addEventListener('pointermove',e=>{if(!drag)return;lastDragT=performance.now();const sk=e.pointerType==='touch'?.0036:.0048;camYaw-=(e.clientX-drag.x)*sk;camPitch=Math.max(.12,Math.min(1.0,camPitch+(e.clientY-drag.y)*sk*.7));drag={x:e.clientX,y:e.clientY};});
+['pointerup','pointercancel'].forEach(n=>cv.addEventListener(n,()=>{if(drag&&performance.now()-lastDragT<400){let dy=(P.face+Math.PI)-camYaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));if(Math.abs(dy)>1.3){const b=$('camBtn');b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse');}}drag=null;}));
+$('camBtn').addEventListener('click',e=>{e.stopPropagation();lastDragT=-1e9;const inH=P.z<7.4&&P.z>-10.5&&Math.abs(P.x)<14.8;camTarget={yaw:P.face+Math.PI,pitch:.38,dist:inH?7.2:11};const b=e.currentTarget;b.classList.remove('pulse');});
 cv.addEventListener('wheel',e=>{e.preventDefault();camDist=Math.max(5,Math.min(26,camDist+e.deltaY*.01));},{passive:false});
 
 /* joystick for touch */
@@ -3873,13 +3876,16 @@ function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
  if(pray)prayStep(dt);
  if(toastT>0){toastT-=dt;if(toastT<=0)$('toast').hidden=true;}
  if(camTarget){const q=Math.min(1,dt*3);let dy=camTarget.yaw-camYaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));camYaw+=dy*q;camPitch+=(camTarget.pitch-camPitch)*q;camDist+=(camTarget.dist-camDist)*q;if(!pray&&Math.abs(dy)<.03&&Math.abs(camTarget.dist-camDist)<.3)camTarget=null;}
- if(goal||vx||vz){let dy=(P.face+Math.PI)-camYaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));if(goal)camYaw+=dy*Math.min(1,dt*2.5);
+ if(goal||vx||vz){let dy=(P.face+Math.PI)-camYaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));if(goal)camYaw+=dy*Math.min(1,dt*1.6);
   /* Wayne 2026-12-19: many elders can't turn the view: while walking by hand the camera also swings in behind the character by itself
      (gently; not while walking back toward the camera, and paused for 2.5 s after the player drags the view) */
-  else if(!camTarget&&performance.now()-lastDragT>2500&&Math.abs(dy)<2.5)camYaw+=dy*Math.min(1,dt*1.3);}
- const cx=P.x+Math.sin(camYaw)*camDist*Math.cos(camPitch),cz=P.z+Math.cos(camYaw)*camDist*Math.cos(camPitch),cy=1.6+camDist*Math.sin(camPitch);
+  else if(!camTarget&&performance.now()-lastDragT>3500&&Math.abs(dy)<2.5)camYaw+=dy*Math.min(1,dt*.8);}
+ /* Wayne 2026-12-22 (elders, phones): inside the hall the camera eases closer and lower; when something blocks it, it slides in quickly and eases back out slowly */
+ {const inH=P.z<7.4&&P.z>-10.5&&Math.abs(P.x)<14.8?1:0;camIn+=(inH-camIn)*Math.min(1,dt*1.5);}
+ const cDist=camDist+(Math.min(camDist,7.2)-camDist)*camIn,cPit=camPitch+(Math.min(camPitch,.3)-camPitch)*camIn;
+ const cx=P.x+Math.sin(camYaw)*cDist*Math.cos(cPit),cz=P.z+Math.cos(camYaw)*cDist*Math.cos(cPit),cy=1.6+cDist*Math.sin(cPit);
  const ly=arrived&&hiLamp?(2.2+hiLamp.y)/2:2.2;{const O=new THREE.Vector3(P.x,ly,P.z),D=new THREE.Vector3(cx,Math.min(cy+(ly-2.2),13.5),cz).sub(O);const dl=D.length();D.normalize();rc.set(O,D);rc.far=dl;const h=rc.intersectObjects(camBlock,false)[0];
-  const cd=h?Math.max(1.2,h.distance-.35):dl;camera.position.copy(O).addScaledVector(D,cd);if(av)av.visible=cd>2.6;}if(arrived&&hiLamp)camera.lookAt(P.x+(hiLamp.x-P.x)*.65,hiLamp.y,P.z+(hiLamp.z-P.z)*.65);else camera.lookAt(P.x,ly+GAL.lookUp,P.z);
+  const cd0=h?Math.max(1.2,h.distance-.35):dl;if(camCd<0)camCd=cd0;camCd+=(cd0-camCd)*Math.min(1,dt*(cd0<camCd?16:2.2));const cd=Math.min(camCd,dl);camera.position.copy(O).addScaledVector(D,cd);if(av)av.visible=cd>2.6;}if(arrived&&hiLamp)camera.lookAt(P.x+(hiLamp.x-P.x)*.65,hiLamp.y,P.z+(hiLamp.z-P.z)*.65);else camera.lookAt(P.x,ly+GAL.lookUp,P.z);
  if(hiLamp){const t=now/1000;beam.position.set(hiLamp.x,hiLamp.y+15,hiLamp.z);arrow.position.set(hiLamp.x,hiLamp.y+1+Math.sin(t*4)*.2,hiLamp.z);arrow.rotation.y=t*2;const st=standFor(hiLamp);ring.position.set(st.x,.33,st.z);ring.scale.setScalar(1+.15*Math.sin(t*5));}
  glow.material.opacity=.3+.06*Math.sin(now/300);driftStep(now/1000,dt);smokeStep(dt);
  if(av&&!picking){const tg=!(pray&&pray.phase!=='walk')&&(avOccludes()||GAL.lookUp>1)?(GAL.lookUp>1?.1:.25):1;avFade+=(tg-avFade)*Math.min(1,dt*8);if(Math.abs(avFade-tg)<.02)avFade=tg;if(avFade!==avFadeSet){setAvFade(av,avFade);avFadeSet=avFade;}}
