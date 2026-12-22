@@ -289,6 +289,16 @@ dl.info{grid-template-columns:minmax(0,1fr);gap:2px}dl.info dd{margin-bottom:14p
 .tl li{padding-bottom:14px}.tels{max-width:none}
 .acts .btn{flex:1 1 100%;text-align:center}
 }
+
+.fees{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:460px;padding:0;margin:14px 0 8px}
+.fees li{background:var(--rd);color:#fbe9c6;padding:10px 14px;text-align:center}.fees span{display:block;font-weight:700}.fees b{font:900 25px/1.3 "Noto Serif TC",serif;color:var(--gl);white-space:nowrap}.fees small{margin-left:6px;font-size:15px}
+.trip>p.feenote{font-weight:700}
+.more{margin:12px 0;border-block:1px solid var(--line)}.more summary{cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;font-weight:700;color:var(--r)}.more summary::after{content:"＋";font-size:22px}.more[open] summary::after{content:"－"}
+.more dl{margin:0 0 12px}.more dt{font-weight:700;color:var(--r)}.more dd{margin:0 0 8px}
+.trip .how{margin-top:18px}
+.flyers{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:460px;margin-top:18px}
+.flyers button{padding:0;border:1px solid var(--line);background:#fff;cursor:zoom-in;color:var(--r);font:700 17px "Noto Sans TC",sans-serif}.flyers img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top}.flyers span{display:block;padding:10px 4px}
+.lb.tall{justify-content:flex-start;overflow:auto;padding:68px 8px 24px}.lb.tall img{max-height:none;width:min(100%,900px);flex:none}.lb.tall .x{position:fixed}
 </style>
 
 <header class="site pad"><div class="wrap">
@@ -407,12 +417,21 @@ dl.info{grid-template-columns:minmax(0,1fr);gap:2px}dl.info dd{margin-bottom:14p
 <div class="when" id="tripstate">歡迎報名隨香</div>
 <h3>丁未年進香祈福南巡</h3>
 <p class="tripdate"><b>2027年3月20日（六）<i>至 3月21日（日）</i></b><span>農曆二月十三、十四，兩天一夜</span></p>
+<ul class="fees"><li><span>會員</span><b>2,300 元</b><small>每人</small></li><li><span>非會員</span><b>2,600 元</b><small>每人</small></li></ul>
+<p class="feenote">住宿費自理，不含在上面的費用內。共 3 台遊覽車，額滿為止。</p>
 <div class="two days">
 <div><h4>第一天　3月20日（六）</h4><p>早上 7:00 福安宮出發 → 南投松柏嶺受天宮 → 午餐 → 雲林斗南順安宮 → 嘉義新港奉天宮 → 晚餐 → 夜宿台南維悅酒店</p></div>
-<div><h4>第二天　3月21日（日）</h4><p>早餐 → 故宮南院（一般票 150 元，免票依館方規定）→ 雲林北港朝天宮 → 嘉義笨港長天宮 → 午餐 → 頭份晚餐 → 返回福安宮</p></div>
+<div><h4>第二天　3月21日（日）</h4><p>早餐 → 故宮南院 → 雲林北港朝天宮 → 嘉義笨港長天宮 → 午餐 → 西螺服務區休息 → 頭份晚餐 → 返回福安宮</p></div>
 </div>
-<p>想隨香的信眾請早點報名，可以打電話或用官方 LINE 詢問。行程以本宮公告為準。</p>
-<div class="acts"><a class="btn red" href="https://lin.ee/viObdLq" target="_blank" rel="noopener">用 LINE 詢問報名</a><a class="btn line" href="#visit">看聯絡電話</a></div>
+<details class="more"><summary>住宿房價、門票與攜帶物品</summary>
+<dl><dt>住宿</dt><dd>台南維悅酒店：二人房 3,200 元、三人房 4,000 元、四人房 4,600 元，含自助早餐。</dd>
+<dt>故宮南院</dt><dd>全票 150 元；65 歲以上有敬老優惠；未滿 18 歲免費。</dd>
+<dt>請攜帶</dt><dd>健保卡、輕便鞋、保暖衣物、暈車藥、個人盥洗用具。</dd></dl></details>
+<h4 class="how">怎麼報名</h4>
+<p>打電話或用官方 LINE 報名，並告訴我們吃葷或吃素。行程以本宮公告為準。</p>
+<div class="tels"><a href="tel:0910084817"><small>謝瑞銘</small>0910-084-817</a><a href="tel:0918058720"><small>許添錦</small>0918-058-720</a></div>
+<div class="acts"><a class="btn red" href="https://lin.ee/viObdLq" target="_blank" rel="noopener">用官方 LINE 報名</a></div>
+<div class="flyers"><button type="button" data-img="img/trip-form.jpg" data-t="南巡祈福二日遊　報名表"><img src="img/trip-form.jpg" alt="" loading="lazy"><span>看報名表</span></button><button type="button" data-img="img/trip-route.jpg" data-t="兩天行程圖"><img src="img/trip-route.jpg" alt="" loading="lazy"><span>看行程圖</span></button></div>
 </article>
 </div></section>
 
@@ -574,7 +593,7 @@ document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('clic
  document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
  album.querySelectorAll('figure').forEach(fg=>fg.hidden=!(b.dataset.f==='all'||fg.dataset.c===b.dataset.f));}));
 const lb=document.getElementById('lb'),li=document.getElementById('lbimg'),lc=document.getElementById('lbcap');
-album.addEventListener('click',e=>{const fg=e.target.closest('figure');if(!fg)return;const p=photos[fg.dataset.i];li.src=`img/${p.f}.jpg`;li.alt=p.t;lc.textContent=p.t;lb.hidden=false;});
+album.addEventListener('click',e=>{const fg=e.target.closest('figure');if(!fg)return;const p=photos[fg.dataset.i];lb.classList.remove('tall');li.src=`img/${p.f}.jpg`;li.alt=p.t;lc.textContent=p.t;lb.hidden=false;});
 const close=()=>{lb.hidden=true};
 document.getElementById('lbx').addEventListener('click',close);
 lb.addEventListener('click',e=>{if(e.target===lb)close()});
@@ -723,7 +742,8 @@ n.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
 document.addEventListener('click',e=>{if(!e.target.closest('header.site'))set(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
 /* 進香結束後自動改標示 */
-if(new Date()>=new Date(2027,2,22)){document.getElementById('tripstate').textContent='已圓滿完成';document.querySelector('#trip .acts').hidden=true;document.querySelector('#trip>p:not(.tripdate)').hidden=true;}}
+if(new Date()>=new Date(2027,2,22)){document.getElementById('tripstate').textContent='已圓滿完成';document.querySelector('#trip .acts').hidden=true;document.querySelectorAll('#trip .fees,#trip .feenote,#trip .more,#trip .how,#trip .how+p,#trip .tels,#trip .flyers').forEach(e=>e.hidden=true);}}
+document.querySelector('.flyers').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=i=>document.getElementById(i),lb=g('lb'),li=g('lbimg');lb.classList.add('tall');li.src=b.dataset.img;li.alt=g('lbcap').textContent=b.dataset.t;lb.hidden=false;lb.scrollTop=0;});
 </script>
 
 </body>
