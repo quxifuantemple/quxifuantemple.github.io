@@ -391,7 +391,7 @@ dl.info{grid-template-columns:minmax(0,1fr);gap:2px}dl.info dd{margin-bottom:14p
 <label>匯款帳號末五碼 *<input id="p_l5" inputmode="numeric" maxlength="5" placeholder="5 位數字，含開頭的 0"></label>
 </fieldset>
 <p class="err" id="err5" hidden></p>
-<div class="nav"><button type="button" class="btn o2" id="back4">上一步</button><button type="submit" class="btn">送出登記</button></div>
+<div class="nav"><button type="button" class="btn o2" id="back4">上一步</button><button type="submit" class="btn">下一步：提交申請表</button></div>
 </form>
 </div>
 
@@ -632,7 +632,7 @@ function renderPeople(){
 <label class="wide">祈福者姓名 *<input name="n" value="${esc(p.n||'')}" placeholder="一座燈限填一人"></label>
 <div class="radio"><span>性別（可不填）</span><label><input type="radio" name="sx${i}" value="男" ${p.sx==='男'?'checked':''}>男</label><label><input type="radio" name="sx${i}" value="女" ${p.sx==='女'?'checked':''}>女</label></div>
 <div class="radio"><span>生日（可不填）</span><label><input type="radio" name="cal${i}" value="國曆" ${p.cal!=='農曆'?'checked':''}>國曆</label><label><input type="radio" name="cal${i}" value="農曆" ${p.cal==='農曆'?'checked':''}>農曆</label><label class="leap" ${p.cal==='農曆'?'':'hidden'}><input type="checkbox" name="leap" ${p.leap?'checked':''}>閏月</label></div>
-<div class="ymd wide">民國<select name="y" aria-label="民國年">${opts(115,1,p.y,'年')}</select>年<select name="m" aria-label="月">${opts(1,12,p.m,'月')}</select>月<select name="d" aria-label="日">${opts(1,p.cal==='農曆'?30:31,p.d,'日')}</select>日<small class="conv">${esc(conv(p))}</small></div>
+<div class="ymd wide">民國<select name="y" aria-label="民國年">${opts(new Date().getFullYear()-1911,1,p.y,'年')}</select>年<select name="m" aria-label="月">${opts(1,12,p.m,'月')}</select>月<select name="d" aria-label="日">${opts(1,p.cal==='農曆'?30:31,p.d,'日')}</select>日<small class="conv">${esc(conv(p))}</small></div>
 </fieldset>`).join('');
  $('cart').textContent=`共 ${ppl.length} 位，光明燈 ${ppl.length} 座，合計 ${money(ppl.length*PRICE)}`;
  $('minus').disabled=ppl.length<=1;$('plus').disabled=ppl.length>=MAXN;}
@@ -654,7 +654,7 @@ $('f2').addEventListener('submit',e=>{e.preventDefault();let m='';
 $('back2').addEventListener('click',()=>{read();go(2)});
 $('f3').addEventListener('submit',e=>{e.preventDefault();read();
  const miss=ppl.findIndex(p=>!p.n),half=ppl.findIndex(p=>(p.y||p.m||p.d)&&!(p.y&&p.m&&p.d)),bad=ppl.findIndex(p=>conv(p)==='日期不存在');
- let m='';if(miss>=0)m=`第 ${miss+1} 位的祈福者姓名還沒填。`;else if(half>=0)m=`第 ${half+1} 位的生日請填完整，或全部留空。`;else if(bad>=0)m=`第 ${bad+1} 位的生日日期不存在，請再確認。`;
+ let m='';if(LEFT!==null&&ppl.length>LEFT)m=`目前只剩 ${LEFT} 座，請減少人數，或洽本宮官方 LINE。`;else if(miss>=0)m=`第 ${miss+1} 位的祈福者姓名還沒填。`;else if(half>=0)m=`第 ${half+1} 位的生日請填完整，或全部留空。`;else if(bad>=0)m=`第 ${bad+1} 位的生日日期不存在，請再確認。`;
  if(!err('err3',m))return;
  const n=ppl.length;
  $('review').innerHTML=`<h3>確認申請內容</h3><dl><dt>聯絡人</dt><dd>${esc(val('c_name'))}</dd><dt>聯絡電話</dt><dd>${esc(val('c_tel'))}</dd>${val('c_mail')?`<dt>電子郵件</dt><dd>${esc(val('c_mail'))}</dd>`:''}${val('c_addr')?`<dt>通訊地址</dt><dd>${esc(val('c_addr'))}</dd>`:''}</dl>
@@ -682,6 +682,7 @@ $('f5').addEventListener('submit',e=>{e.preventDefault();let m='';
  const td=new Date(),t=`${td.getFullYear()}-${String(td.getMonth()+1).padStart(2,'0')}-${String(td.getDate()).padStart(2,'0')}`;
  if(!$('p_date').value)m='請填寫匯款日期。';else if($('p_date').value>t)m='匯款日期不能晚於今天。';
  else if(!/^\d+$/.test(val('p_amt')))m='請填寫匯款金額（數字）。';
+ else if(+val('p_amt')!==ppl.length*PRICE)m=`${ppl.length} 座應匯 ${money(ppl.length*PRICE)}，與您填的金額不同，請再確認。`;
  else if(!/^\d{5}$/.test(val('p_l5')))m='匯款帳號末五碼請輸入 5 位數字，包含開頭的 0。';
  if(!err('err5',m))return;
  const d=data();$('openform').href=link(d);

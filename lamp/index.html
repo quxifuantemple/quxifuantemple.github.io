@@ -4112,7 +4112,8 @@ $('findForm').addEventListener('submit',e=>{e.preventDefault();const m=document.
     [...nm].forEach((c,i)=>{const sp=document.createElement('span');sp.textContent=c;if(c!==qs[i]&&!(i===nm.length-1&&c===qs[qs.length-1]))sp.className='diff';b.appendChild(sp);});
     b.appendChild(document.createTextNode('　是這位嗎？'));b.addEventListener('click',()=>select(r.t,r.n));box.appendChild(b);});
    return;}
-  hits.slice(0,30).forEach(r=>{const b=document.createElement('button');b.type='button';const s=document.createElement('b');s.textContent=label(r.t,r.n);b.appendChild(s);b.appendChild(document.createTextNode('　'+r.name));b.addEventListener('click',()=>select(r.t,r.n));box.appendChild(b);});
+  if(hits.length>30)note(`共有 ${hits.length} 位，請輸入完整姓名會比較快。`);
+  hits.forEach(r=>{const b=document.createElement('button');b.type='button';const s=document.createElement('b');s.textContent=label(r.t,r.n);b.appendChild(s);b.appendChild(document.createTextNode('　'+r.name));b.addEventListener('click',()=>select(r.t,r.n));box.appendChild(b);});
   if(hits.length===1)select(hits[0].t,hits[0].n);}
  else{const n=parseInt(q,10),max=m==='head'?HEADS:GMS;if(!(n>=1&&n<=max)){note(`請輸入 1 到 ${max} 的號碼。`);return;}select(m,n);}});
 $('goBtn').addEventListener('click',()=>{if(!hiLamp)return;if(pray)endPray();goal=route(standFor(hiLamp));if(isPhone())fold(true);});
