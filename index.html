@@ -567,7 +567,6 @@ dl.info{grid-template-columns:minmax(0,1fr);gap:2px}dl.info dd{margin-bottom:14p
 <div class="src">沿革資料參考：本宮〈曲溪里福安宮立廟沿革誌〉石碑（2014）、新竹市政府《新竹市志》卷二住民志（1997）。</div>
 </div></footer>
 
-<script id="seatdata" type="application/json">{"left":45,"total":572,"booked":527,"status":"開放登記","updated":"2026/12/14 18:06"}</script>
 <script>
 {
 const el=document.getElementById('scene-drawn')||document.createElement('div');
@@ -627,7 +626,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 const GF={url:'https://docs.google.com/forms/d/e/1FAIpQLSdgaj1hITSTJO-ztWV-eQr8SFZEWc56lEFx8iOQfCrX-BIbpg/viewform',
  id:{contact:'101803548',email:'1357668359',count:'1248118777',names:'1960439149',tel:'1306424904',addr:'1466103989',date:'349655824',amount:'769280855',last5:'552990237',note:'164941224'}};
 const SEATCSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vSRvH942lz3KbnyKPS1P6y7Yn5S5ftAQvw_7A-TS8-THUtOmHCxXFFVlgJ1mLwKTBapO1bak56UjP_t/pub?gid=1044344538&single=true&output=csv';
-let SEAT=(()=>{try{return JSON.parse(document.getElementById('seatdata').textContent)}catch(e){return null}})();
+let SEAT=null; // 只用總表的即時數字，不放會過期的備用數字
 const CLOSED=['額滿截止','超額登記','暫停登記','停止登記'];
 let LEFT,OPEN,MAXN;function calcSeat(){LEFT=SEAT&&Number.isFinite(SEAT.left)?SEAT.left:null;OPEN=!SEAT||(!CLOSED.includes(SEAT.status)&&(LEFT===null||LEFT>0));MAXN=Math.max(1,Math.min(9,LEFT===null?9:LEFT));}calcSeat();
 const PRICE=150,ACCT='94001011002742';
@@ -722,17 +721,21 @@ function save(){if(!document.querySelector('#lamp .pane[data-p="6"]').hidden)ret
 function read2(){if(document.querySelector('#people .person'))read();}
 try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){ppl=d.ppl&&d.ppl.length?d.ppl:[{}];ord=d.ord||'';F.forEach(k=>{if(d.f&&d.f[k])$(k).value=d.f[k]});}}catch(e){}
 $('lamp').addEventListener('change',save);$('lamp').addEventListener('input',()=>{clearTimeout(window._sv);window._sv=setTimeout(save,500)});
-function showSeat(live){if(SEAT){$('seatleft').textContent=OPEN?`${LEFT} 座`:'已額滿';$('seatnote').textContent=OPEN?'剩餘名額':(SEAT.status||'暫停登記');
- $('seatupd').textContent=live?'名額即時讀取本宮登記總表（約 5 分鐘內更新），實際名額以本宮確認為準。':`名額更新：${SEAT.updated}。此數字可能比實際多，實際名額以本宮登記表為準。`;}
+function showSeat(){if(SEAT){$('seatleft').textContent=OPEN?`${LEFT} 座`:'已額滿';$('seatnote').textContent=OPEN?'剩餘名額':(SEAT.status||'暫停登記');
+ $('seatupd').textContent='名額即時讀取本宮登記總表（約 5 分鐘內更新），實際名額以本宮確認為準。';}
 $('to2').disabled=!OPEN;$('fullmsg').hidden=true;
 if(!OPEN){$('fullmsg').textContent='今年光明燈已額滿，感謝您的支持。如有疑問請洽本宮官方 LINE。';$('fullmsg').hidden=false;}
 else if(SEAT&&(SEAT.status==='即將額滿'||SEAT.status==='轉人工控管')){$('fullmsg').textContent=`即將額滿，僅剩 ${LEFT} 座，請儘早登記。`;$('fullmsg').hidden=false;}
 if(document.querySelector('#people .person'))$('plus').disabled=ppl.length>=MAXN;}
-showSeat(false);
-/* 即時名額：讀本宮總表「座數控管」發布到網路的 CSV（GitHub 版可讀；Claude 版被擋時沿用上面的數字） */
-fetch(SEATCSV,{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{const m={};t.split(/\r?\n/).forEach(l=>{const c=l.split(',');if(c.length>1)m[c[0].replace(/"/g,'').trim()]=c[1].replace(/"/g,'').trim();});
+$('seatupd').textContent='名額讀取中…';
+/* 即時名額：讀本宮總表「座數控管」發布到網路的 CSV。讀不到就再試一次，還是不行（例如 Claude 版會被擋）就不顯示數字，請大家到官網看 */
+function noSeat(){$('seatleft').textContent='—';$('seatnote').textContent='剩餘名額';$('seatupd').innerHTML='這裡讀不到即時名額，請到<a href="https://quxifuantemple.github.io/#lamp" target="_blank" rel="noopener" style="color:#f3cf6a;font-weight:700">本宮官網</a>查看與登記。';}
+const readSeat=retry=>fetch(SEATCSV,{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{const m={};t.split(/\r?\n/).forEach(l=>{const c=l.split(',');if(c.length>1)m[c[0].replace(/"/g,'').trim()]=c[1].replace(/"/g,'').trim();});
  const left=parseInt(m['剩餘可登記座數'],10),booked=parseInt(m['累計登記座數'],10),st=m['登記狀態'];
- if(!Number.isFinite(left)||left>572||left<0||!st)return;SEAT={left,total:572,booked:Number.isFinite(booked)?booked:SEAT&&SEAT.booked,status:st,updated:''};calcSeat();showSeat(true);}).catch(()=>{});
+ if(!Number.isFinite(left)||left>572||!st)throw 0;SEAT={left,total:572,booked:Number.isFinite(booked)?booked:null,status:st};calcSeat();showSeat();}).catch(()=>{if(SEAT)return;if(retry)setTimeout(()=>readSeat(false),2500);else noSeat();});
+readSeat(true);
+// 頁面一直開著時，回到畫面就重新讀一次
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)readSeat(false)});
 document.querySelector('#steps li').className='on';
 }
 </script>
