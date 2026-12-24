@@ -318,82 +318,200 @@ dl.info{grid-template-columns:minmax(0,1fr);gap:2px}dl.info dd{margin-bottom:14p
 .more{margin:12px 0;border-block:1px solid var(--line)}.more summary{cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;font-weight:700;color:var(--r)}.more summary::after{content:"＋";font-size:22px}.more[open] summary::after{content:"－"}
 .more dl{margin:0 0 12px}.more dt{font-weight:700;color:var(--r)}.more dd{margin:0 0 8px}
 .lb.tall{justify-content:flex-start;overflow:auto;padding:68px 8px 24px}.lb.tall img{max-height:none;width:min(100%,900px);flex:none}.lb.tall .x{position:fixed}
-/* 可收合的長內容：手機收起，電腦永遠展開 */
-.hero .old{opacity:.85}.keynote{display:none}
+/* ===== 手機版（760px 以下）：米白底、單欄、底部固定三鍵。內容和電腦版共用同一份 ===== */
+.m,.tabbar{display:none}
+.db,.nl{display:contents}
 .fold>summary{display:none}
+#seatupd a{color:#f3cf6a;font-weight:700}
+.acc{all:unset}
 @media(max-width:760px){
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-header.site .wrap{flex-wrap:wrap;gap:6px;padding-block:7px}header.site .brand{letter-spacing:0}header.site .quick .lan{display:none}header.site .quick,#menubtn{padding-inline:11px}
-.h2 .ln{display:block}
-section{padding-block:40px}
-/* 標題一律置中 */
-.h2{flex-direction:column;align-items:center;gap:8px;text-align:center;margin-bottom:22px}
-.h2 h2,.lampsec .h2 h2{font-size:30px!important}.h2 span,.lampsec .h2 span{font-size:16px;font-weight:500;text-wrap:balance}
-.btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:10px;font-size:18px;text-align:center}
-.fold>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:6px 16px;border:1.5px solid #d9bd85;border-radius:10px;font-weight:700;color:var(--r);cursor:pointer;list-style:none}
-.fold>summary::-webkit-details-marker{display:none}.fold>summary::after{content:"＋";font-size:20px}.fold[open]>summary::after{content:"－"}
-.fold[open]>summary{margin-bottom:14px}
-/* 首圖：照片滿版，廟名置中 */
-.hero.pad{padding-inline:0}.hero .wrap{display:flex;flex-direction:column;align-items:stretch}
-.hero .scene.photo{order:-1;width:100%;margin:0;border-width:0 0 3px}
-.hero .txt{padding:24px max(5vw,16px) 32px;text-align:center}
-.hero .sub{margin-bottom:8px;letter-spacing:.12em}.hero h1{font-size:60px;margin-bottom:12px;text-indent:.08em}
-.hero p{max-width:none}.hero .old{display:none}
-.hero .btns{display:grid;grid-template-columns:1fr 1fr;margin-top:20px}.hero .btn{padding-inline:8px}
+:root{--card:#fffefa;--soft:#faf5ec;--ln:#e3d3ab;--gold:#8a6414;--ink2:#5d4a3c;--linegreen:#05883d}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:72px}
+body{background:var(--soft);padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+.dk{display:none!important}
+.m{display:initial}div.m,h3.m,p.m,button.m{display:block}
+.pad,#news.pad{padding-inline:max(5vw,18px)}
+section,section.alt,.lampsec,.findsec{padding-block:44px;background:var(--soft);color:var(--t);border-top:1px solid var(--ln)}
+#lamp,#history,#festivals,#photos,#visit{background:var(--card)}
+#gods,#tradition,#find{background:var(--soft)}
+.h2,#news .h2{display:block;margin:0 0 22px;padding:0}
+.h2 h2,.lampsec .h2 h2{display:block;border:0;padding:0;font-size:33px!important;letter-spacing:.06em;color:var(--r);text-shadow:none}
+.h2 span,.lampsec .h2 span{font-size:16px;font-weight:400;color:var(--ink2);line-height:1.7}
+.h2>span{display:block;margin-top:8px}.h2 .ln{display:block}
+.btn,.btn.o2{display:flex;align-items:center;justify-content:center;min-height:56px;padding:8px 14px;border-radius:14px;font:700 18px "Noto Sans TC",sans-serif;letter-spacing:.04em;text-align:center;background:var(--r);color:#fff;box-shadow:none}
+.btn.o,.btn.o2{background:transparent;color:var(--r);box-shadow:inset 0 0 0 1.5px var(--r)}
+.btn.lineb{background:var(--linegreen);color:#fff}
+
+/* 上方列 */
+body::before{background:var(--soft)}
+header.site{background:var(--soft);border-bottom:2px solid var(--g)}
+header.site .wrap{flex-wrap:wrap;gap:8px;min-height:66px;padding-block:7px}
+header.site .brand{color:var(--r);letter-spacing:.03em;font-size:20px}
+header.site .quick{background:var(--r);color:#fff;font:700 16px "Noto Sans TC",sans-serif;padding:0 15px;min-height:46px}
+#menubtn{display:grid;justify-items:center;align-content:center;min-width:50px;min-height:50px;padding:0 6px;border:1px solid #cdb67f;border-radius:12px;color:var(--r);font:500 12px/1.2 "Noto Sans TC",sans-serif}
+#menubtn::before{content:"☰";font-size:20px;line-height:1}#menubtn[aria-expanded=true]::before{content:"✕"}
+header.site nav{background:var(--card);border-bottom:2px solid var(--g);box-shadow:0 12px 24px rgba(60,20,10,.18)}
+header.site nav a{color:var(--r);border-color:var(--ln)}header.site nav a:hover{color:var(--r)}
+
+/* 底部固定列 */
+.tabbar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--card);border-top:2px solid var(--g);padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -4px 14px rgba(60,20,10,.1)}
+.tabbar a{display:grid;justify-items:center;align-content:center;gap:3px;min-height:68px;color:var(--r);font-weight:700;font-size:16px;line-height:1.3;text-decoration:none}
+.tabbar a+a{border-left:1px solid var(--ln)}.tabbar svg{width:24px;height:24px}.tabbar .l{color:var(--linegreen)}
+body:has(:is(input:not([type=checkbox],[type=radio]),select):focus) .tabbar{display:none}
+
+/* 首屏 */
+.hero{background:var(--soft);color:var(--t)}
+.hero .wrap{display:flex;flex-direction:column;align-items:stretch;padding-block:26px 32px}
+.hero .txt{display:contents}
+.hero .sub{text-align:center;color:var(--gold);font:500 16px "Noto Sans TC",sans-serif;letter-spacing:.2em;margin:0 0 8px}
+.hero h1{text-align:center;word-break:keep-all;color:var(--r);font-size:min(12.6vw,54px);letter-spacing:.06em;text-indent:.06em;line-height:1.25;margin:0 0 14px}
+.hero h1 .m{display:inline}
+.hero p{font-size:17px;max-width:none;margin:0 0 4px;color:var(--ink2)}
+.hero .scene.photo{order:1;margin:18px 0 0;aspect-ratio:4/3;border:1px solid var(--ln);border-radius:16px}
+.hero .scene .lg,#herofx{display:none}
+.hero .btns{order:2;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.quickinfo{order:3;display:grid!important;grid-template-columns:1fr 1fr 1.25fr;gap:8px;margin-top:14px}
+.quickinfo a{display:grid;align-content:center;justify-items:center;gap:3px;min-height:72px;padding:8px 2px;background:var(--card);border:1px solid var(--ln);border-radius:12px;text-align:center;text-decoration:none;color:var(--t);font-weight:500;font-size:15px;line-height:1.35}
+.quickinfo small{font-size:14px;color:var(--gold)}
+
 /* 線上點燈 */
-#lamp{padding-top:0}#lamp .wrap{border-top:1px solid rgba(217,169,59,.4);padding-top:36px}
-.steps:has(+.pane:not([hidden])){display:none}
-.lampintro{gap:18px;margin-bottom:16px}.lampintro p{text-align:center;text-wrap:pretty}
-.facts li{border-radius:10px}.keynote{display:block;text-align:center;font-size:16px;color:#e8cf9f;margin:0 0 14px;text-wrap:balance}
-.lampsec .fold>summary{border-color:rgba(217,169,59,.6);color:var(--gl)}
-.review,.bank{border-radius:10px;padding:18px 16px}
-.notes dl{grid-template-columns:minmax(0,1fr);gap:0}.notes dd{margin-bottom:10px!important}
+.lampsec .pane[data-p="1"]{display:flex;flex-direction:column}.lampsec .pane[hidden]{display:none}
+.lampintro{display:block;margin:0 0 14px}.lampintro>p{display:none}
+.facts,.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;background:none;border:0}
+.facts li,.roles div{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:14px 4px;text-align:center}
+.facts b,.roles b{font:700 21px/1.4 "Noto Sans TC",sans-serif;color:var(--r)}
+.facts span,.roles span{margin:0;font:400 15px "Noto Sans TC",sans-serif;color:var(--ink2)}
+#lamp .topline{display:flex!important;margin:0 0 24px}
+.steps{gap:0;margin-bottom:20px}
+.steps li{position:relative;background:none!important;border:0;padding:0;font:400 14px/1.4 "Noto Sans TC",sans-serif;color:var(--ink2)!important}
+.steps li::before{content:counter(s)!important;position:relative;z-index:1;display:grid!important;place-items:center;width:36px;height:36px;margin:0 auto 6px;border:1.5px solid #c49b45;border-radius:50%;background:var(--card);color:var(--r);font-weight:700;font-size:16px}
+.steps li+li::after{content:"";position:absolute;top:18px;left:-50%;width:100%;height:1.5px;background:#d9c48f}
+.steps li.on::before{background:var(--r);border-color:var(--r);color:#fff}.steps li.on{font-weight:700;color:var(--r)!important}
+.steps li.ok::before{background:#f1e2bd}
+.review.notes{background:none;padding:0;border-radius:0}.notes h3{display:none}
+.notes dl{display:block;margin:0 0 14px;border-top:1px solid var(--ln)}
+.notes dt{color:var(--t);font-weight:500}.notes dd{padding:0 2px 16px}
+.acc,.more>summary,.fold>summary{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:58px;padding:6px 2px;font:500 18px/1.5 "Noto Sans TC",sans-serif;color:var(--t);cursor:pointer;list-style:none}
+.acc:focus-visible{outline:2px solid var(--r)}
+.more>summary::-webkit-details-marker,.fold>summary::-webkit-details-marker{display:none}
+.acc::after,.more>summary::after,.fold>summary::after{content:"";flex:none;width:10px;height:10px;margin:0 8px 5px 0;border:solid var(--r);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.acc[aria-expanded=true]::after,.more[open]>summary::after,.fold[open]>summary::after{content:"";transform:rotate(-135deg);margin:5px 8px 0 0}
+.acchead:has(.acc[aria-expanded=false])+*{display:none}
+.notes dt:has(.acc),.notes dd{border:0}.notes dt+dd+dt{border-top:1px solid var(--ln)}.notes dl{border-bottom:1px solid var(--ln)}
+.notes .askline{display:none}
+.small,.lampsec .small{color:var(--ink2)!important}
+#seatupd a{color:var(--r)}
 .lampsec .nav{flex-direction:column;align-items:stretch;gap:10px;margin-top:16px}
-.lampsec .nav>.btn:not(.o2),.lampsec .nav>.small{order:-1}.lampsec .nav>.small{order:0;text-align:center}
-.lampsec .ymd{gap:5px}.lampsec .ymd select{flex:1 1 54px;min-width:0;padding-inline:4px}
+.lampsec .nav>.btn:not(.o2){order:-1}.lampsec .nav>.small{text-align:center}
 .addrm{order:-2}.addrm .btn{flex:1}
-/* 最新消息：和其他區塊同寬 */
-#news.pad{padding-inline:max(4vw,14px)}#news .h2{padding-left:0}
-.trip .in{padding:12px 10px}
+.lampsec fieldset{border:1px solid var(--ln);border-radius:14px;background:var(--soft);padding:12px 14px 16px}
+.lampsec legend,.cart,.done h3,.done b,.done .foot,.ordno2 b,.done a:not(.btn){color:var(--r)}
+.lampsec label{font-size:16px}.lampsec input,.lampsec select{border-radius:8px;min-height:50px;font-size:17px}
+.lampsec .same input,.lampsec .agree input{accent-color:var(--r)}
+.hint,.conv,.reqnote{color:var(--ink2)}.reqnote b{color:var(--r)}
+.num{background:var(--r);color:#fff}
+.lampsec .ymd{gap:5px}.lampsec .ymd select{flex:1 1 54px;min-width:0;padding-inline:4px}
+.checkwarn,.seatwarn,.err{border-radius:10px}
+.lampsec .review:not(.notes),.bank{background:var(--soft);border:1px solid var(--ln);border-radius:14px;padding:18px 14px}
+.done a#openform{color:#fff;background:var(--r);border:0;border-radius:14px;box-shadow:none;animation:none;padding:14px;font-size:21px}
+
+/* 最新消息 */
+.trip{background:none;border-radius:0;box-shadow:none;overflow:visible}
+.trip header{background:none;color:var(--t);text-align:left;padding:0 0 16px}
+.trip header p{color:var(--ink2)}.trip header>p:first-child{display:none}
+.trip h3{font-size:25px;color:var(--t);margin:0 0 6px}.trip header .date{color:var(--r);font-size:19px}
+.trip .tag{margin-top:10px;background:#f1e2bd;color:var(--r);font-size:16px;padding:4px 16px}
+.trip .pic{aspect-ratio:16/9;border-radius:16px;border:1px solid var(--ln)}
+.trip .in{padding:14px 0 0}
+.fees li{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--ln);border-radius:14px;color:var(--ink2)}
+.fees b{order:-1;font:700 26px/1.4 "Noto Sans TC",sans-serif;color:var(--r)}.fees span{color:var(--ink2)}.fees small{display:none}
+.trip .feenote{text-align:left;font-weight:400;font-size:16px;color:var(--ink2);margin:14px 0 0;padding-bottom:16px;border-bottom:1px solid var(--ln)}
+.trip .in>h4{display:none}
+.trip .days{display:block}.trip .days section{border:0;border-bottom:1px solid var(--ln);border-radius:0;background:none;overflow:visible}
+.trip h5{background:none;color:var(--t);padding:0}.trip h5 span{display:inline;font:inherit;margin-left:8px}.trip h5 .acc>span{margin:0}
+.trip ol,.trip ol li{font-size:17px}.trip ol{padding:0 2px 16px}.trip ol li{padding:0 0 4px 28px}
+.trip ol li::before{content:counter(d) ".";width:22px;text-align:left;font-weight:500}.trip ol li:not(:last-child)::after{display:none}
+.trip .more{margin:0 0 20px;padding:0;border:0;border-bottom:1px solid var(--ln);border-radius:0}
+.join{background:none;padding:0}.join h4{display:none}.join p{color:var(--ink2);margin:0 0 4px}
+.join a,.join a.line{justify-content:center;min-height:56px;border-radius:14px;background:var(--r);color:#fff;font-weight:700;font-size:18px}
+.join a b,.join a svg{margin:0;color:#fff;font-size:19px}.join a.line{background:var(--linegreen)}
+.join a+a:not(.line){background:none;color:var(--r);box-shadow:inset 0 0 0 1.5px var(--r)}.join a+a:not(.line) :is(b,svg){color:var(--r)}
+.flyers button{display:flex;align-items:center;justify-content:center;min-height:56px;padding:6px;background:var(--card);border-color:var(--ln);border-radius:14px;font-size:16px}.flyers svg{width:22px;height:22px;flex:none}
+.trip .sign{display:none}
+
 /* 沿革 */
-.two{gap:26px}.tl{margin-left:8px}.tl li{padding-left:20px}.tl b{font-size:18px}
-/* 神明：同一張匾，一列一尊 */
-#gods .three{gap:0;background:var(--rd);border:2px solid var(--g);border-radius:12px;overflow:hidden;padding:0 14px}
-#gods .plaque{grid-template-columns:96px minmax(0,1fr);column-gap:14px;border:0;outline:0;padding:16px 0;align-items:start}
-#gods .plaque+.plaque{border-top:1px solid rgba(217,169,59,.4)}
-#gods .plaque figure{height:auto;min-height:0;aspect-ratio:1;border:1px solid var(--g);border-radius:10px}#gods .plaque figure img{transform:scale(1.3)}#gods .plaque:is(:nth-child(2),:nth-child(5)) img{transform:none}
-#gods .plaque h3{margin:0;font-size:22px;line-height:1.4}#gods .plaque p{padding:0}
-/* 祭典：同一張表，一列一個 */
-#festivals .three{gap:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-#festivals .card{border:0;background:none;padding:16px}#festivals .card+.card{border-top:1px solid var(--line)}#festivals .card.hl{background:#fff6df}
-#festivals .when{background:none;color:var(--r);padding:0;margin:0 10px 0 0;font-size:16px}#festivals .greg{font-size:16px;font-weight:500;color:var(--m)}
-#festivals .card h3{color:var(--t);margin:0 0 2px}#festivals .brief p{display:none}
+#history .two{display:flex;flex-direction:column;align-items:stretch;gap:0}#history .two>div{display:contents}
+#history .fold{order:3;border-block:1px solid var(--ln);margin-top:6px}
+.tl{margin:14px 0 0 9px;border-left:2px solid #d9c48f}.tl li{padding:0 0 18px 22px}
+.tl li::before{left:-8px;top:9px;width:14px;height:14px;border:2px solid var(--card)}
+.tl b{font:700 18px "Noto Sans TC",sans-serif}.tl p{color:var(--ink2)}
+
+/* 神明：兩欄，虎爺一整列 */
+#gods .three{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#gods .plaque{display:block;background:var(--card);color:var(--t);border:1px solid var(--ln);outline:0;border-radius:16px;padding:10px 10px 14px}
+#gods .plaque figure{height:auto;min-height:0;aspect-ratio:3/4;margin:0 0 10px;border:0;border-radius:10px}
+#gods .plaque h3{margin:0;font-size:22px;color:var(--r);letter-spacing:.04em}#gods .plaque .role{color:var(--gold);margin:0 0 6px;font-size:15px}
+#gods .plaque p{padding:0;font-size:16px;color:var(--ink2)}
+#gods .plaque:last-child{grid-column:1/-1;display:grid;grid-template-columns:118px minmax(0,1fr);column-gap:14px;align-content:center}
+#gods .plaque:last-child figure{grid-row:1/4;aspect-ratio:1;margin:0;align-self:center}
+
+/* 祭典：左邊日期、右邊說明 */
+#festivals .three{display:block}
+#festivals .card,#festivals .card.hl{display:grid;grid-template-columns:minmax(102px,max-content) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:16px;padding:18px 0;border:0;background:none}
+#festivals .card+.card{border-top:1px solid var(--ln)}
+#festivals .db{grid-row:1/3;align-self:start;display:block;background:var(--r);color:#fff;border-radius:12px;padding:10px 4px;text-align:center;white-space:nowrap}
+#festivals .when{display:block;background:none;color:#fff;margin:0;padding:0;font:700 17px/1.4 "Noto Sans TC",sans-serif}
+#festivals .greg{display:block;margin:4px 0 0;font:400 14px/1.4 "Noto Sans TC",sans-serif;color:#fbe3d0}
+#festivals .card h3{color:var(--t);font-size:20px;margin:0 0 4px}#festivals .card p{color:var(--ink2)}
+
 /* 庄頭傳統 */
-.roles{grid-template-columns:repeat(3,minmax(0,1fr));border-radius:12px;overflow:hidden}.roles div{padding:14px 4px;text-align:center}.roles b{font-size:26px}.roles span{margin:2px 0 0}
-/* 相簿：九宮格，點照片放大看說明 */
-.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.filters button{padding:6px 2px;border-radius:10px;letter-spacing:0}
-.album{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.album figure{border:0;border-radius:8px;overflow:hidden}.album img{aspect-ratio:1}.album figcaption{display:none}
-.credit{text-align:center}
-/* 找燈、參拜 */
-.findgrid{gap:18px}.findpic{border-width:2px;border-radius:12px}.findlist{display:none}.findgrid .small2{text-align:center}
-.tels a,.mapbox{border-radius:10px}
-.mapbox{background:none;padding:0;min-height:0}.mapbox b,.mapbox span{display:none}.mapbox .btn{align-self:stretch!important;background:var(--r);color:#fff}
-.ftel{display:none}footer .wrap{justify-content:center;text-align:center}
+#tradition .two{display:block}
+.sub3{font:700 19px "Noto Sans TC",sans-serif;color:var(--r);margin:22px 0 6px}.sub3::before{content:"◆";font-size:13px;color:#c49b45;margin-right:8px;vertical-align:2px}
+#tradition .sub3:first-child{margin-top:0}
+#tradition .nl{display:block;margin:4px 0}#tradition .nl b{color:var(--r);margin-right:10px}
+#tradition .roles{margin-top:18px}
+
+/* 相簿 */
+.filters{gap:8px}.filters button{flex:1;border-radius:999px;padding:6px 4px;min-height:48px;border:1px solid #cdb67f;color:var(--t);font:500 16px "Noto Sans TC",sans-serif;letter-spacing:0}.filters button[aria-pressed=true]{color:#fff;border-color:var(--r)}
+.album{gap:14px 12px}.album figure{border:0;background:none}.album img{aspect-ratio:1;border-radius:14px;border:1px solid var(--ln)}.album figcaption{padding:6px 2px 0;font-size:16px;color:var(--ink2)}
+.album:not(.all) figure:nth-child(n+7){display:none}
+#morepic{width:100%;margin-top:18px;background:var(--card);color:var(--r);box-shadow:inset 0 0 0 1px #cdb67f}
+#morepic:not([hidden]){display:flex}
+
+/* 找燈 */
+.findgrid{gap:16px}.findpic{border:1px solid var(--ln);border-radius:16px;aspect-ratio:16/9}.findpic img{height:100%;object-fit:cover}
+.findlist{list-style:none;padding:0}.findlist li{margin:10px 0;padding-left:26px;position:relative}.findlist li::before{content:"◆";position:absolute;left:2px;color:#c49b45;font-size:13px;top:3px}
+#find .btn{background:#8a6414}
+
+/* 參拜交通 */
+#visit .two{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;align-items:center}
+#visit dl.info{display:contents}#visit dl.info>*{grid-column:1/-1;order:3}
+#visit dl.info>:nth-child(-n+2){order:1}#visit dl.info dt{font:700 17px "Noto Sans TC",sans-serif}#visit dl.info dd{margin:0 0 14px}
+#visit dl.info>:nth-child(3),#visit dl.info>:nth-child(4){grid-column:auto;margin:16px 0;padding:14px 0;border-block:1px solid var(--ln);align-self:stretch}
+#visit dl.info>:nth-child(4){text-align:right;margin-left:-14px}
+#visit dl.info>:nth-child(5),#visit dl.info>:nth-child(7){display:none}
+.mapbox{grid-column:1/-1;order:2;min-height:0;padding:0;background:none}.mapbox b,.mapbox span:not(.m){display:none}.mapbox .btn{align-self:stretch!important}
+.tels{gap:12px}.tels a{flex-wrap:wrap;gap:0 10px;min-height:62px;background:var(--card);border:1px solid var(--ln);border-radius:14px}
+.tels small{font-size:17px}.tels a[href^=tel]::after{content:"撥號";font-size:14px;font-weight:500;color:var(--gold)}.tels a[href^=tel] small{margin-right:auto}
+.tels a[href*="lin.ee"]{justify-content:center;gap:8px;background:var(--linegreen);border:0;color:#fff;font-size:18px}.tels a[href*="lin.ee"] small{color:#fff;font-size:18px;font-weight:700}
+footer .wrap{display:block;text-align:center}footer{padding-block:36px}footer .name{color:var(--gl);margin-bottom:6px}
 }
+@media(max-width:374px){header.site .brand{font-size:18px}.quickinfo a{font-size:14px}}
 </style>
 
 <header class="site pad"><div class="wrap">
 <a class="brand" href="#top">曲溪里福安宮</a>
-<a href="#lamp" class="navlamp quick"><span class="lan">🏮 </span>線上點燈</a><button type="button" id="menubtn" aria-expanded="false" aria-controls="mainnav">選單</button><nav id="mainnav" aria-label="主選單"><a href="#lamp" class="navlamp">🏮 線上點燈</a><a href="#news">最新消息</a><a href="#history">本宮沿革</a><a href="#gods">神明介紹</a><a href="#festivals">年度祭典</a><a href="#tradition">庄頭傳統</a><a href="#photos">相簿</a><a href="#find">線上找光明燈</a><a href="#visit">參拜交通</a></nav>
+<a href="#lamp" class="navlamp quick">線上點燈</a><button type="button" id="menubtn" aria-expanded="false" aria-controls="mainnav">選單</button><nav id="mainnav" aria-label="主選單"><a href="#lamp" class="navlamp">🏮 線上點燈</a><a href="#news">最新消息</a><a href="#history">本宮沿革</a><a href="#gods">神明介紹</a><a href="#festivals">年度祭典</a><a href="#tradition">庄頭傳統</a><a href="#photos">相簿</a><a href="#find">線上找光明燈</a><a href="#visit">參拜交通</a></nav>
 </div></header>
 
 <div class="hero pad" id="top"><div class="wrap">
 <div class="txt">
 <p class="sub">新竹市北區　曲溪里</p>
-<h1>福安宮</h1>
+<h1><span class="m">曲溪里<wbr></span>福安宮</h1>
 <p>主祀福德正神，配祀土地婆。</p>
-<p class="old">舊稱「水圳頂」，守護曲溪里的土地公廟。</p>
+<p style="opacity:.85">舊稱「水圳頂」，守護曲溪里的土地公廟。</p>
 <div class="btns"><a class="btn" href="#visit">參拜資訊</a><a class="btn o" href="#history">認識本宮</a></div>
+<div class="quickinfo m"><a href="https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E7%AB%B9%E5%B8%82%E5%8C%97%E5%8D%80%E6%88%90%E5%BE%B7%E8%B7%AF8%E8%99%9F" target="_blank" rel="noopener"><small>地址</small>成德路8號</a><a href="#visit"><small>開放時間</small>每日 5:30 起</a><a href="tel:0910084817"><small>電話・點了撥號</small>0910-084-817</a></div>
 </div>
 <figure class="scene photo"><img src="img/real-front-solemn2.jpg" alt="福安宮拜亭正面，屋脊雙龍與福祿壽，四根石柱與天公爐" width="1100" height="733"><i class="lg" style="left:33.5%;top:51.8%"></i><i class="lg" style="left:41.2%;top:51.1%"></i><i class="lg" style="left:59.8%;top:51.1%"></i><i class="lg" style="left:67.7%;top:51.8%"></i><i class="lg s" style="left:35.8%;top:62%"></i><i class="lg s" style="left:65.7%;top:62%"></i><canvas id="herofx" aria-hidden="true"></canvas></figure>
 </div></div>
@@ -407,8 +525,7 @@ section{padding-block:40px}
 <p>虔心點亮一盞光明燈，祈願新的一年元辰光彩、身體健康、福慧增長、萬事吉祥。每年農曆八月初八土地公誕辰，誠摯歡迎十方善信共襄盛舉。</p>
 <ul class="facts"><li><b>NT$150</b><span>每人每座</span></li><li><b>572 座</b><span>開放總座數</span></li><li class="left"><b id="seatleft">—</b><span id="seatnote">剩餘名額</span></li></ul>
 </div>
-<p class="keynote">轉帳付款，本宮確認收到款項後，才算完成登記。</p>
-<details class="fold" open><summary>服務說明</summary>
+<a class="btn lineb topline m" href="https://lin.ee/viObdLq" target="_blank" rel="noopener">加官方 LINE 詢問 @803bihsj</a>
 <div class="review notes">
 <h3>服務說明</h3>
 <dl>
@@ -417,11 +534,10 @@ section{padding-block:40px}
 <dt>付費方式</dt><dd>銀行轉帳至本宮帳戶（新竹農會），頁面提供轉帳QRCODE。</dd>
 <dt>申請流程</dt><dd>填寫聯絡人與祈福資料，確認後轉帳，再填寫匯款帳號末五碼送出。本宮確認收到款項後，才算完成登記。</dd>
 <dt>生辰</dt><dd>生日可不填。填國曆生日者，本頁會先換算農曆供參考，實際以本宮安奉為準。</dd>
-<dt>問題洽詢</dt><dd>本宮官方 LINE：<a href="https://lin.ee/viObdLq" target="_blank" rel="noopener">@803bihsj</a></dd>
+<dt class="askline">問題洽詢</dt><dd class="askline">本宮官方 LINE：<a href="https://lin.ee/viObdLq" target="_blank" rel="noopener">@803bihsj</a></dd>
 </dl>
 <p class="small">個人資料僅供本宮辦理光明燈登記、聯絡及核帳使用。實際名額以本宮確認為準。</p>
 </div>
-</details>
 <p class="err" id="fullmsg" hidden></p>
 <div class="nav"><span class="small" id="seatupd" style="color:#e8cf9f;align-self:center"></span><button type="button" class="btn" id="to2">同意，開始登記</button></div>
 </div>
@@ -528,8 +644,8 @@ section{padding-block:40px}
 <div class="two">
 <div>
 <p>福安宮位於曲溪里七鄰的水圳上。因為廟旁有一條圳溝，地方上習慣稱這裡為「水圳頂」。</p>
-<details class="fold" open><summary>看立廟故事</summary>
 <p>早年先民來到客雅山庄開墾，立石奉祀土地公，祈求庇佑鄉里，後來才改奉金身，並配祀土地婆。</p>
+<details class="fold" open><summary>展開完整沿革</summary>
 <p>民國四十二年改建為磚造閩式廟宇，以竣工的農曆八月初八為廟慶日，正式取名「曲溪里福安宮」。今天的廟宇，是庄民與十方善信出錢出力，在民國一〇三年落成的新廟。</p>
 <p>建新廟時，經土地公擲筊請示，恭迎南投松柏嶺受天宮玄天上帝、嘉義新港奉天宮天上聖母分靈奉祀。</p>
 </details>
@@ -547,9 +663,9 @@ section{padding-block:40px}
 </div></section>
 
 <section class="pad" id="gods"><div class="wrap">
-<div class="h2"><h2>神明介紹</h2></div>
+<div class="h2"><h2>神明介紹</h2><span class="m">主祀福德正神，配祀土地婆，同祀玄天上帝、媽祖娘娘與虎爺</span></div>
 <div class="three">
-<div class="plaque"><figure><img src="img/real-tudigong.jpg" alt="福德正神金身" loading="lazy" style="object-position:center 30%"></figure><h3>福德正神</h3><div class="role">主祀　俗稱土地公</div><p>守護地方平安、五穀豐收與生意興隆，是庄頭最親近的神明。福安宮的土地公最早以一顆石頭奉祀，後來改奉金身。</p></div>
+<div class="plaque"><figure><img src="img/real-tudigong.jpg" alt="福德正神金身" loading="lazy" style="object-position:center 30%"></figure><h3>福德正神</h3><div class="role">主祀　俗稱土地公</div><p>守護地方平安、五穀豐收與生意興隆，是庄頭最親近的神明。<span class="dk">福安宮的土地公最早以一顆石頭奉祀，後來改奉金身。</span></p></div>
 <div class="plaque"><figure><img src="img/real-tudipo.jpg" alt="土地婆神像" loading="lazy" style="object-position:center 30%"></figure><h3>土地婆</h3><div class="role">配祀</div><p>與土地公一同受奉祀，守護曲溪里的家家戶戶。</p></div>
 <div class="plaque"><figure><img src="img/real-xuantian.jpg" alt="玄天上帝神龕，背景為麒麟" loading="lazy" style="object-position:center 55%"></figure><h3>玄天上帝</h3><div class="role">同祀　俗稱上帝公</div><p>北方守護神，信眾祈求驅邪鎮煞、平安順遂。</p></div>
 <div class="plaque"><figure><img src="img/real-mazu.jpg" alt="媽祖娘娘神龕，背景為鳳凰" loading="lazy" style="object-position:center 45%"></figure><h3>媽祖娘娘</h3><div class="role">同祀　天上聖母</div><p>海上與鄉里的守護女神，慈悲護佑信眾出入平安。</p></div>
@@ -562,12 +678,12 @@ section{padding-block:40px}
 <section class="pad alt" id="festivals"><div class="wrap">
 <div class="h2"><h2>年度祭典</h2><span><span class="ln">依台灣農曆，國曆為 2027 年對照；</span><span class="ln">詳細時間以廟方公告為準</span></span></div>
 <div class="three">
-<div class="card"><div class="when">農曆二月初二</div><div class="greg">2027年3月9日（二）</div><h3>福德正神聖誕</h3><p>土地公生日，俗稱「頭牙」，歡迎信眾回宮祈福。</p></div>
-<div class="card brief"><div class="when">農曆三月初三</div><div class="greg">2027年4月9日（五）</div><h3>玄天上帝聖誕</h3><p>恭祝上帝公聖誕，信眾前來參拜。</p></div>
-<div class="card brief"><div class="when">農曆三月廿三</div><div class="greg">2027年4月29日（四）</div><h3>天上聖母聖誕</h3><p>恭祝媽祖娘娘聖誕，信眾前來參拜。</p></div>
-<div class="card hl"><div class="when">農曆八月初八</div><div class="greg">2027年9月8日（三）</div><h3>宮慶・恭請都城隍爺</h3><p>福安宮的廟慶，慶典為期一週，恭請新竹都城隍爺巡庄遶境，里內巡守隊協助交管，沿路信眾準備美食共襄盛舉。</p></div>
-<div class="card"><div class="when">每年八月</div><h3>擲筊選爐主、頭家</h3><p>由信眾擲筊選出新一年的爐主一位、頭家四位，負責一年的祭祀事務。</p></div>
-<div class="card"><div class="when">每年八月</div><h3>祈福供品</h3><p>早期由豬公會以豬公祭拜土地公，現在已不用豬公，改為信眾登記祈福供品，祭拜後可分領供品。每年約 150–200 份，請於農曆八月初八前報名。</p></div>
+<div class="card"><div class="db"><div class="when">農曆<br class="m">二月初二</div><div class="greg">2027年<br class="m">3月9日（二）</div></div><h3>福德正神聖誕</h3><p>土地公生日，俗稱「頭牙」，歡迎信眾回宮祈福。</p></div>
+<div class="card"><div class="db"><div class="when">農曆<br class="m">三月初三</div><div class="greg">2027年<br class="m">4月9日（五）</div></div><h3>玄天上帝聖誕</h3><p>恭祝上帝公聖誕，信眾前來參拜。</p></div>
+<div class="card"><div class="db"><div class="when">農曆<br class="m">三月廿三</div><div class="greg">2027年<br class="m">4月29日（四）</div></div><h3>天上聖母聖誕</h3><p>恭祝媽祖娘娘聖誕，信眾前來參拜。</p></div>
+<div class="card hl"><div class="db"><div class="when">農曆<br class="m">八月初八</div><div class="greg">2027年<br class="m">9月8日（三）</div></div><h3>宮慶・恭請都城隍爺</h3><p>福安宮的廟慶，慶典為期一週，恭請新竹都城隍爺巡庄遶境，里內巡守隊協助交管，沿路信眾準備美食共襄盛舉。</p></div>
+<div class="card"><div class="db"><div class="when">每年<br class="m">八月</div></div><h3>擲筊選爐主、頭家</h3><p>由信眾擲筊選出新一年的爐主一位、頭家四位，負責一年的祭祀事務。</p></div>
+<div class="card"><div class="db"><div class="when">每年<br class="m">八月</div></div><h3>祈福供品</h3><p><span class="dk">早期由豬公會以豬公祭拜土地公，現在已不用豬公，改為</span>信眾登記祈福供品，祭拜後可分領供品。每年約 150–200 份，請於農曆八月初八前報名。</p></div>
 </div>
 </div></section>
 
@@ -575,11 +691,12 @@ section{padding-block:40px}
 <div class="h2"><h2>庄頭傳統</h2><span>管理委員會與庄民一同照顧</span></div>
 <div class="two">
 <div>
+<h3 class="sub3 m">管理與丁口錢</h3>
 <p>福安宮由眾人募建，現由曲溪福安宮管理委員會管理。每年八月擲筊選出爐主、副爐主與頭家，凡是繳交丁口錢的信眾，都可以參加擲筊。丁口錢與光明燈費用由管委會的會計收取。</p>
-<details class="fold" open><summary>祈福供品與今年爐主</summary>
+<h3 class="sub3 m">豬公會與祈福供品</h3>
 <p>早期庄內有「豬公會」，以豬公祭拜土地公；現在已不用豬公，改為登記「祈福供品」，每年約 150 到 200 份（依當年報名人數而定），請在農曆八月初八前報名，八月宮慶一同祭拜。</p>
-<p><b>丙午年（2026）值年爐主</b>：爐主 林家宏、副爐主 郭承錞；頭家 洪文珍、陳建名、邱梓宸、蔡金水。宮慶農曆八月初八，聘請新竹南門顯應壇讀疏演戲。（依本宮爐主公告）</p>
-</details>
+<h3 class="sub3 m">今年爐主與頭家</h3>
+<p><b>丙午年（2026）值年爐主</b><span class="dk">：</span><span class="nl"><b class="m">爐主</b><span class="dk">爐主 </span>林家宏<span class="dk">、</span></span><span class="nl"><b class="m">副爐主</b><span class="dk">副爐主 </span>郭承錞<span class="dk">；</span></span><span class="nl"><b class="m">頭家</b><span class="dk">頭家 </span>洪文珍、陳建名、邱梓宸、蔡金水<span class="dk">。</span></span>宮慶農曆八月初八，聘請新竹南門顯應壇讀疏演戲。（依本宮爐主公告）</p>
 </div>
 <div class="roles">
 <div><b>1 位</b><span>爐主</span></div>
@@ -600,6 +717,7 @@ section{padding-block:40px}
 <button type="button" data-f="parade" aria-pressed="false">遶境</button>
 </div>
 <div class="album" id="album"></div>
+<button type="button" class="btn m" id="morepic">看更多照片</button>
 <p class="credit">照片來源：Facebook「咚咚鏘快門」相簿〈2026新竹曲溪里福安宮。恭請新竹都城隍公爺巡庄遶境0912〉。</p>
 <div class="lb" id="lb" hidden><button type="button" class="x" id="lbx" aria-label="關閉">×</button><img id="lbimg" alt=""><p id="lbcap"></p></div>
 </div></section>
@@ -623,22 +741,31 @@ section{padding-block:40px}
 <dt>地址</dt><dd>新竹市北區曲溪里成德路8號</dd>
 <dt>開放時間</dt><dd>每日早上 5:30 開放</dd>
 <dt>聯絡電話</dt><dd><span class="tels"><a href="tel:0910084817"><small>里長 謝瑞銘</small>0910-084-817</a><a href="tel:0918058720"><small>許委員</small>0918-058-720</a><a href="tel:0933790083"><small>許委員</small>0933-790-083</a></span></dd>
-<dt>官方 LINE</dt><dd><span class="tels"><a href="https://lin.ee/viObdLq" target="_blank" rel="noopener"><small>點一下加好友</small>@803bihsj</a></span></dd>
+<dt>官方 LINE</dt><dd><span class="tels"><a href="https://lin.ee/viObdLq" target="_blank" rel="noopener"><small><span class="dk">點一下加好友</span><span class="m">加官方 LINE</span></small>@803bihsj</a></span></dd>
 <dt>參拜提醒</dt><dd>拜拜時請保持廟內整潔，香枝請插好。</dd>
 </dl>
-<div class="mapbox"><b>新竹市北區成德路8號</b><span>曲溪里七鄰，水圳旁</span><a class="btn" style="align-self:flex-start" href="https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E7%AB%B9%E5%B8%82%E5%8C%97%E5%8D%80%E6%88%90%E5%BE%B7%E8%B7%AF8%E8%99%9F">在 Google 地圖開啟</a></div>
+<div class="mapbox"><b>新竹市北區成德路8號</b><span>曲溪里七鄰，水圳旁</span><a class="btn" style="align-self:flex-start" href="https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E7%AB%B9%E5%B8%82%E5%8C%97%E5%8D%80%E6%88%90%E5%BE%B7%E8%B7%AF8%E8%99%9F"><span class="dk">在 Google 地圖開啟</span><span class="m">開啟 Google 地圖導航</span></a></div>
 </div>
 </div></section>
 
 <footer class="pad"><div class="wrap">
 <div><div class="name">曲溪里福安宮</div>新竹市北區曲溪里成德路8號</div>
-<div class="ftel">電話 <a href="tel:0910084817" style="color:#f1dcb4">0910-084-817</a>（里長 謝瑞銘）、<a href="tel:0918058720" style="color:#f1dcb4">0918-058-720</a>、<a href="tel:0933790083" style="color:#f1dcb4">0933-790-083</a>（許委員）　官方 LINE <a href="https://lin.ee/viObdLq" target="_blank" rel="noopener" style="color:#f1dcb4">@803bihsj</a></div>
+<div>電話 <a href="tel:0910084817" style="color:#f1dcb4">0910-084-817</a>（里長 謝瑞銘）<span class="dk">、<a href="tel:0918058720" style="color:#f1dcb4">0918-058-720</a>、<a href="tel:0933790083" style="color:#f1dcb4">0933-790-083</a>（許委員）　</span><br class="m">官方 LINE <a href="https://lin.ee/viObdLq" target="_blank" rel="noopener" style="color:#f1dcb4">@803bihsj</a></div>
 <div class="src">沿革資料參考：本宮〈曲溪里福安宮立廟沿革誌〉石碑（2014）、新竹市政府《新竹市志》卷二住民志（1997）。</div>
 </div></footer>
+<nav class="tabbar" aria-label="快速功能"><a href="#lamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M8 6h8M8 18h8M10 21h4"/><path d="M8 6c-4 3-4 9 0 12M16 6c4 3 4 9 0 12"/></svg>線上點燈</a><a class="l" href="https://lin.ee/viObdLq" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.7A8.4 8.4 0 1 1 21 11.5z"/></svg>加 LINE</a><a href="#visit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>參拜交通</a></nav>
 
 <script>
-// 手機先收起長內容；電腦一律展開
-{const m=matchMedia('(max-width:760px)'),f=()=>document.querySelectorAll('details.fold').forEach(d=>d.open=!m.matches);f();m.addEventListener('change',f);}
+/* 手機收合長內容；電腦一律展開。兩邊用同一份文字，改一次兩邊都會變 */
+{const m=matchMedia('(max-width:760px)');let done=false;
+const f=()=>{document.querySelectorAll('details.fold').forEach(d=>d.open=!m.matches);
+ if(!m.matches||done)return;done=true;
+ document.querySelectorAll('.notes dt:not(.askline),.trip .days h5').forEach(h=>{
+  const b=document.createElement('button'),t=document.createElement('span');b.type='button';b.className='acc';
+  t.append(...h.childNodes);b.append(t);h.append(b);h.classList.add('acchead');
+  b.setAttribute('aria-expanded',h.matches('.days section:first-child h5'));
+  b.addEventListener('click',()=>b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true'));});};
+f();m.addEventListener('change',f);}
 {
 const el=document.getElementById('scene-drawn')||document.createElement('div');
 const c={sky1:'#7a1515',sky2:'#5c0f10',roof:'#2a0d07',wall:'#b8352a',gold:'#d9a93b',ground:'#3d0c0b',water:'#7a1515'};
@@ -684,7 +811,10 @@ const album=document.getElementById('album');
 album.innerHTML=photos.map((p,i)=>`<figure data-c="${p.c}" data-i="${i}"><img src="img/${p.f}.jpg" alt="${p.t}" loading="lazy"><figcaption>${p.t}<small>${lab[p.c]}</small></figcaption></figure>`).join('');
 document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
  document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
- album.querySelectorAll('figure').forEach(fg=>fg.hidden=!(b.dataset.f==='all'||fg.dataset.c===b.dataset.f));}));
+ album.querySelectorAll('figure').forEach(fg=>fg.hidden=!(b.dataset.f==='all'||fg.dataset.c===b.dataset.f));
+ album.classList.toggle('all',b.dataset.f!=='all');more.hidden=b.dataset.f!=='all';}));
+// 手機先放 6 張，按了再看全部
+const more=document.getElementById('morepic');more.addEventListener('click',()=>{album.classList.add('all');more.hidden=true;});
 const lb=document.getElementById('lb'),li=document.getElementById('lbimg'),lc=document.getElementById('lbcap');
 album.addEventListener('click',e=>{const fg=e.target.closest('figure');if(!fg)return;const p=photos[fg.dataset.i];lb.classList.remove('tall');li.src=`img/${p.f}.jpg`;li.alt=p.t;lc.textContent=p.t;lb.hidden=false;});
 const close=()=>{lb.hidden=true};
@@ -800,7 +930,7 @@ else if(SEAT&&(SEAT.status==='即將額滿'||SEAT.status==='轉人工控管')){$
 if(document.querySelector('#people .person'))$('plus').disabled=ppl.length>=MAXN;}
 $('seatupd').textContent='名額讀取中…';
 /* 即時名額：讀本宮總表「座數控管」發布到網路的 CSV。讀不到就再試一次，還是不行（例如 Claude 版會被擋）就不顯示數字，請大家到官網看 */
-function noSeat(){$('seatleft').textContent='—';$('seatnote').textContent='剩餘名額';$('seatupd').innerHTML='這裡讀不到即時名額，請到<a href="https://quxifuantemple.github.io/#lamp" target="_blank" rel="noopener" style="color:#f3cf6a;font-weight:700">本宮官網</a>查看與登記。';}
+function noSeat(){$('seatleft').textContent='—';$('seatnote').textContent='剩餘名額';$('seatupd').innerHTML='這裡讀不到即時名額，請到<a href="https://quxifuantemple.github.io/#lamp" target="_blank" rel="noopener">本宮官網</a>查看與登記。';}
 const readSeat=retry=>fetch(SEATCSV,{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{const m={};t.split(/\r?\n/).forEach(l=>{const c=l.split(',');if(c.length>1)m[c[0].replace(/"/g,'').trim()]=c[1].replace(/"/g,'').trim();});
  const left=parseInt(m['剩餘可登記座數'],10),booked=parseInt(m['累計登記座數'],10),st=m['登記狀態'];
  if(!Number.isFinite(left)||left>572||!st)throw 0;SEAT={left,total:572,booked:Number.isFinite(booked)?booked:null,status:st};calcSeat();showSeat();}).catch(()=>{if(SEAT)return;if(retry)setTimeout(()=>readSeat(false),2500);else noSeat();});
