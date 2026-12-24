@@ -384,7 +384,9 @@ body:has(:is(input:not([type=checkbox],[type=radio]),select):focus) .tabbar{visi
 .facts li,.roles div{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:14px 0;text-align:center}
 .facts b,.roles b{font:700 19px/1.4 "Noto Sans TC",sans-serif;color:var(--r)}
 .facts span,.roles span{margin:0;font:400 15px "Noto Sans TC",sans-serif;color:var(--ink2)}
-#lamp .topline{display:flex!important;margin:0 0 24px}
+/* 順序：名額 → 開始登記 → 說明 → 官方 LINE（Wayne 2026-12-24 要求對調） */
+#lamp .topline{display:flex!important;order:4;margin:6px 0 0}
+#lamp [data-p="1"]>.err{order:1}#lamp [data-p="1"]>.nav{order:2;margin:2px 0 22px}#lamp [data-p="1"]>.notes{order:3}
 .steps{gap:0;margin-bottom:20px}
 .steps li{position:relative;background:none!important;border:0;padding:0;font:400 14px/1.4 "Noto Sans TC",sans-serif;color:var(--ink2)!important}
 .steps li::before{content:counter(s)!important;position:relative;z-index:1;display:grid!important;place-items:center;width:36px;height:36px;margin:0 auto 6px;border:1.5px solid #c49b45;border-radius:50%;background:var(--card);color:var(--r);font-weight:700;font-size:16px}
