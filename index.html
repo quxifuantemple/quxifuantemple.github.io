@@ -350,6 +350,8 @@ header.site .brand{color:var(--r);letter-spacing:.03em;font-size:20px}
 header.site .quick{background:var(--r);color:#fff;font:700 16px "Noto Sans TC",sans-serif;padding:0 15px;min-height:46px}
 #menubtn{display:grid;justify-items:center;align-content:center;min-width:50px;min-height:50px;padding:0 6px;border:1px solid #cdb67f;border-radius:12px;color:var(--r);font:500 12px/1.2 "Noto Sans TC",sans-serif}
 #menubtn::before{content:"☰";font-size:20px;line-height:1}#menubtn[aria-expanded=true]::before{content:"✕"}
+/* 字體放很大、一排放不下時，先收起這顆按鈕（底部固定列也有一顆） */
+header.site.tight .quick{display:none}
 header.site nav{background:var(--card);border-bottom:2px solid var(--g);box-shadow:0 12px 24px rgba(60,20,10,.18)}
 header.site nav a{color:var(--r);border-color:var(--ln)}header.site nav a:hover{color:var(--r)}
 
@@ -379,8 +381,8 @@ body:has(:is(input:not([type=checkbox],[type=radio]),select):focus) .tabbar{visi
 .lampsec .pane[data-p="1"]{display:flex;flex-direction:column}.lampsec .pane[hidden]{display:none}
 .lampintro{display:block;margin:0 0 14px}.lampintro>p{display:none}
 .facts,.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;background:none;border:0}
-.facts li,.roles div{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:14px 4px;text-align:center}
-.facts b,.roles b{font:700 21px/1.4 "Noto Sans TC",sans-serif;color:var(--r)}
+.facts li,.roles div{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:14px 0;text-align:center}
+.facts b,.roles b{font:700 19px/1.4 "Noto Sans TC",sans-serif;color:var(--r)}
 .facts span,.roles span{margin:0;font:400 15px "Noto Sans TC",sans-serif;color:var(--ink2)}
 #lamp .topline{display:flex!important;margin:0 0 24px}
 .steps{gap:0;margin-bottom:20px}
@@ -425,7 +427,7 @@ body:has(:is(input:not([type=checkbox],[type=radio]),select):focus) .tabbar{visi
 .trip .pic{aspect-ratio:16/9;border-radius:16px;border:1px solid var(--ln)}
 .trip .in{padding:14px 0 0}
 .fees li{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--ln);border-radius:14px;color:var(--ink2)}
-.fees b{order:-1;font:700 26px/1.4 "Noto Sans TC",sans-serif;color:var(--r)}.fees span{color:var(--ink2)}.fees small{display:none}
+.fees b{order:-1;white-space:normal;font:700 26px/1.4 "Noto Sans TC",sans-serif;color:var(--r)}.fees span{color:var(--ink2)}.fees small{display:none}
 .trip .feenote{text-align:left;font-weight:400;font-size:16px;color:var(--ink2);margin:14px 0 0;padding-bottom:16px;border-bottom:1px solid var(--ln)}
 .trip .in>h4{display:none}
 .trip .days{display:block}.trip .days section{border:0;border-bottom:1px solid var(--ln);border-radius:0;background:none;overflow:visible}
@@ -434,7 +436,7 @@ body:has(:is(input:not([type=checkbox],[type=radio]),select):focus) .tabbar{visi
 .trip ol li::before{content:counter(d) ".";width:22px;text-align:left;font-weight:500}.trip ol li:not(:last-child)::after{display:none}
 .trip .more{margin:0 0 20px;padding:0;border:0;border-bottom:1px solid var(--ln);border-radius:0}
 .join{background:none;padding:0}.join h4{display:none}.join p{color:var(--ink2);margin:0 0 4px}
-.join a,.join a.line{justify-content:center;min-height:56px;border-radius:14px;background:var(--r);color:#fff;font-weight:700;font-size:18px}
+.join a,.join a.line{flex-wrap:wrap;gap:0 10px;justify-content:center;min-height:56px;border-radius:14px;background:var(--r);color:#fff;font-weight:700;font-size:18px}
 .join a b,.join a svg{margin:0;color:#fff;font-size:19px}.join a.line{background:var(--linegreen)}
 .join a+a:not(.line){background:none;color:var(--r);box-shadow:inset 0 0 0 1.5px var(--r)}.join a+a:not(.line) :is(b,svg){color:var(--r)}
 .flyers button{display:flex;align-items:center;justify-content:center;min-height:56px;padding:6px;background:var(--card);border-color:var(--ln);border-radius:14px;font-size:16px}.flyers svg{width:22px;height:22px;flex:none}
@@ -964,6 +966,9 @@ requestAnimationFrame(f);}
 })();
 
 /* 手機選單 */
+{const h=document.querySelector('header.site'),b=h.querySelector('.brand'),m=document.getElementById('menubtn');
+const fit=()=>{h.classList.remove('tight');if(m.offsetParent&&m.offsetTop>b.offsetTop+b.offsetHeight-4)h.classList.add('tight');};
+fit();addEventListener('resize',fit);addEventListener('load',fit);document.fonts&&document.fonts.ready.then(fit);}
 {const b=document.getElementById('menubtn'),n=document.getElementById('mainnav');
 const set=o=>{n.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.textContent=o?'關閉':'選單';};
 b.addEventListener('click',()=>set(!n.classList.contains('open')));
