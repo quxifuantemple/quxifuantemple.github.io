@@ -318,11 +318,73 @@ dl.info{grid-template-columns:minmax(0,1fr);gap:2px}dl.info dd{margin-bottom:14p
 .more{margin:12px 0;border-block:1px solid var(--line)}.more summary{cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;font-weight:700;color:var(--r)}.more summary::after{content:"＋";font-size:22px}.more[open] summary::after{content:"－"}
 .more dl{margin:0 0 12px}.more dt{font-weight:700;color:var(--r)}.more dd{margin:0 0 8px}
 .lb.tall{justify-content:flex-start;overflow:auto;padding:68px 8px 24px}.lb.tall img{max-height:none;width:min(100%,900px);flex:none}.lb.tall .x{position:fixed}
+/* 可收合的長內容：手機收起，電腦永遠展開 */
+.hero .old{opacity:.85}.keynote{display:none}
+.fold>summary{display:none}
+@media(max-width:760px){
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+header.site .wrap{flex-wrap:wrap;gap:6px;padding-block:7px}header.site .brand{letter-spacing:0}header.site .quick .lan{display:none}header.site .quick,#menubtn{padding-inline:11px}
+.h2 .ln{display:block}
+section{padding-block:40px}
+/* 標題一律置中 */
+.h2{flex-direction:column;align-items:center;gap:8px;text-align:center;margin-bottom:22px}
+.h2 h2,.lampsec .h2 h2{font-size:30px!important}.h2 span,.lampsec .h2 span{font-size:16px;font-weight:500;text-wrap:balance}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:10px;font-size:18px;text-align:center}
+.fold>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:6px 16px;border:1.5px solid #d9bd85;border-radius:10px;font-weight:700;color:var(--r);cursor:pointer;list-style:none}
+.fold>summary::-webkit-details-marker{display:none}.fold>summary::after{content:"＋";font-size:20px}.fold[open]>summary::after{content:"－"}
+.fold[open]>summary{margin-bottom:14px}
+/* 首圖：照片滿版，廟名置中 */
+.hero.pad{padding-inline:0}.hero .wrap{display:flex;flex-direction:column;align-items:stretch}
+.hero .scene.photo{order:-1;width:100%;margin:0;border-width:0 0 3px}
+.hero .txt{padding:24px max(5vw,16px) 32px;text-align:center}
+.hero .sub{margin-bottom:8px;letter-spacing:.12em}.hero h1{font-size:60px;margin-bottom:12px;text-indent:.08em}
+.hero p{max-width:none}.hero .old{display:none}
+.hero .btns{display:grid;grid-template-columns:1fr 1fr;margin-top:20px}.hero .btn{padding-inline:8px}
+/* 線上點燈 */
+#lamp{padding-top:0}#lamp .wrap{border-top:1px solid rgba(217,169,59,.4);padding-top:36px}
+.steps:has(+.pane:not([hidden])){display:none}
+.lampintro{gap:18px;margin-bottom:16px}.lampintro p{text-align:center;text-wrap:pretty}
+.facts li{border-radius:10px}.keynote{display:block;text-align:center;font-size:16px;color:#e8cf9f;margin:0 0 14px;text-wrap:balance}
+.lampsec .fold>summary{border-color:rgba(217,169,59,.6);color:var(--gl)}
+.review,.bank{border-radius:10px;padding:18px 16px}
+.notes dl{grid-template-columns:minmax(0,1fr);gap:0}.notes dd{margin-bottom:10px!important}
+.lampsec .nav{flex-direction:column;align-items:stretch;gap:10px;margin-top:16px}
+.lampsec .nav>.btn:not(.o2),.lampsec .nav>.small{order:-1}.lampsec .nav>.small{order:0;text-align:center}
+.lampsec .ymd{gap:5px}.lampsec .ymd select{flex:1 1 54px;min-width:0;padding-inline:4px}
+.addrm{order:-2}.addrm .btn{flex:1}
+/* 最新消息：和其他區塊同寬 */
+#news.pad{padding-inline:max(4vw,14px)}#news .h2{padding-left:0}
+.trip .in{padding:12px 10px}
+/* 沿革 */
+.two{gap:26px}.tl{margin-left:8px}.tl li{padding-left:20px}.tl b{font-size:18px}
+/* 神明：同一張匾，一列一尊 */
+#gods .three{gap:0;background:var(--rd);border:2px solid var(--g);border-radius:12px;overflow:hidden;padding:0 14px}
+#gods .plaque{grid-template-columns:96px minmax(0,1fr);column-gap:14px;border:0;outline:0;padding:16px 0;align-items:start}
+#gods .plaque+.plaque{border-top:1px solid rgba(217,169,59,.4)}
+#gods .plaque figure{height:auto;min-height:0;aspect-ratio:1;border:1px solid var(--g);border-radius:10px}#gods .plaque figure img{transform:scale(1.3)}#gods .plaque:is(:nth-child(2),:nth-child(5)) img{transform:none}
+#gods .plaque h3{margin:0;font-size:22px;line-height:1.4}#gods .plaque p{padding:0}
+/* 祭典：同一張表，一列一個 */
+#festivals .three{gap:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+#festivals .card{border:0;background:none;padding:16px}#festivals .card+.card{border-top:1px solid var(--line)}#festivals .card.hl{background:#fff6df}
+#festivals .when{background:none;color:var(--r);padding:0;margin:0 10px 0 0;font-size:16px}#festivals .greg{font-size:16px;font-weight:500;color:var(--m)}
+#festivals .card h3{color:var(--t);margin:0 0 2px}#festivals .brief p{display:none}
+/* 庄頭傳統 */
+.roles{grid-template-columns:repeat(3,minmax(0,1fr));border-radius:12px;overflow:hidden}.roles div{padding:14px 4px;text-align:center}.roles b{font-size:26px}.roles span{margin:2px 0 0}
+/* 相簿：九宮格，點照片放大看說明 */
+.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.filters button{padding:6px 2px;border-radius:10px;letter-spacing:0}
+.album{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.album figure{border:0;border-radius:8px;overflow:hidden}.album img{aspect-ratio:1}.album figcaption{display:none}
+.credit{text-align:center}
+/* 找燈、參拜 */
+.findgrid{gap:18px}.findpic{border-width:2px;border-radius:12px}.findlist{display:none}.findgrid .small2{text-align:center}
+.tels a,.mapbox{border-radius:10px}
+.mapbox{background:none;padding:0;min-height:0}.mapbox b,.mapbox span{display:none}.mapbox .btn{align-self:stretch!important;background:var(--r);color:#fff}
+.ftel{display:none}footer .wrap{justify-content:center;text-align:center}
+}
 </style>
 
 <header class="site pad"><div class="wrap">
 <a class="brand" href="#top">曲溪里福安宮</a>
-<a href="#lamp" class="navlamp quick">🏮 線上點燈</a><button type="button" id="menubtn" aria-expanded="false" aria-controls="mainnav">選單</button><nav id="mainnav" aria-label="主選單"><a href="#lamp" class="navlamp">🏮 線上點燈</a><a href="#news">最新消息</a><a href="#history">本宮沿革</a><a href="#gods">神明介紹</a><a href="#festivals">年度祭典</a><a href="#tradition">庄頭傳統</a><a href="#photos">相簿</a><a href="#find">線上找光明燈</a><a href="#visit">參拜交通</a></nav>
+<a href="#lamp" class="navlamp quick"><span class="lan">🏮 </span>線上點燈</a><button type="button" id="menubtn" aria-expanded="false" aria-controls="mainnav">選單</button><nav id="mainnav" aria-label="主選單"><a href="#lamp" class="navlamp">🏮 線上點燈</a><a href="#news">最新消息</a><a href="#history">本宮沿革</a><a href="#gods">神明介紹</a><a href="#festivals">年度祭典</a><a href="#tradition">庄頭傳統</a><a href="#photos">相簿</a><a href="#find">線上找光明燈</a><a href="#visit">參拜交通</a></nav>
 </div></header>
 
 <div class="hero pad" id="top"><div class="wrap">
@@ -330,14 +392,14 @@ dl.info{grid-template-columns:minmax(0,1fr);gap:2px}dl.info dd{margin-bottom:14p
 <p class="sub">新竹市北區　曲溪里</p>
 <h1>福安宮</h1>
 <p>主祀福德正神，配祀土地婆。</p>
-<p style="opacity:.85">舊稱「水圳頂」，守護曲溪里的土地公廟。</p>
+<p class="old">舊稱「水圳頂」，守護曲溪里的土地公廟。</p>
 <div class="btns"><a class="btn" href="#visit">參拜資訊</a><a class="btn o" href="#history">認識本宮</a></div>
 </div>
 <figure class="scene photo"><img src="img/real-front-solemn2.jpg" alt="福安宮拜亭正面，屋脊雙龍與福祿壽，四根石柱與天公爐" width="1100" height="733"><i class="lg" style="left:33.5%;top:51.8%"></i><i class="lg" style="left:41.2%;top:51.1%"></i><i class="lg" style="left:59.8%;top:51.1%"></i><i class="lg" style="left:67.7%;top:51.8%"></i><i class="lg s" style="left:35.8%;top:62%"></i><i class="lg s" style="left:65.7%;top:62%"></i><canvas id="herofx" aria-hidden="true"></canvas></figure>
 </div></div>
 
 <section class="pad lampsec" id="lamp"><div class="wrap">
-<div class="h2"><h2>線上點燈</h2><span>116 丁未年光明燈祈福登記　光明普照・闔家平安・福運亨通</span></div>
+<div class="h2"><h2>線上點燈</h2><span><span class="ln">116 丁未年光明燈祈福登記　</span><span class="ln">光明普照・闔家平安・福運亨通</span></span></div>
 <ol class="steps" id="steps"><li data-s="1">服務說明</li><li data-s="2">聯絡人</li><li data-s="3">祈福資料</li><li data-s="4">確認內容</li><li data-s="5">轉帳送出</li></ol>
 
 <div class="pane" data-p="1">
@@ -345,6 +407,8 @@ dl.info{grid-template-columns:minmax(0,1fr);gap:2px}dl.info dd{margin-bottom:14p
 <p>虔心點亮一盞光明燈，祈願新的一年元辰光彩、身體健康、福慧增長、萬事吉祥。每年農曆八月初八土地公誕辰，誠摯歡迎十方善信共襄盛舉。</p>
 <ul class="facts"><li><b>NT$150</b><span>每人每座</span></li><li><b>572 座</b><span>開放總座數</span></li><li class="left"><b id="seatleft">—</b><span id="seatnote">剩餘名額</span></li></ul>
 </div>
+<p class="keynote">轉帳付款，本宮確認收到款項後，才算完成登記。</p>
+<details class="fold" open><summary>服務說明</summary>
 <div class="review notes">
 <h3>服務說明</h3>
 <dl>
@@ -357,6 +421,7 @@ dl.info{grid-template-columns:minmax(0,1fr);gap:2px}dl.info dd{margin-bottom:14p
 </dl>
 <p class="small">個人資料僅供本宮辦理光明燈登記、聯絡及核帳使用。實際名額以本宮確認為準。</p>
 </div>
+</details>
 <p class="err" id="fullmsg" hidden></p>
 <div class="nav"><span class="small" id="seatupd" style="color:#e8cf9f;align-self:center"></span><button type="button" class="btn" id="to2">同意，開始登記</button></div>
 </div>
@@ -463,9 +528,11 @@ dl.info{grid-template-columns:minmax(0,1fr);gap:2px}dl.info dd{margin-bottom:14p
 <div class="two">
 <div>
 <p>福安宮位於曲溪里七鄰的水圳上。因為廟旁有一條圳溝，地方上習慣稱這裡為「水圳頂」。</p>
+<details class="fold" open><summary>看立廟故事</summary>
 <p>早年先民來到客雅山庄開墾，立石奉祀土地公，祈求庇佑鄉里，後來才改奉金身，並配祀土地婆。</p>
 <p>民國四十二年改建為磚造閩式廟宇，以竣工的農曆八月初八為廟慶日，正式取名「曲溪里福安宮」。今天的廟宇，是庄民與十方善信出錢出力，在民國一〇三年落成的新廟。</p>
 <p>建新廟時，經土地公擲筊請示，恭迎南投松柏嶺受天宮玄天上帝、嘉義新港奉天宮天上聖母分靈奉祀。</p>
+</details>
 </div>
 <ol class="tl">
 <li><b>開墾初期　立石奉祀</b><p>先民以石頭奉祀土地公，祈求平安。</p></li>
@@ -493,11 +560,11 @@ dl.info{grid-template-columns:minmax(0,1fr);gap:2px}dl.info dd{margin-bottom:14p
 
 
 <section class="pad alt" id="festivals"><div class="wrap">
-<div class="h2"><h2>年度祭典</h2><span>依台灣農曆，國曆為 2027 年對照；詳細時間以廟方公告為準</span></div>
+<div class="h2"><h2>年度祭典</h2><span><span class="ln">依台灣農曆，國曆為 2027 年對照；</span><span class="ln">詳細時間以廟方公告為準</span></span></div>
 <div class="three">
 <div class="card"><div class="when">農曆二月初二</div><div class="greg">2027年3月9日（二）</div><h3>福德正神聖誕</h3><p>土地公生日，俗稱「頭牙」，歡迎信眾回宮祈福。</p></div>
-<div class="card"><div class="when">農曆三月初三</div><div class="greg">2027年4月9日（五）</div><h3>玄天上帝聖誕</h3><p>恭祝上帝公聖誕，信眾前來參拜。</p></div>
-<div class="card"><div class="when">農曆三月廿三</div><div class="greg">2027年4月29日（四）</div><h3>天上聖母聖誕</h3><p>恭祝媽祖娘娘聖誕，信眾前來參拜。</p></div>
+<div class="card brief"><div class="when">農曆三月初三</div><div class="greg">2027年4月9日（五）</div><h3>玄天上帝聖誕</h3><p>恭祝上帝公聖誕，信眾前來參拜。</p></div>
+<div class="card brief"><div class="when">農曆三月廿三</div><div class="greg">2027年4月29日（四）</div><h3>天上聖母聖誕</h3><p>恭祝媽祖娘娘聖誕，信眾前來參拜。</p></div>
 <div class="card hl"><div class="when">農曆八月初八</div><div class="greg">2027年9月8日（三）</div><h3>宮慶・恭請都城隍爺</h3><p>福安宮的廟慶，慶典為期一週，恭請新竹都城隍爺巡庄遶境，里內巡守隊協助交管，沿路信眾準備美食共襄盛舉。</p></div>
 <div class="card"><div class="when">每年八月</div><h3>擲筊選爐主、頭家</h3><p>由信眾擲筊選出新一年的爐主一位、頭家四位，負責一年的祭祀事務。</p></div>
 <div class="card"><div class="when">每年八月</div><h3>祈福供品</h3><p>早期由豬公會以豬公祭拜土地公，現在已不用豬公，改為信眾登記祈福供品，祭拜後可分領供品。每年約 150–200 份，請於農曆八月初八前報名。</p></div>
@@ -509,8 +576,10 @@ dl.info{grid-template-columns:minmax(0,1fr);gap:2px}dl.info dd{margin-bottom:14p
 <div class="two">
 <div>
 <p>福安宮由眾人募建，現由曲溪福安宮管理委員會管理。每年八月擲筊選出爐主、副爐主與頭家，凡是繳交丁口錢的信眾，都可以參加擲筊。丁口錢與光明燈費用由管委會的會計收取。</p>
+<details class="fold" open><summary>祈福供品與今年爐主</summary>
 <p>早期庄內有「豬公會」，以豬公祭拜土地公；現在已不用豬公，改為登記「祈福供品」，每年約 150 到 200 份（依當年報名人數而定），請在農曆八月初八前報名，八月宮慶一同祭拜。</p>
 <p><b>丙午年（2026）值年爐主</b>：爐主 林家宏、副爐主 郭承錞；頭家 洪文珍、陳建名、邱梓宸、蔡金水。宮慶農曆八月初八，聘請新竹南門顯應壇讀疏演戲。（依本宮爐主公告）</p>
+</details>
 </div>
 <div class="roles">
 <div><b>1 位</b><span>爐主</span></div>
@@ -563,11 +632,13 @@ dl.info{grid-template-columns:minmax(0,1fr);gap:2px}dl.info dd{margin-bottom:14p
 
 <footer class="pad"><div class="wrap">
 <div><div class="name">曲溪里福安宮</div>新竹市北區曲溪里成德路8號</div>
-<div>電話 <a href="tel:0910084817" style="color:#f1dcb4">0910-084-817</a>（里長 謝瑞銘）、<a href="tel:0918058720" style="color:#f1dcb4">0918-058-720</a>、<a href="tel:0933790083" style="color:#f1dcb4">0933-790-083</a>（許委員）　官方 LINE <a href="https://lin.ee/viObdLq" target="_blank" rel="noopener" style="color:#f1dcb4">@803bihsj</a></div>
+<div class="ftel">電話 <a href="tel:0910084817" style="color:#f1dcb4">0910-084-817</a>（里長 謝瑞銘）、<a href="tel:0918058720" style="color:#f1dcb4">0918-058-720</a>、<a href="tel:0933790083" style="color:#f1dcb4">0933-790-083</a>（許委員）　官方 LINE <a href="https://lin.ee/viObdLq" target="_blank" rel="noopener" style="color:#f1dcb4">@803bihsj</a></div>
 <div class="src">沿革資料參考：本宮〈曲溪里福安宮立廟沿革誌〉石碑（2014）、新竹市政府《新竹市志》卷二住民志（1997）。</div>
 </div></footer>
 
 <script>
+// 手機先收起長內容；電腦一律展開
+{const m=matchMedia('(max-width:760px)'),f=()=>document.querySelectorAll('details.fold').forEach(d=>d.open=!m.matches);f();m.addEventListener('change',f);}
 {
 const el=document.getElementById('scene-drawn')||document.createElement('div');
 const c={sky1:'#7a1515',sky2:'#5c0f10',roof:'#2a0d07',wall:'#b8352a',gold:'#d9a93b',ground:'#3d0c0b',water:'#7a1515'};
