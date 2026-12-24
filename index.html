@@ -254,9 +254,6 @@ html{scroll-padding-top:62px}
 #menubtn,header.site .quick{display:none}
 .btn.red{background:var(--r);color:#fff}.btn.line{background:transparent;color:var(--r);box-shadow:inset 0 0 0 1.5px var(--r)}
 .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
-.trip h3{font-size:26px}.trip>p,.trip .two p{margin:0 0 6px}
-.tripdate b{display:block;font:900 21px/1.4 "Noto Serif TC",serif;color:var(--t)}.tripdate i{font-style:normal}.tripdate span{color:var(--m)}
-.trip .days{gap:14px 36px;margin:14px 0}.trip h4{font:700 18px "Noto Serif TC",serif;color:var(--r);margin:0 0 4px}
 .tels{display:grid;gap:10px;max-width:340px}
 .tels a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:6px 16px;background:#fff;border:1.5px solid var(--r);border-radius:6px;color:var(--r);font-weight:700;font-size:19px;text-decoration:none;white-space:nowrap}
 .tels small{font-size:15px;font-weight:500;color:var(--t)}
@@ -274,7 +271,7 @@ header.site nav a.navlamp{display:none}
 section{padding-block:44px}
 .h2{margin-bottom:20px}
 .steps li,.facts span,.small,.small2,.credit,.src,.twqr .small,.review table{font-size:15px}
-.steps li{font-size:14px;line-height:1.4}.steps li::before{content:counter(s)!important;display:block}.tripdate b{font-size:19px}.tripdate b i{display:block}.plaque .role,.hint,.reqnote{font-size:15px}
+.steps li{font-size:14px;line-height:1.4}.steps li::before{content:counter(s)!important;display:block}.plaque .role,.hint,.reqnote{font-size:15px}
 #gods .three{gap:18px}
 #gods .plaque{display:grid;grid-template-columns:116px minmax(0,1fr);column-gap:16px;align-content:start;padding:0;outline-width:3px}
 #gods .plaque figure{grid-row:1/5;margin:0;aspect-ratio:auto;height:100%;min-height:150px;border-bottom:0;border-right:2px solid var(--g);position:relative}
@@ -290,14 +287,36 @@ dl.info{grid-template-columns:minmax(0,1fr);gap:2px}dl.info dd{margin-bottom:14p
 .acts .btn{flex:1 1 100%;text-align:center}
 }
 
-.fees{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:460px;padding:0;margin:14px 0 8px}
-.fees li{background:var(--rd);color:#fbe9c6;padding:10px 14px;text-align:center}.fees span{display:block;font-weight:700}.fees b{font:900 25px/1.3 "Noto Serif TC",serif;color:var(--gl);white-space:nowrap}.fees small{margin-left:6px;font-size:15px}
-.trip>p.feenote{font-weight:700}
+.trip{max-width:820px;margin:0 auto;background:#fdf6e8;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 8px 28px rgba(92,15,16,.14)}
+.trip header{background:var(--r);color:#fbe9c6;text-align:center;padding:26px 16px 22px}
+.trip header p{margin:0;color:var(--gl)}.trip h3{font:900 clamp(27px,5vw,36px)/1.3 "Noto Serif TC",serif;color:#ffe3a0;margin:4px 0 8px}
+.trip header .date{color:#fff;font-weight:700;font-size:20px}.trip .date span{display:inline-block}
+.trip .tag{display:inline-block;margin-top:12px;background:#e9bf62;color:var(--rd);border-radius:999px;padding:6px 20px;font-size:17px}
+.trip .pic{display:block;width:100%;height:auto;aspect-ratio:3/1.15;object-fit:cover;object-position:50% 62%}
+.trip .in{padding:12px}
+.fees{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0;margin:0}
+.fees li{background:var(--r);color:#fbe9c6;border-radius:8px;padding:12px 6px;text-align:center}.fees span,.fees small{display:block;font-size:16px}.fees span{color:var(--gl)}.fees b{font:900 clamp(25px,5vw,32px)/1.35 "Noto Serif TC",serif;color:#ffe3a0;white-space:nowrap}
+.trip .feenote{text-align:center;margin:12px 0;padding-bottom:14px;border-bottom:1px solid #d9bd85;font-weight:700}
+.trip h4{font:700 21px "Noto Serif TC",serif;color:var(--r);margin:18px 0 10px}
+.trip .days{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.trip .days section{padding:0;border:1px solid #d9bd85;border-radius:8px;overflow:hidden}
+.trip h5{margin:0;background:#efdfc0;color:var(--r);font-size:18px;line-height:1.5;padding:10px 12px}.trip h5 span{display:block;font-weight:500;font-size:16px}
+.trip ol{list-style:none;counter-reset:d;margin:0;padding:12px 10px}
+.trip ol li{counter-increment:d;position:relative;padding:0 0 12px 24px;line-height:1.5;text-wrap:balance}.trip ol li:last-child{padding-bottom:0}
+.trip ol li::before{content:counter(d);position:absolute;left:0;width:14px;text-align:center;font-weight:700;color:var(--r)}
+.trip ol li:not(:last-child)::after{content:"";position:absolute;left:6px;top:25px;bottom:1px;border-left:2px dotted #c9a66b}
+.trip .more{margin:12px 0;border:1px solid #d9bd85;border-radius:8px;padding:0 14px}
+.join{background:#efe2c6;border-radius:8px;padding:14px 12px}.join h4{margin:0 0 4px}.join p{margin:0 0 12px}
+.join a{display:flex;align-items:center;gap:10px;min-height:54px;padding:6px 14px;margin-top:10px;background:#fffaf0;border-radius:8px;text-decoration:none;color:var(--t)}
+.join a svg{color:var(--r);flex:none}.join a b{margin-left:auto;color:var(--r);font-size:20px;white-space:nowrap}
+.join a.line{background:#067a3b;color:#fff;justify-content:center;border-radius:999px;font-weight:700;font-size:18px}.join a.line svg{color:#fff}
+.flyers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.flyers button{display:grid;justify-items:center;gap:8px;padding:16px 4px;border:1px solid #d9bd85;border-radius:8px;background:none;color:var(--r);font:700 17px "Noto Sans TC",sans-serif;cursor:pointer}.flyers svg{width:30px;height:30px}
+.trip .sign{text-align:center;color:var(--r);font:700 17px "Noto Serif TC",serif;margin:16px 0 6px}
+@media(max-width:760px){#news{padding-left:8px;padding-right:8px}#news .h2{padding-left:12px}}
+@media(max-width:400px){.trip ol{padding:12px 6px}.trip ol li{font-size:16px;padding-left:20px}}
 .more{margin:12px 0;border-block:1px solid var(--line)}.more summary{cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;font-weight:700;color:var(--r)}.more summary::after{content:"＋";font-size:22px}.more[open] summary::after{content:"－"}
 .more dl{margin:0 0 12px}.more dt{font-weight:700;color:var(--r)}.more dd{margin:0 0 8px}
-.trip .how{margin-top:18px}
-.flyers{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:460px;margin-top:18px}
-.flyers button{padding:0;border:1px solid var(--line);background:#fff;cursor:zoom-in;color:var(--r);font:700 17px "Noto Sans TC",sans-serif}.flyers img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top}.flyers span{display:block;padding:10px 4px}
 .lb.tall{justify-content:flex-start;overflow:auto;padding:68px 8px 24px}.lb.tall img{max-height:none;width:min(100%,900px);flex:none}.lb.tall .x{position:fixed}
 </style>
 
@@ -413,25 +432,29 @@ dl.info{grid-template-columns:minmax(0,1fr);gap:2px}dl.info dd{margin-bottom:14p
 
 <section class="pad" id="news"><div class="wrap">
 <div class="h2"><h2>最新消息</h2></div>
-<article class="card hl trip" id="trip">
-<div class="when" id="tripstate">歡迎報名隨香</div>
-<h3>丁未年進香祈福南巡</h3>
-<p class="tripdate"><b>2027年3月20日（六）<i>至 3月21日（日）</i></b><span>農曆二月十三、十四，兩天一夜</span></p>
+<article class="trip" id="trip">
+<header><p>曲溪里福安宮</p><h3>丁未年進香祈福南巡</h3><p class="date">116年3月20日（六）<span>至3月21日（日）</span></p><p>農曆二月十三、十四｜二日遊</p><b class="tag" id="tripstate">歡迎報名隨香</b></header>
+<img class="pic" src="img/real-front.jpg" alt="福安宮拜亭與正殿" width="1400" height="1050" loading="lazy">
+<div class="in">
 <ul class="fees"><li><span>會員</span><b>2,300 元</b><small>每人</small></li><li><span>非會員</span><b>2,600 元</b><small>每人</small></li></ul>
-<p class="feenote">住宿費自理，不含在上面的費用內。共 3 台遊覽車，額滿為止。</p>
-<div class="two days">
-<div><h4>第一天　3月20日（六）</h4><p>早上 7:00 福安宮出發 → 南投松柏嶺受天宮 → 午餐 → 雲林斗南順安宮 → 嘉義新港奉天宮 → 晚餐 → 夜宿台南維悅酒店</p></div>
-<div><h4>第二天　3月21日（日）</h4><p>早餐 → 故宮南院 → 雲林北港朝天宮 → 嘉義笨港長天宮 → 午餐 → 西螺服務區休息 → 頭份晚餐 → 返回福安宮</p></div>
+<p class="feenote">住宿費另計｜共 3 台遊覽車｜額滿截止</p>
+<h4>南巡祈福行程</h4>
+<div class="days">
+<section><h5>第一天<span>3月20日（六）</span></h5><ol><li>07:00 福安宮出發</li><li>南投松柏嶺受天宮</li><li>午餐</li><li>雲林斗南順安宮</li><li>嘉義新港奉天宮</li><li>晚餐及飯店住宿</li></ol></section>
+<section><h5>第二天<span>3月21日（日）</span></h5><ol><li>早餐</li><li>故宮南院</li><li>雲林北港朝天宮</li><li>嘉義笨港長天宮</li><li>午餐</li><li>西螺服務區</li><li>頭份晚餐</li><li>返回福安宮</li></ol></section>
 </div>
 <details class="more"><summary>住宿房價、門票與攜帶物品</summary>
 <dl><dt>住宿</dt><dd>台南維悅酒店：二人房 3,200 元、三人房 4,000 元、四人房 4,600 元，含自助早餐。</dd>
 <dt>故宮南院</dt><dd>全票 150 元；65 歲以上有敬老優惠；未滿 18 歲免費。</dd>
 <dt>請攜帶</dt><dd>健保卡、輕便鞋、保暖衣物、暈車藥、個人盥洗用具。</dd></dl></details>
-<h4 class="how">怎麼報名</h4>
-<p>打電話或用官方 LINE 報名，並告訴我們吃葷或吃素。行程以本宮公告為準。</p>
-<div class="tels"><a href="tel:0910084817"><small>謝瑞銘</small>0910-084-817</a><a href="tel:0918058720"><small>許添錦</small>0918-058-720</a></div>
-<div class="acts"><a class="btn red" href="https://lin.ee/viObdLq" target="_blank" rel="noopener">用官方 LINE 報名</a></div>
-<div class="flyers"><button type="button" data-img="img/trip-form.jpg" data-t="南巡祈福二日遊　報名表"><img src="img/trip-form.jpg" alt="" loading="lazy"><span>看報名表</span></button><button type="button" data-img="img/trip-route.jpg" data-t="兩天行程圖"><img src="img/trip-route.jpg" alt="" loading="lazy"><span>看行程圖</span></button></div>
+<div class="join"><h4>報名方式</h4>
+<p>歡迎電話或官方 LINE 報名，並告知葷食或素食。行程以本宮公告為準。</p>
+<a href="tel:0910084817"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.1 1 .4 1.900.7 2.800a2 2 0 0 1-.5 2.100L8.100 9.900a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.4c.9.3 1.800.6 2.800.7a2 2 0 0 1 1.700 2z"/></svg>謝瑞銘<b>0910-084-817</b></a>
+<a href="tel:0918058720"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.1 1 .4 1.900.7 2.800a2 2 0 0 1-.5 2.100L8.100 9.900a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.4c.9.3 1.800.6 2.800.7a2 2 0 0 1 1.700 2z"/></svg>許添錦<b>0918-058-720</b></a>
+<a class="line" href="https://lin.ee/viObdLq" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.500a8.400 8.400 0 0 1-12.300 7.400L3 21l2.100-5.700A8.400 8.400 0 1 1 21 11.500z"/></svg>官方 LINE 報名</a></div>
+<div class="flyers"><button type="button" data-img="img/trip-form.jpg" data-t="南巡祈福二日遊　報名表"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v3H9zM9 11h6M9 15h6"/></svg>查看報名表</button><button type="button" data-img="img/trip-route.jpg" data-t="兩天行程圖"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6.500v13.500l6-2.500 6 2.500 6-2.500V4l-6 2.500zM9 4v13.500M15 6.500V20"/></svg>查看詳細行程圖</button></div>
+<p class="sign">曲溪里福安宮　敬邀</p>
+</div>
 </article>
 </div></section>
 
@@ -743,7 +766,7 @@ n.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
 document.addEventListener('click',e=>{if(!e.target.closest('header.site'))set(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
 /* 進香結束後自動改標示 */
-if(new Date()>=new Date(2027,2,22)){document.getElementById('tripstate').textContent='已圓滿完成';document.querySelector('#trip .acts').hidden=true;document.querySelectorAll('#trip .fees,#trip .feenote,#trip .more,#trip .how,#trip .how+p,#trip .tels,#trip .flyers').forEach(e=>e.hidden=true);}}
+if(new Date()>=new Date(2027,2,22)){document.getElementById('tripstate').textContent='已圓滿完成';document.querySelectorAll('#trip .fees,#trip .feenote,#trip .more,#trip .join,#trip .flyers').forEach(e=>e.hidden=true);}}
 document.querySelector('.flyers').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=i=>document.getElementById(i),lb=g('lb'),li=g('lbimg');lb.classList.add('tall');li.src=b.dataset.img;li.alt=g('lbcap').textContent=b.dataset.t;lb.hidden=false;lb.scrollTop=0;});
 </script>
 
