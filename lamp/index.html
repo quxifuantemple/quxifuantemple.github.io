@@ -1246,17 +1246,25 @@ const STAMP=(()=>{const LIST=[['main','🙏','拜土地公'],['tian','🏮','拜
  let d={s:[],r:0};try{const q=JSON.parse(localStorage.getItem('fuanStamp')||'null');if(q&&Array.isArray(q.s))d=q;}catch(e){}
  const save=()=>{try{localStorage.setItem('fuanStamp',JSON.stringify(d));}catch(e){}};
  const has=k=>d.s.includes(k),n=()=>LIST.filter(x=>has(x[0])).length,full=()=>n()===LIST.length;
- const el=id=>document.getElementById(id);let popT=0,fresh=null;
+ const el=id=>document.getElementById(id);let popT=0,fresh=null,lastT=0;const queue=[];
  function render(){const g=el('stGrid');g.innerHTML='';LIST.forEach(([k,ic,lab],i)=>{const c=document.createElement('div');c.className='st'+(has(k)?' on':'')+(k===fresh?' new':'');
    const r=((i*37)%13-6)+'deg';c.innerHTML='<div class="sl" style="--r:'+r+';transform:rotate('+(has(k)?r:'0deg')+')">'+ic+'</div><b>'+lab+'</b>';g.appendChild(c);});fresh=null;
   el('stBar').firstChild.style.width=(n()/LIST.length*100)+'%';
   el('stFoot').textContent=d.r?'集章完成！平安符已經收下，土地公保佑你出入平安。':full()?'十個印章都蓋滿了！快回服務處找廟公伯領平安符。':'已蓋 '+n()+'／'+LIST.length+' 個印章，蓋滿可以到服務處找廟公伯領平安符。';
   el('stFu').classList.toggle('show',!!d.r);}
- function open(){render();el('stamp').hidden=false;el('stPop').hidden=true;popT=0;}
+ function open(){queue.length=0;render();el('stamp').hidden=false;el('stPop').hidden=true;popT=0;}
  function close(){el('stamp').hidden=true;}
  function get(k){if(has(k))return;const it=LIST.find(x=>x[0]===k);if(!it)return;d.s.push(k);save();fresh=k;
-  const pp=el('stPop');pp.innerHTML='<div class="sl">'+it[1]+'</div><div>蓋到印章：<b>'+it[2]+'</b><small>'+(full()?'集章卡蓋滿了！回服務處找廟公伯領平安符':'集章卡 '+n()+'／'+LIST.length+'　點這裡看集章卡')+'</small></div>';
-  pp.hidden=true;void pp.offsetWidth;pp.hidden=false;popT=full()?5.5:3.4;if(full())setTimeout(()=>celebrate('full'),900);}
+  queue.push(it);}
+ /* Wayne 2026-12-25 (phones): the stamp popup covered the blessing card and the 帶我去／關閉 buttons. It now waits until the opening
+    search hint and the blessing are over, and sits just below the lamp card; its time runs on the real clock, so slow phones don't keep it up */
+ const shown=id=>{const e=el(id);if(!e||e.hidden)return null;const r=e.getBoundingClientRect();return r.width?r:null;};
+ function place(){if(window.__fiBusy||shown('bless')||!el('stCele').hidden)return false;const pp=el('stPop');pp.style.top='';const phone=innerWidth<=700,inf=shown('info');let top=phone?150:70;
+  if(inf&&inf.top<innerHeight/2)top=Math.max(phone?90:70,inf.bottom+12);
+  for(const id of ['toast','find']){const r=shown(id);if(r&&r.top<top+64&&r.bottom>top-4&&r.left<innerWidth/2+150&&r.right>innerWidth/2-150)return false;}
+  pp.style.top=top+'px';return true;}
+ function next(){const it=queue.shift(),all=full()&&!queue.length,pp=el('stPop');pp.innerHTML='<div class="sl">'+it[1]+'</div><div>蓋到印章：<b>'+it[2]+'</b><small>'+(all?'集章卡蓋滿了！回服務處找廟公伯領平安符':'集章卡 '+(n()-queue.length)+'／'+LIST.length+'　點這裡看集章卡')+'</small></div>';
+  pp.style.visibility='';pp.hidden=true;void pp.offsetWidth;pp.hidden=false;popT=all?5.5:3.4;if(all)setTimeout(()=>celebrate('full'),900);}
 
  /* ---- the big celebration ---- */
  let ceRaf=0,ceT=0,ceParts=[];
@@ -1292,7 +1300,9 @@ const STAMP=(()=>{const LIST=[['main','🙏','拜土地公'],['tian','🏮','拜
     else{g.fillStyle=q.c;g.fillRect(-q.w/2,-q.h/2,q.w,q.h*Math.abs(Math.cos(q.r*1.5))+1);}g.restore();});
    if(el2<9&&!ov.hidden)ceRaf=requestAnimationFrame(draw);};draw();
   sound(kind);fireworks3d(kind==='gift');clearTimeout(celebrate.to);celebrate.to=setTimeout(()=>{ov.hidden=true;},kind==='gift'?7000:6000);}
- function step(dt){if(popT>0){popT-=dt;if(popT<=0)el('stPop').hidden=true;}}
+ function step(){const t=performance.now(),dt=Math.min(1,(t-lastT)/1000);lastT=t;
+  if(popT>0){const ok=place();el('stPop').style.visibility=ok?'':'hidden';if(ok){popT-=dt;if(popT<=0)el('stPop').hidden=true;}}
+  else if(queue.length&&place())next();}
  function line(metSvc){return d.r?8:full()?5:!metSvc?0:4;}
  function reward(){if(d.r)return;d.r=1;save();setTimeout(()=>celebrate('gift'),600);}
  addEventListener('DOMContentLoaded',()=>{});
@@ -1373,7 +1383,7 @@ function committeeCanvas(){const c=document.createElement('canvas');c.width=2048
  const F=(z,w)=>`${w||700} ${z}px "Noto Serif TC","Noto Sans TC",serif`;
  g.textAlign='center';g.font=F(76,900);g.fillText('116年曲溪里福安宮管委會委員名單',1024,78);
  g.textAlign='right';g.font=F(28);g.fillText('委員任期：115.8.15～116.8.15',2010,140);
- [['主委','陳建銘','委員','林進源','委員','許漢文','委員','蔡玉枝','委員',''],['委員','朱黃采筠','委員','邱梓宸','委員','曾漢欽','委員','','委員',''],['委員','呂孟侃','委員','洪文珍','委員','廖成章','委員','','委員',''],['委員','林家興','委員','許添錦','委員','劉振東','委員','','委員','']]
+ [['主委','陳建名','委員','林進源','委員','許漢文','委員','蔡玉枝','委員',''],['委員','朱黃采筠','委員','邱梓宸','委員','曾漢欽','委員','','委員',''],['委員','呂孟侃','委員','洪文珍','委員','廖成章','委員','','委員',''],['委員','林家興','委員','許添錦','委員','劉振東','委員','','委員','']]
   .forEach((r,i)=>{const y=205+i*80;for(let j=0;j<5;j++){const x=40+j*400;g.textAlign='left';g.font=F(30);g.fillText(r[j*2],x,y-8);g.textAlign='center';g.font=F(56,900);if(r[j*2+1])g.fillText(r[j*2+1],x+215,y);}});
  g.textAlign='left';g.font=F(70,900);g.fillText('116年曲溪里福安宮管委會會員名單',40,550);
  g.textAlign='right';g.font=F(26);g.fillText('※依照姓名筆劃排列',2010,592);
@@ -3999,7 +4009,7 @@ function findIntro(){if(fIntroDone)return;fIntroDone=true;window.__fiBusy=true;c
   setTimeout(()=>{if(gone)return;done(false);if(tg.hidden){window.__fiBusy=false;return;}tg.classList.remove('fHint');void tg.offsetWidth;tg.classList.add('fHint');
    const bb=document.createElement('div');bb.id='fBub';bb.textContent=isPhone()?'👇 點這裡搜尋光明燈':'👆 點這裡搜尋光明燈';document.body.appendChild(bb);
    const r=tg.getBoundingClientRect(),w=bb.offsetWidth,h=bb.offsetHeight;
-   if(isPhone()){bb.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';bb.style.top=(r.top-h-10)+'px';}
+   if(isPhone()){const pb=$('prayBtn').getBoundingClientRect(),lim=pb.width?pb.left-8:innerWidth-8;bb.style.left=Math.max(8,Math.min(lim-w,r.left+r.width/2-w/2))+'px';bb.style.top=(r.top-h-10)+'px';}
    else{bb.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';bb.style.top=(r.bottom+10)+'px';}
    const kill=()=>{bb.remove();tg.classList.remove('fHint');window.__fiBusy=false;};setTimeout(kill,5500);tg.addEventListener('click',kill,{once:true});},780);},2200);}
 document.querySelectorAll('[data-pick]').forEach(b=>b.addEventListener('click',()=>{choose(b.dataset.pick);if(!/[?&](xq|gm|aq)=\d{4}/.test(location.search))setTimeout(findIntro,600);setTimeout(()=>{try{GAL.XQ.checkInvite();}catch(_){}try{const m=/[?&](gm|aq)=(\d{4})/.exec(location.search);if(m&&!window.__invDone){window.__invDone=1;(m[1]==='gm'?GAL.GMK:GAL.AQ).invite(m[2]);}}catch(_){}},1500);}));
